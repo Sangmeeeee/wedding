@@ -28,7 +28,7 @@ p,h1,h2{margin:0}
 .cover-dots i:nth-child(5){bottom:11%;left:26%;width:12px;height:12px}
 .hero-composition{position:relative;display:flex;flex-direction:column;align-items:flex-end}
 .hero-title{font:300 clamp(18px,5.1vw,26px)/1.45 var(--font);letter-spacing:-.055em;color:var(--ink);margin:0 0 13px;text-align:right}
-.hero-title span{display:inline-block;color:var(--berry);font-size:.63em;transform:rotate(-11deg);vertical-align:.13em;margin-left:3px}
+.hero-title .heart-icon{width:.65em;height:.61em;transform:rotate(-11deg);vertical-align:.07em;margin-left:3px}
 .hero-image{width:72%;max-width:355px;border:2px solid var(--ink);background:#ddd;padding:0}
 .hero-image img{width:100%;height:auto;aspect-ratio:7/10;object-fit:cover;object-position:center 65%}
 .cover-date{position:absolute;left:0;bottom:9px;width:23%;display:flex;flex-direction:column;align-items:center;line-height:1.1;color:var(--ink);gap:6px;text-align:center}
@@ -41,7 +41,7 @@ p,h1,h2{margin:0}
 .block{position:relative;text-align:center;padding:89px 37px 92px}
 .section-head{font:300 18px/1.5 var(--font);color:var(--berry);letter-spacing:.045em;margin-bottom:35px}
 #invitation{padding-top:66px}
-.ink-star{font:300 38px/1 Arial,sans-serif;color:var(--ink);margin:0 auto 37px}
+.ink-star{width:36px;height:36px;background:var(--ink);margin:0 auto 37px;clip-path:polygon(50% 0%,54% 39%,73% 25%,62% 45%,100% 50%,62% 55%,73% 75%,54% 61%,50% 100%,46% 61%,27% 75%,38% 55%,0% 50%,38% 45%,27% 25%,46% 39%)}
 .invitation-copy{text-align:left;max-width:390px;margin:48px auto 0;font-size:16px;font-weight:300;line-height:2.15;letter-spacing:-.035em}
 .invitation-copy p+p{margin-top:26px}
 .heart-mark{margin:37px auto 25px;color:var(--berry);font-size:23px;line-height:1}
@@ -60,7 +60,7 @@ p,h1,h2{margin:0}
 .calendar .wd{font-size:14px;color:var(--slate);height:31px;font-weight:500}
 .calendar .sun{color:var(--berry)}
 .calendar .wedding{position:relative;isolation:isolate;color:#fff;font-weight:600}
-.calendar .wedding::before{content:"♥";position:absolute;color:var(--berry);font:400 55px/1 Arial,sans-serif;top:50%;left:50%;transform:translate(-50%,-48%);z-index:-1}
+.calendar .wedding::before{content:"";position:absolute;width:39px;height:36px;background:var(--berry);clip-path:var(--heart-shape);top:50%;left:50%;transform:translate(-50%,-48%);z-index:-1}
 .countdown-clock{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:6px;max-width:390px;margin:43px auto 0;align-items:start}
 .clock-unit{display:flex;flex-direction:column;align-items:center;gap:12px}
 .clock-unit span{font:400 clamp(25px,7.6vw,37px)/1 var(--font);font-variant-numeric:tabular-nums;letter-spacing:-.045em;color:var(--berry)}

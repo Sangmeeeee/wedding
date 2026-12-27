@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ed">
-<meta name="description" content="이상민 ♥ 최은윤 | 2027년 2월 14일 오후 1시 30분 | 빌라드지디 수서">
+<meta name="description" content="이상민 &amp; 최은윤 | 2027년 2월 14일 오후 1시 30분 | 빌라드지디 수서">
 <meta property="og:type" content="website">
-<meta property="og:title" content="이상민 ♥ 최은윤 · Wedding Invitation">
+<meta property="og:title" content="이상민 &amp; 최은윤 · Wedding Invitation">
 <meta property="og:description" content="2027년 2월 14일 일요일 오후 1시 30분 · 빌라드지디 수서">
 <meta property="og:url" content="https://sangmeeeee.github.io/wedding/invite/">
-<title>이상민 ♥ 최은윤 | 모바일 청첩장</title>
+<title>이상민 &amp; 최은윤 | 모바일 청첩장</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./wedding-theme.css?v=20261227-6">
-<link rel="stylesheet" href="./editorial-design.css?v=20261227-6">
-<script src="./scroll-reveal.js?v=20261227-6" defer></script>
+<link rel="stylesheet" href="./wedding-theme.css?v=20261227-8">
+<link rel="stylesheet" href="./editorial-design.css?v=20261227-8">
+<script src="./scroll-reveal.js?v=20261227-8" defer></script>
 </head>
 <body>
 <div class="page">
 <header class="hero" id="top">
  <div class="cover-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
  <div class="hero-composition">
-  <h1 class="hero-title">Our wedding day <span aria-hidden="true">♥</span></h1>
+  <h1 class="hero-title">Our wedding day <span class="heart-icon" aria-hidden="true"></span></h1>
   <div class="hero-image"><img src="./wedding-photo-20261227.webp" alt="서로를 바라보는 신랑 이상민과 신부 최은윤의 흑백 웨딩 사진" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high"></div>
   <div class="cover-date" aria-label="2027년 2월 14일"><span>FEB</span><strong>14</strong><span>2027</span></div>
  </div>
@@ -34,7 +34,7 @@
 <main>
 <section class="block" id="invitation">
  <h2 class="section-head" data-reveal>INVITATION</h2>
- <div class="ink-star" aria-hidden="true">✳</div>
+ <div class="ink-star" aria-hidden="true"></div>
  <div class="family" data-reveal>
   <div><span class="family-parents">이관우 · 여신혜<span class="family-particle">의</span></span> <span class="family-relation">아들</span> <strong>이상민</strong></div>
   <div><span class="family-parents">최동호 · 이현희<span class="family-particle">의</span></span> <span class="family-relation">딸</span> <strong>최은윤</strong></div>
@@ -67,7 +67,7 @@
  <p class="gallery-caption">사진 크게 보기</p>
 </section>
 <section id="directions" class="directions-embed" aria-label="오시는 길">
- <iframe id="directions-frame" src="../?v=20261227-6" title="빌라드지디 수서 오시는 길 · 주차 및 셔틀버스 안내" loading="lazy" width="100%" height="1300"></iframe>
+ <iframe id="directions-frame" src="../?v=20261227-8" title="빌라드지디 수서 오시는 길 · 주차 및 셔틀버스 안내" loading="lazy" width="100%" height="1300"></iframe>
 </section>
 <section class="block" id="rsvp">
  <h2 class="section-head" data-reveal>RSVP</h2>
@@ -157,7 +157,7 @@ document.getElementById("add-calendar").addEventListener("click",function(){
  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Sangmeeeee//Wedding Invitation//KO","BEGIN:VEVENT",
  "UID:wedding-20270214-1330@sangmeeeee.github.io","DTSTAMP:20261227T000000Z",
  "DTSTART:20270214T043000Z","DTEND:20270214T053000Z",
- "SUMMARY:이상민 ♥ 최은윤 결혼식",
+ "SUMMARY:이상민 & 최은윤 결혼식",
  "LOCATION:빌라드지디 수서\\, 서울시 강남구 밤고개로21길 79",
  "DESCRIPTION:2027년 2월 14일 오후 1시 30분 · 오시는 길: "+DIRECTIONS_URL,
  "END:VEVENT","END:VCALENDAR"].join("\r\n");
@@ -210,7 +210,7 @@ function copyLink(){
 }
 function share(){
  if(navigator.share){
-  navigator.share({title:"이상민 ♥ 최은윤 모바일 청첩장",text:"2027년 2월 14일 오후 1시 30분 · 빌라드지디 수서",url:WEDDING_URL})
+  navigator.share({title:"이상민 & 최은윤 모바일 청첩장",text:"2027년 2월 14일 오후 1시 30분 · 빌라드지디 수서",url:WEDDING_URL})
    .catch(function(e){if(e.name!=="AbortError")copyLink()});
  }else copyLink();
 }

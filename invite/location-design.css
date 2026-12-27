@@ -27,7 +27,7 @@ html.embedded .directions-page{box-shadow:none}
 .location-block h2{margin:0 0 30px}
 .parking-notice{background:transparent;border-block:1px solid var(--line);border-radius:0;padding:20px 0;line-height:1.85;margin-bottom:18px;font-size:15px}
 .recommendation{font-size:16px;color:var(--berry);font-weight:500;line-height:1.6;margin-bottom:10px;letter-spacing:-.04em}
-.recommendation span{font-size:15px;margin-right:5px}
+.recommendation .heart-icon{width:12px;height:11px;margin-right:5px}
 .timing{font-size:14px;font-weight:500;color:var(--berry);margin-top:12px;letter-spacing:-.02em}
 .parking-card{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:27px 0 29px;margin:0 0 8px}
 .parking-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin-bottom:12px}

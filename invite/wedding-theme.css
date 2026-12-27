@@ -4,9 +4,12 @@
  color-scheme:light;
  --paper:#f7f4ed;--outer:#e9e6df;--ink:#262629;--slate:#686b75;--muted:#6d6a69;
  --berry:#89192d;--line:#c8c5c1;--soft:#efebe4;
+ /* Original vector-like silhouette, not a platform font glyph. */
+ --heart-shape:polygon(50% 17%,43% 10%,35% 4%,26% 2%,17% 3%,9% 8%,3% 17%,0% 26%,1% 37%,5% 47%,12% 58%,22% 68%,35% 80%,50% 96%,65% 80%,78% 68%,88% 58%,95% 47%,99% 37%,100% 26%,97% 17%,91% 8%,83% 3%,74% 2%,65% 4%,57% 10%);
  --font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
  --paper-image:linear-gradient(#f7f2e42e,#f7f2e42e),url("./paper-texture.webp");
 }
+.heart-icon{display:inline-block;width:.85em;height:.8em;background:var(--berry);clip-path:var(--heart-shape);vertical-align:baseline;flex:none}
 @keyframes stationery-reveal{
  0%{opacity:.14;transform:translateY(13px)}
  60%{opacity:1;transform:translateY(-1.5px)}
