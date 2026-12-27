@@ -34,6 +34,13 @@ html.photo-modal-open,html.photo-modal-open body{overflow:hidden}
 #photo-close::before,#photo-close::after{content:"";position:absolute;top:21px;left:12px;width:18px;height:1px;background:currentColor;transform:rotate(45deg)}
 #photo-close::after{transform:rotate(-45deg)}
 #photo-full{display:block;flex:0 1 auto;min-height:0;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom));object-fit:contain;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+/* The Google response stays in a non-interactive, off-screen frame. */
+#rsvp-receipt-frame{position:absolute;left:-10000px;top:0;width:1px;height:1px;opacity:0;border:0;pointer-events:none}
+#rsvp-form[hidden],#rsvp-confirmation[hidden]{display:none!important}
+#rsvp-confirmation{text-align:center;padding:25px 4px 8px}
+#rsvp-confirmation h3{font-size:19px;font-weight:400;color:var(--berry);margin:0 0 13px}
+#rsvp-confirmation p{font-size:14px;line-height:1.8;margin:0 0 25px}
+#rsvp-confirmation .form-submit{width:100%}
 /* Account and notice follow the paper stationery palette. */
 #notice{padding-top:50px;padding-bottom:58px}
 #notice .section-head,#account .section-head{margin-bottom:18px}
@@ -160,7 +167,7 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
   <h2 id="rsvp-dialog-title">참석 의사 전달하기</h2>
   <button type="button" class="rsvp-close" id="rsvp-close" aria-label="참석 입력창 닫기" autofocus></button>
  </header>
- <form id="rsvp-form" class="rsvp-card" method="POST" target="_blank" autocomplete="on">
+ <form id="rsvp-form" class="rsvp-card" method="POST" target="rsvp-receipt-frame" autocomplete="on">
 <label class="field" for="guest-name">성함</label>
 <input class="field-control" type="text" name="guest_name" id="guest-name" maxlength="30" placeholder="성함을 입력해 주세요" autocomplete="name" required>
 <div class="field" style="margin:17px 0 7px;font-size:13px;font-weight:700">하객 구분</div>
@@ -187,11 +194,18 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
 <label class="form-consent"><input type="checkbox" id="privacy" name="consent" value="yes" required><span>성함·참석 관련 응답을 예식 준비 목적으로 수집하는 데 동의합니다. 수집된 응답은 비공개로 관리하고 예식 종료 후 정리합니다.</span></label>
 <div class="honeypot" aria-hidden="true"><label>이 칸은 비워 두세요<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <input type="hidden" name="response_id" id="response-id">
+<input type="hidden" name="receipt_nonce" id="receipt-nonce">
 <button type="submit" class="action form-submit" id="rsvp-submit" disabled>참석 응답 연결 준비 중</button>
 <p class="form-status" id="rsvp-status" role="status">아직 구글 시트가 연결되지 않아 응답을 제출할 수 없습니다.</p>
 <p class="notice-text">전화번호는 받지 않습니다. 나중에 같은 기기·브라우저에서 다시 제출하면 이전 응답을 수정하도록 준비했습니다.</p>
 </form>
+<div id="rsvp-confirmation" hidden role="status" aria-live="polite">
+ <h3>참석 응답이 접수되었습니다.</h3>
+ <p>소중한 마음을 전해 주셔서 감사합니다.</p>
+ <button type="button" class="action form-submit" id="rsvp-done">닫기</button>
+</div>
 </dialog>
+<iframe id="rsvp-receipt-frame" name="rsvp-receipt-frame" title="참석 응답 저장" aria-hidden="true" tabindex="-1"></iframe>
 <script>
 
 /* Google Apps Script /exec URL 입력 전에는 RSVP 제출이 비활성화됩니다. */
@@ -249,25 +263,72 @@ updateAttendance();
 const form=document.getElementById("rsvp-form");
 const submit=document.getElementById("rsvp-submit");
 const status=document.getElementById("rsvp-status");
+const receiptFrame=document.getElementById("rsvp-receipt-frame");
+const confirmation=document.getElementById("rsvp-confirmation");
+const receiptNonce=document.getElementById("receipt-nonce");
 const validEndpoint=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(RSVP_ENDPOINT);
+const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+let activeReceipt="", receiptTimer=0;
 if(validEndpoint){
  form.action=RSVP_ENDPOINT;
  submit.disabled=false;submit.textContent="참석 여부 제출하기";
- status.textContent="제출 결과는 새 창에서 확인할 수 있습니다.";
+ status.textContent="";
 }
+function makeUuid(){
+ if(typeof crypto==="undefined")return "";
+ if(typeof crypto.randomUUID==="function")return crypto.randomUUID();
+ if(typeof crypto.getRandomValues!=="function")return "";
+ const bytes=crypto.getRandomValues(new Uint8Array(16));
+ bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;
+ const h=Array.from(bytes,x=>x.toString(16).padStart(2,"0")).join("");
+ return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20);
+}
+function finishReceipt(ok,message){
+ clearTimeout(receiptTimer);activeReceipt="";
+ form.removeAttribute("aria-busy");
+ submit.disabled=!validEndpoint;submit.textContent="참석 여부 제출하기";
+ if(ok){
+  status.textContent="";
+  form.hidden=true;confirmation.hidden=false;
+  if(document.getElementById("rsvp-dialog").open)document.getElementById("rsvp-done").focus({preventScroll:true});
+ }else status.textContent=message;
+}
+// The nonce is unique to this POST; accept only the actual Google response frame.
+window.addEventListener("message",function(event){
+ if(!activeReceipt||!/^https:\/\/(?:(?:[a-z0-9-]+-)?script\.googleusercontent\.com|script\.google\.com)$/i.test(event.origin))return;
+ let fromFrame=false;
+ try{
+  let source=event.source;
+  for(let n=0;source&&n<6;n++){
+   if(source===receiptFrame.contentWindow){fromFrame=true;break}
+   const parent=source.parent;if(parent===source)break;source=parent;
+  }
+ }catch(_){}
+ const data=event.data;
+ if(!fromFrame||!data||data.type!=="wedding-rsvp-receipt"||data.nonce!==activeReceipt||typeof data.ok!=="boolean")return;
+ finishReceipt(data.ok,"응답을 저장하지 못했습니다. 입력 내용을 확인하고 다시 제출해 주세요.");
+});
 form.addEventListener("submit",function(event){
- if(!validEndpoint){event.preventDefault();status.textContent="응답 저장 기능은 아직 연결되지 않았습니다.";return}
+ if(!validEndpoint||activeReceipt){event.preventDefault();return}
  const guestName=document.getElementById("guest-name").value.trim();
  if(guestName.length<1||guestName.length>30){event.preventDefault();status.textContent="성함을 1~30자로 입력해 주세요.";return}
  let token="";
  try {token=localStorage.getItem("wedding-rsvp-id")||""}catch(_){}
- if(!/^[0-9a-f-]{36}$/i.test(token)){
-   token=(typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function")?crypto.randomUUID():"";
-   try{if(token)localStorage.setItem("wedding-rsvp-id",token)}catch(_){}
+ if(!uuidPattern.test(token)){
+  token=makeUuid();
+  try{if(token)localStorage.setItem("wedding-rsvp-id",token)}catch(_){}
  }
- if(!token){event.preventDefault();status.textContent="이 브라우저에서는 안전한 응답 식별자를 만들 수 없습니다.";return}
+ const nonce=makeUuid();
+ if(!token||!nonce){event.preventDefault();status.textContent="이 브라우저에서는 안전한 응답 식별자를 만들 수 없습니다.";return}
  document.getElementById("response-id").value=token;
- status.textContent="새 창에서 실제 접수 결과를 확인해 주세요. 이 화면만으로 접수 완료를 판단하지 마세요.";
+ receiptNonce.value=nonce;
+ activeReceipt=nonce;
+ submit.disabled=true;submit.textContent="응답 저장 중…";
+ form.setAttribute("aria-busy","true");
+ status.textContent="잠시만 기다려 주세요.";
+ receiptTimer=setTimeout(function(){
+  finishReceipt(false,"아직 저장 여부를 확인하지 못했습니다. 잠시 후 다시 제출해 주세요.");
+ },40000);
 });
 
 function copyLink(){
@@ -367,10 +428,12 @@ photoDialog.addEventListener("click",function(e){if(e.target===photoDialog)photo
 const rsvpDialog=document.getElementById("rsvp-dialog");
 const rsvpOpen=document.getElementById("rsvp-open");
 rsvpOpen.addEventListener("click",function(){
+ if(!confirmation.hidden){confirmation.hidden=true;form.hidden=false;status.textContent="";}
  rsvpDialog.showModal();
  document.documentElement.classList.add("rsvp-modal-open");
 });
 document.getElementById("rsvp-close").addEventListener("click",function(){rsvpDialog.close()});
+document.getElementById("rsvp-done").addEventListener("click",function(){rsvpDialog.close()});
 rsvpDialog.addEventListener("close",function(){
  document.documentElement.classList.remove("rsvp-modal-open");
  rsvpOpen.focus({preventScroll:true});
