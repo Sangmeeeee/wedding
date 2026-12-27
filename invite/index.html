@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4e3c31">
+<meta name="theme-color" content="#faf8f3">
 <meta name="description" content="이상민 ♥ 최은윤 | 2027년 2월 14일 오후 1시 30분 | 빌라드지디 수서">
 <meta property="og:type" content="website">
 <meta property="og:title" content="이상민 ♥ 최은윤 · Wedding Invitation">
@@ -12,7 +12,7 @@
 <title>이상민 ♥ 최은윤 | 모바일 청첩장</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Serif+Display&family=Noto+Serif+KR:wght@400;500;600;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f6f1e8;--wine:#87383e;--wineDark:#662b32;--ink:#4a3937;--muted:#82736e;--line:#d8c5b7;--card:#fcf9f3;--font:"Gowun Dodum","Apple SD Gothic Neo",sans-serif;--serif:"Noto Serif KR","AppleMyungjo",serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eae0d6;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.8;word-break:keep-all}
@@ -446,40 +446,32 @@ footer{color:#867970}
 <body>
 <div class="page">
 
-<section class="choco-sequence" id="choco-sequence" aria-label="초콜릿 포장을 열고 결혼식 초대권 확인하기">
-  <div class="choco-screen">
-    <div class="choco-ticket" id="choco-ticket">
-      <div class="choco-ticket-inner">
-        <span class="topline">YOU ARE INVITED</span>
-        <h2>Our<br>Wedding</h2>
-        <span class="ticket-rule"></span>
-        <span class="couple">이상민 &amp; 최은윤</span>
-        <span class="when">FEBRUARY 14, 2027</span>
-        <span class="where">오후 1시 30분<br>빌라드지디 수서</span>
-        <span class="serial">PRIVATE INVITATION · 021427</span>
-      </div>
-    </div>
-    <div class="choco-chocolate" id="choco-chocolate" aria-hidden="true">
-      <div class="choco-grid">
-        <i></i><i></i><i></i><i></i><i></i><i></i>
-        <i></i><i></i><i></i><i></i><i></i><i></i>
-        <i></i><i></i><i></i>
-      </div>
-    </div>
-    <div class="choco-wrap-half choco-wrap-left" id="choco-wrap-left" aria-hidden="true"></div>
-    <div class="choco-wrap-half choco-wrap-right" id="choco-wrap-right" aria-hidden="true"></div>
-    <div class="choco-cover-details" id="choco-cover-details" aria-hidden="true">
-      <div class="choco-cover-kicker">A SPECIAL INVITATION</div>
-      <h2>S &amp; E</h2>
-      <div class="cover-sub">OUR SWEETEST DAY</div>
-      <div class="cover-date">02 · 14 · 2027</div>
-    </div>
-    <div class="choco-cover-bottom">
-      <button type="button" class="choco-open" id="choco-open">초대장 열기</button>
-      <div class="choco-scroll" id="choco-scroll">또는 위로 밀어 열기<span aria-hidden="true">↓</span></div>
-    </div>
-  </div>
-</section>
+<section class="letter-sequence" id="letter-sequence" aria-label="봉투에서 청첩장 꺼내기">
+<div class="letter-sticky">
+<div class="letter-intro">
+<p class="pretitle">A SPECIAL LETTER FOR YOU</p>
+<h2>You're invited.</h2>
+<p class="subtitle">소중한 당신을 초대합니다.</p>
+</div>
+<div class="envelope-stage" id="envelope-stage">
+<div class="envelope-back"></div>
+<div class="envelope-letter" id="envelope-letter">
+<div class="letter-mini">TO OUR FAVORITE PEOPLE</div>
+<div class="letter-title">The Wedding<br>Invitation</div>
+<div class="letter-rule"></div>
+<div class="letter-names">이상민 &amp; 최은윤</div>
+<div class="letter-date">FEBRUARY 14, 2027</div>
+<div class="letter-place">오후 1시 30분 · 빌라드지디 수서</div>
+</div>
+<div class="envelope-front"></div>
+<div class="envelope-flap" id="envelope-flap"></div>
+<div class="envelope-seal" id="envelope-seal">S&amp;E</div>
+</div>
+<div class="letter-controls">
+<button class="letter-open" id="letter-open" type="button">편지 열어보기</button>
+<div class="letter-hint" id="letter-hint">아래로 스크롤해 편지를 열어보세요 ↓</div>
+</div>
+</div></section>
 <header class="hero" id="top">
 <div class="eyebrow">Invite you to celebrate our marriage</div>
 <div class="lead">소중한 분들을 초대합니다</div>
@@ -592,7 +584,7 @@ const WEDDING_URL = "https://sangmeeeee.github.io/wedding/invite/";
 
 const weekdays=["일","월","화","수","목","금","토"];
 const cal=document.getElementById("calendar");
-weekdays.forEach(function(day,index){const el=document.createElement("span");el.className="wd"+(index===6?" sun":"");el.textContent=day;cal.appendChild(el)});
+weekdays.forEach(function(day,index){const el=document.createElement("span");el.className="wd"+(index===0?" sun":"");el.textContent=day;cal.appendChild(el)});
 const start=new Date(Date.UTC(2027,1,1)).getUTCDay();
 for(let n=0;n<start;n++){let el=document.createElement("span");el.setAttribute("aria-hidden","true");cal.appendChild(el)}
 for(let d=1;d<=28;d++){const el=document.createElement("span");el.textContent=d;if(d===14){el.className="wedding";el.setAttribute("aria-label","2월 14일 예식일")}cal.appendChild(el)}
@@ -676,79 +668,58 @@ document.getElementById("share-btn").addEventListener("click",share);
 document.getElementById("bottom-share").addEventListener("click",share);
 document.getElementById("copy-link").addEventListener("click",copyLink);
 
-/* Fullscreen chocolate wrapper, slowly unwrapping by scrolling or pressing the button.
-   Smooth target interpolation prevents a quick swipe from snapping it open instantly. */
+/* Slow, scroll-driven envelope opening. */
 (function(){
- const section=document.getElementById("choco-sequence");
- if(!section)return;
- const left=document.getElementById("choco-wrap-left");
- const right=document.getElementById("choco-wrap-right");
- const chocolate=document.getElementById("choco-chocolate");
- const cover=document.getElementById("choco-cover-details");
- const ticket=document.getElementById("choco-ticket");
- const open=document.getElementById("choco-open");
- const hint=document.getElementById("choco-scroll");
- const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- let manual=false,progress=0,target=0,queued=false,lastTime=0;
- const clamp=x=>Math.max(0,Math.min(1,x));
- const smoothstep=x=>{x=clamp(x);return x*x*(3-2*x)};
- function draw(p){
-   progress=clamp(p);
-   const unwrap=smoothstep(progress/.71);
-   const reveal=smoothstep((progress-.22)/.78);
-   left.style.transform="translate3d("+(-104*unwrap).toFixed(3)+"%,0,0)";
-   right.style.transform="translate3d("+(104*unwrap).toFixed(3)+"%,0,0)";
-   cover.style.opacity=String(clamp(1-unwrap*1.95));
-   chocolate.style.transform="translate3d(0,"+(104*reveal).toFixed(2)+"%,0)";
-   chocolate.style.opacity=String(clamp(1-reveal*1.36));
-   ticket.style.transform="translate(-50%,-50%) scale("+(0.94+0.06*reveal).toFixed(3)+")";
-   section.classList.toggle("is-open",progress>.955);
-   open.textContent=progress>.955?"청첩장 보기 ↓":"초대장 열기";
-   hint.style.opacity=progress>.3?"0":"1";
- }
- function updateTarget(){
-   if(manual)return;
-   const total=Math.max(1,section.offsetHeight-window.innerHeight);
-   target=clamp(-section.getBoundingClientRect().top/total);
-   if(!queued){
-     queued=true;lastTime=0;
-     requestAnimationFrame(animateScroll);
-   }
- }
- function animateScroll(time){
-   if(manual){queued=false;return}
-   const delta=lastTime?Math.min(80,time-lastTime):16;
-   lastTime=time;
-   const blend=1-Math.exp(-delta/460);
-   const next=progress+(target-progress)*blend;
-   draw(Math.abs(next-target)<.001?target:next);
-   if(Math.abs(progress-target)>.001){requestAnimationFrame(animateScroll)}
-   else{queued=false;lastTime=0}
- }
- open.addEventListener("click",function(){
-   if(progress>.955){
-     document.getElementById("top").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
-     return;
-   }
-   manual=true;
-   if(reduced){draw(1);return}
-   const initial=progress;
-   const duration=2500;
-   const start=performance.now();
-   function frame(now){
-     const t=clamp((now-start)/duration);
-     draw(initial+(1-initial)*smoothstep(t));
-     if(t<1)requestAnimationFrame(frame);
-   }
-   requestAnimationFrame(frame);
- });
- if(reduced){draw(1);return}
- window.addEventListener("scroll",updateTarget,{passive:true});
- window.addEventListener("resize",updateTarget,{passive:true});
- window.addEventListener("pageshow",updateTarget);
- draw(0);updateTarget();
+const sec=document.getElementById("letter-sequence");
+const flap=document.getElementById("envelope-flap");
+const paper=document.getElementById("envelope-letter");
+const seal=document.getElementById("envelope-seal");
+const button=document.getElementById("letter-open");
+const hint=document.getElementById("letter-hint");
+if(!sec||!flap||!paper||!seal||!button)return;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const limit=v=>Math.min(1,Math.max(0,v));
+const easing=v=>{v=limit(v);return v*v*(3-2*v)};
+let shown=0,target=0,manual=false,request=0,last=0;
+function paint(v){
+shown=limit(v);
+const fold=easing(shown/.52);
+const rise=easing((shown-.24)/.76);
+flap.style.transform="rotateX("+(-177*fold)+"deg)";
+paper.style.transform="translate3d(0,"+(24-paper.offsetHeight*.68*rise)+"px,0)";
+seal.style.opacity=String(limit(1-fold*3));
+seal.style.visibility=fold>.45?"hidden":"visible";
+button.textContent=shown>.96?"청첩장 보기 ↓":"편지 열어보기";
+hint.style.opacity=shown>.34?"0":"1";
+}
+function animate(t){
+if(manual){request=0;return}
+let d=last?Math.min(80,t-last):16;last=t;
+let blend=1-Math.exp(-d/360);
+let next=shown+(target-shown)*blend;
+paint(Math.abs(next-target)<.001?target:next);
+if(Math.abs(shown-target)>.001)request=requestAnimationFrame(animate);
+else{request=0;last=0}
+}
+function sync(){
+if(manual)return;
+target=limit(-sec.getBoundingClientRect().top/Math.max(1,sec.offsetHeight-innerHeight));
+if(!request){last=0;request=requestAnimationFrame(animate)}
+}
+button.addEventListener("click",()=>{
+if(shown>.96){document.getElementById("top").scrollIntoView({behavior:reduce?"auto":"smooth"});return}
+manual=true;
+if(reduce){paint(1);return}
+const initial=shown,start=performance.now();
+function frame(now){const t=limit((now-start)/2800);paint(initial+(1-initial)*easing(t));if(t<1)requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+});
+if(reduce){paint(1);return}
+addEventListener("scroll",sync,{passive:true});
+addEventListener("resize",sync,{passive:true});
+addEventListener("pageshow",sync);
+paint(0);sync();
 })();
-
 </script>
 </body>
 </html>
