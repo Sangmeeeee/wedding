@@ -1,0 +1,166 @@
+/* Handmade editorial theme · 2027-02-14 · original ink artwork.
+   Paper: ambientCG Paper001 CC0, already used by the invitation.
+   Typography: Pinyon Script + Cormorant Garamond + Noto Serif KR. */
+:root{--berry:#941c31;--ink:#28262a}
+body{background:#eeeaea}
+.page{
+ background-color:#faf8f4;
+ background-image:linear-gradient(#faf8f49e,#faf8f49e),var(--paper-texture);
+ background-repeat:repeat,repeat;
+ background-size:auto,720px auto;
+}
+.paper-sheet,.paper-fold-top,.paper-fold-bottom{
+ background-image:linear-gradient(#faf8f49e,#faf8f49e),var(--paper-texture);
+ background-size:auto,720px auto;
+}
+/* A headline written onto the textured paper, not a digital label */
+header.hero{padding:92px 25px 95px}
+.hero .hero-handtitle{
+ position:relative;display:block;max-width:515px;
+ margin:0 auto;
+ font:400 clamp(37px,9.1vw,60px)/.96 "Pinyon Script","Cormorant Garamond",Georgia,serif;
+ letter-spacing:0;color:var(--ink);
+ padding:0 0 25px;
+}
+.hero .hero-handtitle:after{
+ content:"";position:absolute;left:7%;right:7%;bottom:0;height:19px;
+ background:url("./hand-underline.svg") center / 100% 100% no-repeat;
+ opacity:.89;transform:rotate(-.6deg);pointer-events:none;
+}
+.hero .lead{
+ font:400 12px/1.85 var(--serif);
+ color:#756d73;margin:21px auto 38px;letter-spacing:-.02em
+}
+/* Photograph awaiting the couple's actual photos; envelope's cotton folds
+   and ink hearts already exist as independent artwork. */
+.hero .photo-slot{
+ max-width:398px;aspect-ratio:3/4;
+ margin:0 auto 52px;
+ background:linear-gradient(165deg,#e5e4e3,#c2c1c2 95%);
+ border:1px solid #fcfaf9;
+ box-shadow:0 3px 5px #25202812,0 13px 24px #211b2221;
+}
+.hero .photo-slot .ph{
+ color:#78747b;transform:translateY(-30px);
+ font:italic 500 30px/1.35 var(--english);
+}
+.hero .photo-slot .ph small{
+ font:400 11px/2 var(--font);
+ color:#757177;letter-spacing:.03em
+}
+.hero .photo-slot:before{
+ height:43%;
+ background-image:linear-gradient(140deg,#fefcf2a0,#eae5dfad),var(--paper-texture);
+ background-size:auto,800px auto;
+ clip-path:polygon(0 0,51% 61%,51% 100%,0 100%);
+}
+.hero .photo-slot:after{
+ height:43%;
+ background-image:linear-gradient(215deg,#fefcf2a0,#eae5dfad),var(--paper-texture);
+ background-size:auto,800px auto;
+ clip-path:polygon(100% 0,49% 61%,49% 100%,100% 100%);
+}
+.hero .photo-slot .hand-hearts{
+ position:absolute;left:0;bottom:0;width:100%;height:43%;
+ object-fit:fill;z-index:4;pointer-events:none;opacity:.9;
+}
+.hero-date,.hero .names{
+ display:table;position:relative;
+ margin-left:auto;margin-right:auto;
+ color:var(--ink);
+}
+.hero-date{
+ font:italic 500 clamp(25px,7.3vw,38px)/1.2 var(--english);
+ letter-spacing:.015em;padding:0 8px 16px
+}
+.hero .names{
+ font:500 21px/1.9 var(--serif);
+ padding:0 14px 13px;letter-spacing:-.05em
+}
+.hero .names b{color:var(--berry);font-weight:400}
+.hero-date:after,.hero .names:after{
+ content:"";position:absolute;left:4%;right:4%;bottom:0;height:14px;
+ background:url("./hand-underline.svg") center / 100% 100% no-repeat;
+ opacity:.86;pointer-events:none
+}
+.hero-date:after{transform:rotate(.8deg)}
+.hero .names:after{transform:rotate(-.8deg);height:13px;left:7%;right:7%}
+.hero-place{font-size:12px;color:#746f73;margin:17px 0 0}
+.scroll-note{margin-top:48px}
+/* Scanned-paper style headers and hand-made accents */
+section.block{padding-top:97px;padding-bottom:104px}
+section.block .eyebrow{font-family:var(--english);font-size:12px;color:#8c8389}
+.section-head{
+ display:table;position:relative;
+ font:400 clamp(48px,11vw,64px)/1.13 "Pinyon Script","Cormorant Garamond",Georgia,serif;
+ letter-spacing:0;color:var(--ink);
+ margin:6px auto 36px;padding:0 12px 14px;
+}
+.section-head:after{
+ content:"";position:absolute;left:4%;right:4%;bottom:0;
+ height:13px;background:url("./hand-underline.svg") center / 100% 100% no-repeat;
+ opacity:.82;transform:rotate(-.6deg);pointer-events:none
+}
+#wedding-day .section-head{
+ font:400 clamp(58px,12vw,81px)/1.1 "Pinyon Script","Cormorant Garamond",Georgia,serif;
+ color:#2a272a;letter-spacing:0;margin:4px auto 44px;padding:0 8px 13px;
+}
+#wedding-day .section-head:after{height:18px;left:0;right:0;transform:rotate(.35deg)}
+#wedding-day .month{
+ display:table;position:relative;
+ font:italic 500 clamp(43px,10vw,59px)/1.2 var(--english);
+ color:var(--ink);margin:0 auto 21px;padding:0 12px 14px
+}
+#wedding-day .month:after{
+ content:"";position:absolute;left:4%;right:4%;bottom:0;height:12px;
+ background:url("./hand-underline.svg") center / 100% 100% no-repeat;
+ opacity:.79;transform:rotate(.6deg)
+}
+#wedding-day .date-frame{
+ border:0;box-shadow:none;background:transparent;
+ padding:10px 7px 14px;margin:0 auto
+}
+#wedding-day .calendar{padding-top:24px;border-top:1px solid #aaa4a8}
+#wedding-day .calendar span{
+ color:#2d292c;font-family:"Cormorant Garamond",Georgia,serif;
+ font-style:italic;font-size:27px;
+}
+#wedding-day .calendar .wd{
+ font:italic 500 19px/1 var(--english);
+ min-height:36px;color:#686469
+}
+#wedding-day .calendar .sun{color:var(--berry)}
+#wedding-day .calendar .wedding{
+ color:var(--ink);font-weight:600;isolation:isolate
+}
+#wedding-day .calendar .wedding:before{
+ content:"";position:absolute;left:50%;top:50%;
+ width:61px;height:62px;z-index:-1;
+ transform:translate(-50%,-49%) rotate(-8deg);
+ background:url("./hand-heart.svg") center / contain no-repeat;
+ box-shadow:none;
+}
+.countdown-clock .clock-unit span{
+ color:#363034;font:italic 500 clamp(32px,8.8vw,46px)/1 var(--english)
+}
+.countdown-clock .clock-unit small{color:#999398}
+.countdown-clock i{color:#aaa4a9}
+.date-note{color:#69646a}
+#invitation .invitation-copy{
+ font:400 15px/2.32 var(--serif);
+ letter-spacing:-.025em;color:#353036
+}
+.family strong{color:var(--berry)}
+#rsvp .section-head,#directions .section-head,#share .section-head{
+ font:italic 500 48px/1.1 var(--english);
+ letter-spacing:-.02em;color:#333036
+}
+#rsvp .section-head:after,#directions .section-head:after,
+#share .section-head:after{height:9px}
+@media(max-width:375px){
+ header.hero{padding:72px 17px 82px}
+ .hero .hero-handtitle{font-size:36px}
+ .hero .photo-slot{margin-bottom:45px}
+ #wedding-day .calendar span{font-size:22px;min-height:40px}
+ #wedding-day .calendar .wedding:before{width:56px;height:58px}
+}
