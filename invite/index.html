@@ -34,6 +34,13 @@ html.photo-modal-open,html.photo-modal-open body{overflow:hidden}
 #photo-close::before,#photo-close::after{content:"";position:absolute;top:21px;left:12px;width:18px;height:1px;background:currentColor;transform:rotate(45deg)}
 #photo-close::after{transform:rotate(-45deg)}
 #photo-full{display:block;flex:0 1 auto;min-height:0;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom));object-fit:contain;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+/* Avoid transformed input ancestors in iOS WebKit and keep the caret aligned. */
+#rsvp-dialog[open]{transform:none;animation:rsvp-fade .16s ease-out}
+@keyframes rsvp-fade{from{opacity:0}to{opacity:1}}
+#rsvp-dialog{max-height:min(78dvh,680px,calc(var(--rsvp-visible-height,100dvh) - 24px))}
+#rsvp-dialog #guest-name{box-sizing:border-box;height:49px;min-height:49px;padding:11px 12px;font:400 16px/24px var(--font);-webkit-appearance:none;appearance:none;transform:none}
+#rsvp-dialog #guest-name:focus{outline:none;border-color:var(--berry);box-shadow:0 0 0 1px var(--berry)}
+@media(prefers-reduced-motion:reduce){#rsvp-dialog[open]{animation:none}}
 /* The Google response stays in a non-interactive, off-screen frame. */
 #rsvp-receipt-frame{position:absolute;left:-10000px;top:0;width:1px;height:1px;opacity:0;border:0;pointer-events:none}
 #rsvp-form[hidden],#rsvp-confirmation[hidden]{display:none!important}
@@ -109,14 +116,13 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
   <div class="clock-unit"><span id="seconds">--</span><small>SEC</small></div>
  </div>
  <p class="countdown-note" id="countdown-note"></p>
- <button type="button" class="action secondary" id="add-calendar">캘린더에 일정 저장</button>
 </section>
 <section class="block gallery" id="gallery">
  <h2 class="section-head" data-reveal>GALLERY</h2>
  <figure class="gallery-photo" data-reveal><button class="photo-trigger" type="button" aria-label="갤러리 사진 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./wedding-photo-20261227.webp" alt="이상민과 최은윤의 웨딩 사진" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button></figure>
 </section>
 <section id="directions" class="directions-embed" aria-label="오시는 길">
- <iframe id="directions-frame" src="../?v=20261227-17" title="빌라드지디 수서 오시는 길 · 주차 및 셔틀버스 안내" loading="lazy" width="100%" height="1300"></iframe>
+ <iframe id="directions-frame" src="../?v=20261228-22" title="빌라드지디 수서 오시는 길 · 주차 및 셔틀버스 안내" loading="lazy" width="100%" height="1300"></iframe>
 </section>
 <section class="block" id="rsvp">
  <h2 class="section-head" data-reveal>RSVP</h2>
@@ -127,7 +133,7 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
 <section class="block" id="notice">
  <h2 class="section-head" data-reveal>NOTICE</h2>
  <h3 class="notice-heading" data-reveal>축하 화환 안내</h3>
- <p class="notice-message" data-reveal>식장 사정에 따라<br>화환은 정중히 사양합니다<br>좋은 마음만 감사히 받겠습니다</p>
+ <p class="notice-message" data-reveal>식장 사정에 따라<br>화환은 정중히 사양합니다.<br>좋은 마음만 감사히 받겠습니다.</p>
 </section>
 <section class="block" id="account">
  <h2 class="section-head" data-reveal>ACCOUNT</h2>
@@ -197,7 +203,7 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
 <input type="hidden" name="receipt_nonce" id="receipt-nonce">
 <button type="submit" class="action form-submit" id="rsvp-submit" disabled>참석 응답 연결 준비 중</button>
 <p class="form-status" id="rsvp-status" role="status">아직 구글 시트가 연결되지 않아 응답을 제출할 수 없습니다.</p>
-<p class="notice-text">전화번호는 받지 않습니다. 나중에 같은 기기·브라우저에서 다시 제출하면 이전 응답을 수정하도록 준비했습니다.</p>
+<p class="notice-text">응답 변경은 같은 기기·브라우저에서 다시 제출해 주세요.</p>
 </form>
 <div id="rsvp-confirmation" hidden role="status" aria-live="polite">
  <h3>참석 응답이 접수되었습니다.</h3>
@@ -237,18 +243,6 @@ function displayDday(){
 displayDday();
 setInterval(displayDday,1000);
 
-document.getElementById("add-calendar").addEventListener("click",function(){
- const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Sangmeeeee//Wedding Invitation//KO","BEGIN:VEVENT",
- "UID:wedding-20270214-1330@sangmeeeee.github.io","DTSTAMP:20261227T000000Z",
- "DTSTART:20270214T043000Z","DTEND:20270214T053000Z",
- "SUMMARY:이상민 & 최은윤 결혼식",
- "LOCATION:빌라드지디 수서\\, 서울시 강남구 밤고개로21길 79",
- "DESCRIPTION:2027년 2월 14일 오후 1시 30분 · 오시는 길: "+DIRECTIONS_URL,
- "END:VEVENT","END:VCALENDAR"].join("\r\n");
- const url=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));
- const link=document.createElement("a");link.href=url;link.download="wedding-2027-02-14.ics";document.body.appendChild(link);link.click();link.remove();
- setTimeout(function(){URL.revokeObjectURL(url)},1000);
-});
 
 const yesFields=document.getElementById("attending-fields");
 function updateAttendance(){
@@ -427,15 +421,19 @@ photoDialog.addEventListener("click",function(e){if(e.target===photoDialog)photo
 // Open the existing RSVP form in a compact, accessible modal.
 const rsvpDialog=document.getElementById("rsvp-dialog");
 const rsvpOpen=document.getElementById("rsvp-open");
+function syncRsvpViewport(){if(rsvpDialog.open&&window.visualViewport)rsvpDialog.style.setProperty("--rsvp-visible-height",Math.floor(window.visualViewport.height)+"px");}
+if(window.visualViewport)window.visualViewport.addEventListener("resize",syncRsvpViewport);
 rsvpOpen.addEventListener("click",function(){
  if(!confirmation.hidden){confirmation.hidden=true;form.hidden=false;status.textContent="";}
  rsvpDialog.showModal();
  document.documentElement.classList.add("rsvp-modal-open");
+ syncRsvpViewport();
 });
 document.getElementById("rsvp-close").addEventListener("click",function(){rsvpDialog.close()});
 document.getElementById("rsvp-done").addEventListener("click",function(){rsvpDialog.close()});
 rsvpDialog.addEventListener("close",function(){
  document.documentElement.classList.remove("rsvp-modal-open");
+ rsvpDialog.style.removeProperty("--rsvp-visible-height");
  rsvpOpen.focus({preventScroll:true});
 });
 rsvpDialog.addEventListener("click",function(e){
