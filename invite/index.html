@@ -17,6 +17,21 @@
 <link rel="stylesheet" href="./editorial-design.css?v=20261227-14">
 <script src="./scroll-reveal.js?v=20261227-8" defer></script>
 <script src="./no-zoom.js?v=20261227-14" defer></script>
+<style>
+/* Whole-image viewer: fit without cropping or interactive magnification. */
+.photo-trigger{display:block;width:100%;border:0;padding:0;background:transparent;line-height:0;touch-action:manipulation}
+.photo-trigger img{pointer-events:none}
+html.photo-modal-open,html.photo-modal-open body{overflow:hidden}
+#photo-dialog{position:fixed;inset:0;margin:auto;padding:0;border:0;max-width:100%;width:min(100%,720px);max-height:100%;height:100%;background:#171719;color:#fff;overscroll-behavior:contain;touch-action:pan-x pan-y}
+#photo-dialog:not([open]){display:none}
+#photo-dialog[open]{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
+#photo-dialog::backdrop{background:#171719ed}
+#photo-dialog .photo-top{display:flex;align-items:center;justify-content:flex-end;width:100%;min-height:44px;flex:0 0 44px}
+#photo-close{width:44px;height:44px;background:none;border:1px solid #ffffff55;border-radius:50%;color:white;position:relative}
+#photo-close::before,#photo-close::after{content:"";position:absolute;top:21px;left:12px;width:18px;height:1px;background:currentColor;transform:rotate(45deg)}
+#photo-close::after{transform:rotate(-45deg)}
+#photo-full{display:block;flex:0 1 auto;min-height:0;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom));object-fit:contain;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+</style>
 </head>
 <body>
 <div class="page">
@@ -24,7 +39,7 @@
  <div class="cover-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
  <div class="hero-composition">
   <h1 class="hero-title">Happy wedding day <span class="heart-icon" aria-hidden="true"></span></h1>
-  <div class="hero-image"><img src="./wedding-photo-20261227.webp" alt="서로를 바라보는 신랑 이상민과 신부 최은윤의 흑백 웨딩 사진" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high" draggable="false"></div>
+  <div class="hero-image"><button class="photo-trigger" type="button" aria-label="웨딩 사진 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./wedding-photo-20261227.webp" alt="서로를 바라보는 신랑 이상민과 신부 최은윤의 흑백 웨딩 사진" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high" draggable="false"></button></div>
   <div class="cover-date" aria-label="2027년 2월 14일"><span>FEB</span><strong>14</strong><span>2027</span></div>
  </div>
  <div class="hero-footer">
@@ -64,7 +79,7 @@
 </section>
 <section class="block gallery" id="gallery">
  <h2 class="section-head" data-reveal>GALLERY</h2>
- <figure class="gallery-photo" data-reveal><img src="./wedding-photo-20261227.webp" alt="이상민과 최은윤의 웨딩 사진" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></figure>
+ <figure class="gallery-photo" data-reveal><button class="photo-trigger" type="button" aria-label="갤러리 사진 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./wedding-photo-20261227.webp" alt="이상민과 최은윤의 웨딩 사진" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button></figure>
 </section>
 <section id="directions" class="directions-embed" aria-label="오시는 길">
  <iframe id="directions-frame" src="../?v=20261227-14" title="빌라드지디 수서 오시는 길 · 주차 및 셔틀버스 안내" loading="lazy" width="100%" height="1300"></iframe>
@@ -85,6 +100,10 @@
 </main>
 <footer>이상민 &amp; 최은윤<br><span>14 FEBRUARY 2027</span></footer>
 </div>
+<dialog id="photo-dialog" aria-label="웨딩 사진 전체 보기">
+ <div class="photo-top"><button id="photo-close" type="button" aria-label="사진 닫기" autofocus></button></div>
+ <img id="photo-full" alt="" draggable="false">
+</dialog>
 <dialog id="rsvp-dialog" aria-labelledby="rsvp-dialog-title">
  <header class="rsvp-modal-header">
   <h2 id="rsvp-dialog-title">참석 의사 전달하기</h2>
@@ -253,6 +272,27 @@ directionsFrame.addEventListener("load",setupDirections);
 window.addEventListener("resize",resizeDirections,{passive:true});
 window.addEventListener("orientationchange",resizeDirections,{passive:true});
 if(directionsFrame.contentDocument&&directionsFrame.contentDocument.readyState==="complete"&&directionsFrame.contentDocument.URL!=="about:blank")setupDirections();
+
+// Tapping a photo opens its unchanged source fitted to the viewport, never a zoomable viewer.
+const photoDialog=document.getElementById("photo-dialog");
+const photoFull=document.getElementById("photo-full");
+let photoTrigger=null;
+document.querySelectorAll(".photo-trigger").forEach(function(button){
+ button.addEventListener("click",function(){
+  const image=button.querySelector("img");
+  photoTrigger=button;
+  photoFull.src=image.currentSrc||image.src;
+  photoFull.alt=image.alt;
+  photoDialog.showModal();
+  document.documentElement.classList.add("photo-modal-open");
+ });
+});
+document.getElementById("photo-close").addEventListener("click",function(){photoDialog.close()});
+photoDialog.addEventListener("close",function(){
+ document.documentElement.classList.remove("photo-modal-open");
+ if(photoTrigger)photoTrigger.focus({preventScroll:true});
+});
+photoDialog.addEventListener("click",function(e){if(e.target===photoDialog)photoDialog.close()});
 
 // Open the existing RSVP form in a compact, accessible modal.
 const rsvpDialog=document.getElementById("rsvp-dialog");
