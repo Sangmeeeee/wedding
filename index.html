@@ -14,6 +14,11 @@
 <script>if(window.self!==window.top)document.documentElement.classList.add("embedded");</script>
 <script src="./invite/scroll-reveal.js?v=20261227-11" defer></script>
 <script src="./invite/no-zoom.js?v=20261227-14" defer></script>
+<style>
+.venue-map{width:100%;margin:22px auto 16px;position:relative;border:1px solid var(--line);background:var(--soft);padding:5px}
+.venue-map iframe{display:block;border:0;width:100%;height:clamp(225px,62vw,285px);pointer-events:none}
+.venue-map .map-credit{display:block;font-size:10px;line-height:1.4;text-align:right;color:var(--muted);padding:5px 3px 1px}
+</style>
 </head>
 <body>
 <main class="directions-page">
@@ -25,6 +30,10 @@
  <div class="address-line">
   <p id="address">서울시 강남구 밤고개로21길 79</p>
   <button type="button" id="copy" class="copy-button">복사</button>
+ </div>
+ <div class="venue-map" aria-label="빌라드지디 수서 위치 지도" data-reveal>
+  <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=127.1079%2C37.4695%2C127.1223%2C37.4788&amp;layer=mapnik&amp;marker=37.4741471%2C127.1150996" title="빌라드지디 수서 위치 지도" loading="lazy" referrerpolicy="no-referrer" tabindex="-1"></iframe>
+  <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
  </div>
  <nav class="map-buttons" aria-label="예식장 위치 및 길찾기">
   <a class="map-action" href="https://map.naver.com/p/entry/place/1973278943" target="_blank" rel="noopener noreferrer" aria-label="NAVER MAP, 빌라드지디 수서 위치">NAVER MAP</a>
