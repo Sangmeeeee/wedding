@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ed">
-<meta name="description" content="이상민 · 최은윤, 결혼합니다 · 2027. 02. 14. 일요일 오후 1시 30분 · 빌라드지디 수서">
+<meta name="description" content="이상민 · 최은윤의 결혼식에 초대합니다 · 2027. 02. 14. 일요일 오후 1시 30분 · 빌라드지디 수서">
 <meta property="og:type" content="website">
-<meta property="og:title" content="이상민 · 최은윤, 결혼합니다">
+<meta property="og:title" content="이상민 · 최은윤의 결혼식에 초대합니다">
 <meta property="og:description" content="2027. 02. 14. 일요일 오후 1시 30분 · 빌라드지디 수서">
-<meta property="og:url" content="https://sangmeeeee.github.io/wedding/invite/?share=20261228">
+<meta property="og:url" content="https://sangmeeeee.github.io/wedding/invite/?share=wedding">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="이상민 · 최은윤 모바일 청첩장">
 <meta property="og:image" content="https://sangmeeeee.github.io/wedding/invite/wedding-photo-20261227.webp">
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="1536">
 <meta property="og:image:alt" content="서로를 바라보는 이상민과 최은윤의 흑백 웨딩 사진">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="이상민 · 최은윤, 결혼합니다">
+<meta name="twitter:title" content="이상민 · 최은윤의 결혼식에 초대합니다">
 <meta name="twitter:description" content="2027. 02. 14. 일요일 오후 1시 30분 · 빌라드지디 수서">
 <meta name="twitter:image" content="https://sangmeeeee.github.io/wedding/invite/wedding-photo-20261227.webp">
 <title>이상민 &amp; 최은윤 | 모바일 청첩장</title>
@@ -229,7 +229,7 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
 /* Google Apps Script /exec URL 입력 전에는 RSVP 제출이 비활성화됩니다. */
 const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzmUZ4rJnL2AkOPJzysLfpHkCYMlP0dI5xoj_qO6I4bThX1hHnnb3etbvoPtafsV_yaLA/exec";
 const DIRECTIONS_URL = "https://sangmeeeee.github.io/wedding/";
-const WEDDING_URL = "https://sangmeeeee.github.io/wedding/invite/?share=20261228";
+const WEDDING_URL = "https://sangmeeeee.github.io/wedding/invite/?share=wedding";
 
 const weekdays=["일","월","화","수","목","금","토"];
 const cal=document.getElementById("calendar");
@@ -348,15 +348,15 @@ function copyLink(){
 const shareDialog=document.getElementById("share-dialog");
 const shareButton=document.getElementById("share-btn");
 function showShareOptions(){
- const message="이상민 · 최은윤, 결혼합니다\n저희의 새로운 시작에 함께해 주세요.\n2027. 02. 14. 일요일 오후 1시 30분 · 빌라드지디 수서\n"+WEDDING_URL;
+ const message="이상민 · 최은윤의 결혼식에 초대합니다\n귀한 걸음으로 축복해 주시면 감사하겠습니다.\n2027. 02. 14. 일요일 오후 1시 30분 · 빌라드지디 수서\n"+WEDDING_URL;
  const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  document.getElementById("share-sms").href=(ios?"sms:&body=":"sms:?body=")+encodeURIComponent(message);
- document.getElementById("share-email").href="mailto:?subject="+encodeURIComponent("이상민 · 최은윤, 결혼합니다")+"&body="+encodeURIComponent(message);
+ document.getElementById("share-email").href="mailto:?subject="+encodeURIComponent("이상민 · 최은윤의 결혼식에 초대합니다")+"&body="+encodeURIComponent(message);
  shareDialog.showModal();
  document.documentElement.classList.add("share-modal-open");
 }
 async function share(){
- const data={title:"이상민 · 최은윤, 결혼합니다",text:"저희의 새로운 시작에 함께해 주세요.",url:WEDDING_URL};
+ const data={title:"이상민 · 최은윤의 결혼식에 초대합니다",text:"귀한 걸음으로 축복해 주시면 감사하겠습니다.",url:WEDDING_URL};
  if(typeof navigator.share==="function"&&(!navigator.canShare||navigator.canShare(data))){
   try{await navigator.share(data);return;}catch(e){if(e.name==="AbortError")return;}
  }
