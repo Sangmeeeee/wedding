@@ -31,6 +31,30 @@ html.photo-modal-open,html.photo-modal-open body{overflow:hidden}
 #photo-close::before,#photo-close::after{content:"";position:absolute;top:21px;left:12px;width:18px;height:1px;background:currentColor;transform:rotate(45deg)}
 #photo-close::after{transform:rotate(-45deg)}
 #photo-full{display:block;flex:0 1 auto;min-height:0;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom));object-fit:contain;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+/* Account and notice follow the paper stationery palette. */
+#notice{padding-top:50px;padding-bottom:58px}
+#notice .section-head,#account .section-head{margin-bottom:18px}
+#notice .notice-heading,#account .account-heading{font-weight:400;font-size:19px;color:var(--ink);margin:0 auto 21px;text-align:center}
+#notice .notice-message{font:300 16px/2.0 var(--font);text-align:center;margin:0 auto;color:var(--ink)}
+#account{padding-top:50px;padding-bottom:55px}
+#account .section-sub{margin:0 auto 24px}
+.account-list{max-width:420px;margin:0 auto;text-align:left;border-top:1px solid var(--line)}
+.account-list details{border-bottom:1px solid var(--line)}
+.account-list summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:15px 4px;font-weight:400;cursor:pointer}
+.account-list summary::-webkit-details-marker{display:none}
+.account-list summary::after{content:"";width:9px;height:9px;border-right:1px solid var(--berry);border-bottom:1px solid var(--berry);transform:rotate(45deg);margin-right:8px}
+.account-list details[open] summary::after{transform:rotate(225deg)}
+.account-content{padding:4px 4px 18px;font-size:14px;color:var(--muted)}
+html.share-modal-open,html.share-modal-open body{overflow:hidden}
+#share-dialog{position:fixed;inset:0;margin:auto;width:min(390px,calc(100% - 36px));padding:23px;border:1px solid var(--line);border-radius:9px;background-color:var(--paper);background-image:var(--paper-image);background-size:auto,640px auto;color:var(--ink);box-shadow:0 16px 55px #27222630}
+#share-dialog::backdrop{background:#25222672}
+#share-dialog:not([open]){display:none}
+#share-dialog[open]{animation:rsvp-pop .32s cubic-bezier(.18,.8,.32,1.04) both}
+#share-dialog .share-modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}
+#share-dialog h2{font-size:18px;font-weight:400}
+#share-dialog .share-options{display:grid;gap:10px}
+#share-dialog .share-options a{display:block;width:100%;text-decoration:none;text-align:center;padding:11px 8px}
+@media(prefers-reduced-motion:reduce){#share-dialog[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -82,7 +106,7 @@ html.photo-modal-open,html.photo-modal-open body{overflow:hidden}
  <figure class="gallery-photo" data-reveal><button class="photo-trigger" type="button" aria-label="갤러리 사진 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./wedding-photo-20261227.webp" alt="이상민과 최은윤의 웨딩 사진" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button></figure>
 </section>
 <section id="directions" class="directions-embed" aria-label="오시는 길">
- <iframe id="directions-frame" src="../?v=20261227-14" title="빌라드지디 수서 오시는 길 · 주차 및 셔틀버스 안내" loading="lazy" width="100%" height="1300"></iframe>
+ <iframe id="directions-frame" src="../?v=20261227-16" title="빌라드지디 수서 오시는 길 · 주차 및 셔틀버스 안내" loading="lazy" width="100%" height="1300"></iframe>
 </section>
 <section class="block" id="rsvp">
  <h2 class="section-head" data-reveal>RSVP</h2>
@@ -90,16 +114,40 @@ html.photo-modal-open,html.photo-modal-open body{overflow:hidden}
  <p class="section-sub">참석 여부를 알려주시면<br>예식을 준비하는 데 큰 도움이 됩니다.</p>
  <button type="button" class="action secondary rsvp-trigger" id="rsvp-open" aria-haspopup="dialog" aria-controls="rsvp-dialog" data-reveal>참석 의사 전달하기</button>
 </section>
+<section class="block" id="notice">
+ <h2 class="section-head" data-reveal>NOTICE</h2>
+ <h3 class="notice-heading" data-reveal>축하 화환 안내</h3>
+ <p class="notice-message" data-reveal>식장 사정에 따라<br>화환은 정중히 사양합니다<br>좋은 마음만 감사히 받겠습니다</p>
+</section>
+<section class="block" id="account">
+ <h2 class="section-head" data-reveal>ACCOUNT</h2>
+ <h3 class="account-heading" data-reveal>마음 전하는 곳</h3>
+ <p class="section-sub" data-reveal>멀리서도 축하해 주시는<br>따뜻한 마음에 감사드립니다.</p>
+ <div class="account-list" data-reveal>
+  <details><summary>신랑 측 계좌번호</summary><div class="account-content">계좌 안내 준비 중입니다.</div></details>
+  <details><summary>신부 측 계좌번호</summary><div class="account-content">계좌 안내 준비 중입니다.</div></details>
+ </div>
+</section>
 <section class="block" id="share">
  <img class="ribbon-mark" src="./pencil/ribbon.webp" width="256" height="249" alt="" aria-hidden="true" data-reveal>
  <h2 class="section-head" data-reveal>SHARE</h2>
  <p class="section-sub">소중한 분들께 청첩장을 전해주세요.</p>
- <div class="share-bar" data-reveal><button type="button" class="action secondary" id="share-btn">청첩장 공유하기</button><button type="button" class="action secondary" id="copy-link">링크 복사하기</button></div>
+ <div class="share-bar" data-reveal><button type="button" class="action secondary" id="share-btn" aria-haspopup="dialog">청첩장 공유하기</button><button type="button" class="action secondary" id="copy-link">링크 복사하기</button></div>
  <p class="notice-text" id="share-status" role="status"></p>
 </section>
 </main>
 <footer>이상민 &amp; 최은윤<br><span>14 FEBRUARY 2027</span></footer>
 </div>
+<dialog id="share-dialog" aria-labelledby="share-dialog-title">
+ <div class="share-modal-header">
+  <h2 id="share-dialog-title">청첩장 공유하기</h2>
+  <button type="button" class="rsvp-close" id="share-close" aria-label="공유 창 닫기" autofocus></button>
+ </div>
+ <div class="share-options">
+  <a class="action secondary" id="share-sms" href="#">문자로 보내기</a>
+  <a class="action secondary" id="share-email" href="#">이메일로 보내기</a>
+ </div>
+</dialog>
 <dialog id="photo-dialog" aria-label="웨딩 사진 전체 보기">
  <div class="photo-top"><button id="photo-close" type="button" aria-label="사진 닫기" autofocus></button></div>
  <img id="photo-full" alt="" draggable="false">
@@ -227,13 +275,31 @@ function copyLink(){
  }
  window.prompt("아래 링크를 복사해 주세요.",link);return Promise.resolve();
 }
-function share(){
- if(navigator.share){
-  navigator.share({title:"이상민 & 최은윤 모바일 청첩장",text:"2027년 2월 14일 오후 1시 30분 · 빌라드지디 수서",url:WEDDING_URL})
-   .catch(function(e){if(e.name!=="AbortError")copyLink()});
- }else copyLink();
+const shareDialog=document.getElementById("share-dialog");
+const shareButton=document.getElementById("share-btn");
+function showShareOptions(){
+ const message="이상민 & 최은윤 모바일 청첩장\n2027년 2월 14일 오후 1시 30분 · 빌라드지디 수서\n"+WEDDING_URL;
+ const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ document.getElementById("share-sms").href=(ios?"sms:&body=":"sms:?body=")+encodeURIComponent(message);
+ document.getElementById("share-email").href="mailto:?subject="+encodeURIComponent("이상민 & 최은윤 모바일 청첩장")+"&body="+encodeURIComponent(message);
+ shareDialog.showModal();
+ document.documentElement.classList.add("share-modal-open");
 }
-document.getElementById("share-btn").addEventListener("click",share);
+async function share(){
+ const data={title:"이상민 & 최은윤 모바일 청첩장",text:"2027년 2월 14일 오후 1시 30분 · 빌라드지디 수서",url:WEDDING_URL};
+ if(typeof navigator.share==="function"&&(!navigator.canShare||navigator.canShare(data))){
+  try{await navigator.share(data);return;}catch(e){if(e.name==="AbortError")return;}
+ }
+ showShareOptions();
+}
+shareButton.addEventListener("click",share);
+document.getElementById("share-close").addEventListener("click",function(){shareDialog.close()});
+shareDialog.addEventListener("close",function(){document.documentElement.classList.remove("share-modal-open");shareButton.focus({preventScroll:true})});
+shareDialog.addEventListener("click",function(e){
+ if(e.target!==shareDialog)return;
+ const b=shareDialog.getBoundingClientRect();
+ if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)shareDialog.close();
+});
 
 document.getElementById("copy-link").addEventListener("click",copyLink);
 
