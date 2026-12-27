@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fff9f3">
+<meta name="theme-color" content="#4e3c31">
 <meta name="description" content="이상민 ♥ 최은윤 | 2027년 2월 14일 오후 1시 30분 | 빌라드지디 수서">
 <meta property="og:type" content="website">
 <meta property="og:title" content="이상민 ♥ 최은윤 · Wedding Invitation">
@@ -84,347 +84,204 @@ footer{text-align:center;color:#987c76;font-size:11px;padding:35px 20px 42px;let
 @media(max-width:370px){section.block{padding:56px 20px}section.block:before{left:20px;right:20px}.hero{padding-left:20px;padding-right:20px}.inner{padding:0 20px}.rsvp-card{padding:18px 15px}.gallery-grid{gap:7px}.segmented span{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-
-/* 2026-12-27: Entire invitation styled as a simple, modern, kitsch winning ticket.
-   Black ink / soft white / candy pink. No gold. Layout content unchanged. */
+/* 2026-12-27 MINIMAL DESIGN; FULL SCREEN CHOCOLATE WRAP; NO KITSCH OR GOLD */
 :root{
- --paper:#fff9f3;
- --wine:#f04c87;
- --wineDark:#222126;
- --ink:#252227;
- --muted:#665c5e;
- --line:#29252a;
- --card:#fffdf9;
+  --paper:#f7f5f1;--wine:#665248;--wineDark:#272625;
+  --ink:#282726;--muted:#766f6a;--line:#d9d3cd;--card:#fffdfb;
 }
-html,body{background:#e9e5e0}
-body{font-family:"Gowun Dodum","Apple SD Gothic Neo",sans-serif;color:var(--ink)}
-.page{
- max-width:540px;
- background:
-  repeating-linear-gradient(0deg,transparent 0px,transparent 27px,rgba(70,39,49,.012) 27px,rgba(70,39,49,.012) 28px),
-  var(--paper);
- border-left:1px solid #282326;border-right:1px solid #282326;
- box-shadow:0 12px 50px rgba(37,29,35,.18);
+html,body{background:#eae7e3}
+body{color:var(--ink);font-family:"Gowun Dodum","Apple SD Gothic Neo",sans-serif}
+.page{background:var(--paper);max-width:570px;overflow:hidden;box-shadow:0 0 36px #2e221820}
+header.hero{padding:71px 27px 77px}
+header.hero:before{display:none}
+.hero .eyebrow{color:#847568;letter-spacing:.22em}
+.hero .lead{font-size:12px;color:var(--muted)}
+.hero-title{font-size:clamp(50px,12vw,72px);line-height:1.1;color:#36302d;margin:12px 0 10px}
+.hero-title em{font-style:italic;color:#706158;font-size:.7em;line-height:1.25}
+.hero .photo-slot{background:#eeebe6;border:1px solid #dbd4cf;box-shadow:none;max-width:385px}
+.hero .photo-slot:before{border-color:#fff8}
+.photo-slot .ph{color:#a09a94}
+.photo-slot .ph small{color:#a09a94}
+.names{color:#403935}
+.names b{color:#85766c}
+.hero-date{color:#665248}
+.hero-place{color:#796f69}
+.scroll-note{color:#9b8f89}
+.scroll-note:after{background:#9b8f89}
+section.block{padding-top:74px;padding-bottom:80px}
+section.block:before{background:#d9d3cd}
+section.block .eyebrow{color:#82776e}
+.section-head{color:#3c3531}
+.invitation-copy{color:#49413c}
+.family strong{color:#413a34}
+.date-frame{background:#fefdfb;border-color:#dbd3cc}
+.month{color:#5c4c42}
+.calendar .wedding:before{background:#655246}
+.calendar .sun{color:#655246}
+.countdown{color:#675348}
+.action{border-radius:3px;border-color:#443a35;background:#443a35}
+.action:hover{background:#292524}
+.action.secondary{background:transparent;color:#443a35}
+.action.secondary:hover{background:#eee8e0}
+.rsvp-card{background:#fffefa;border-color:#e5dcd4}
+.segmented input:checked+span{background:#eee8e1;border-color:#6c5c50;color:#392f2b}
+.field-control:focus{border-color:#6c5c50;outline-color:#6c5c5033}
+.form-consent input{accent-color:#57463d}
+.map-qr{border-color:#d9d3cd}
+footer{color:#8e8179}
+.bottom-nav{background:#f8f6f1f2;border-color:#ddd7d0}
+.bottom-nav a,.bottom-nav button{color:#493d37}
+.bottom-nav a+a,.bottom-nav button{border-color:#ddd7d0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* THE FIRST SCREEN IS THE ENTIRE CHOCOLATE WRAPPER; NO CENTERED MOCKUP */
+.choco-sequence{
+  position:relative;
+  height:205vh;height:205svh;
+  min-height:1000px;
+  background:#f7f5f1;
 }
-.hero{padding:42px 26px 44px;text-align:center;position:relative}
-header.hero:before{
- content:"ADMIT ONE";width:auto;height:auto;border:0;
- display:inline-block;margin:0 auto 16px;padding:5px 18px;
- background:var(--wine);color:#fff;font:700 12px/1.6 var(--font);
- letter-spacing:.15em;transform:rotate(-4deg);
-}
-.ticket-no{
- display:flex;justify-content:space-between;gap:8px;
- align-items:center;max-width:425px;margin:0 auto 18px;
- border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
- padding:7px 2px;font:700 10px/1.5 var(--font);letter-spacing:.1em;
-}
-.ticket-no .highlight{color:#d7306b}
-.hero .eyebrow{font:700 11px/1.5 var(--font);letter-spacing:.2em;color:#292126}
-.hero .lead{font-size:13px;margin:12px 0 19px;color:var(--muted)}
-.hero-title{
- font-family:"DM Serif Display",Georgia,serif;
- font-size:clamp(57px,13.5vw,78px);font-weight:400;
- color:var(--ink);letter-spacing:-.05em;line-height:.99;
- margin:9px 0 8px;
-}
-.hero-title em{font-family:inherit;font-size:.9em;font-style:italic;line-height:1.12;color:var(--wine);display:block}
-.hero .photo-slot{
- margin:26px auto 25px;max-width:375px;aspect-ratio:4/5;
- background:repeating-linear-gradient(-45deg,#fbf5ef,#fbf5ef 13px,#f3ece7 13px,#f3ece7 14px);
- border:2px solid var(--ink);box-shadow:7px 7px 0 #f04c87;
- transform:rotate(-1deg);
-}
-.hero .photo-slot:before{inset:8px;border:1px solid #34292c48}
-.photo-slot .ph{color:#5d5151;font-family:var(--font);font-weight:700;letter-spacing:.18em}
-.photo-slot .ph small{color:#8d7c7b;font-weight:400}
-.hero .names{font:700 26px/1.6 var(--serif);margin:13px 0 4px;letter-spacing:-.045em;color:var(--ink)}
-.hero .names b{color:var(--wine);font-size:20px}
-.hero-date{font:400 21px "DM Serif Display",Georgia,serif;letter-spacing:.06em;color:var(--ink)}
-.hero-place{font-size:14px;color:var(--muted)}
-.scroll-note{margin-top:18px;letter-spacing:.13em;font-weight:700}
-.scroll-note:after{background:var(--wine);height:28px;width:2px}
-.ticket-stub{
- border:2px solid var(--ink);background:#fffdf9;
- padding:14px;display:grid;grid-template-columns:1fr auto;
- gap:5px;align-items:center;margin:24px auto 0;max-width:420px;
- transform:rotate(1.25deg);box-shadow:5px 5px 0 #f3c3d2;
-}
-.ticket-stub strong{display:block;text-align:left;font:700 12px var(--font);letter-spacing:.13em}
-.ticket-stub small{display:block;text-align:left;font:400 11px var(--font);color:var(--muted)}
-.ticket-stub .stub-num{padding-left:11px;border-left:1px dashed #66565e;font:700 14px var(--font);color:var(--wine)}
-.ticket-spacer{position:relative;width:100%;height:27px;background:var(--paper)}
-.ticket-spacer:before{
- content:"";position:absolute;top:50%;left:22px;right:22px;
- height:2px;background:repeating-linear-gradient(to right,var(--ink) 0 10px,transparent 10px 18px);
- transform:translateY(-50%);
-}
-.ticket-spacer:after{
- content:"";position:absolute;top:50%;left:-12px;
- width:22px;height:22px;border:1px solid var(--ink);
- border-radius:50%;background:#e9e5e0;
- transform:translateY(-50%);box-shadow:calc(min(540px, 100vw) - 2px) 0 0 -1px #e9e5e0;
-}
-main{padding-top:0}
-section.block{padding:59px 26px 65px}
-section.block:before{
- left:23px;right:23px;top:0;height:2px;
- background:repeating-linear-gradient(to right,var(--ink) 0 9px,transparent 9px 18px);
-}
-section.block .eyebrow{
- display:inline-block;background:#fffdf9;border:1px solid var(--ink);
- padding:4px 11px;color:var(--ink);
- font:700 10px/1.5 var(--font);letter-spacing:.15em;
- transform:rotate(-2deg);
-}
-.section-head{
- font-family:"DM Serif Display",Georgia,serif;
- color:var(--ink);font-weight:400;
- font-size:39px;margin:11px 0 22px;letter-spacing:-.025em;
-}
-.section-sub{color:var(--muted);line-height:1.8}
-.invitation-copy{font-size:15px;line-height:2.2}
-.family{border-top:1px solid #c7beb6;padding-top:22px;margin-top:30px}
-.family strong{color:var(--ink)}
-.date-frame{background:#fffdf9;border:2px solid var(--ink);box-shadow:5px 5px 0 #f6d0df;padding:25px 17px}
-.month{color:var(--ink);font-size:27px}
-.calendar .sun{color:var(--wine)}
-.calendar .wedding:before{background:var(--wine);border-radius:50%;box-shadow:0 0 0 2px #fffdf9 inset}
-.countdown{color:var(--ink);margin-top:26px}
-.countdown span{color:#e63e79}
-.gallery-grid .photo-slot{
- background:repeating-linear-gradient(145deg,#faf4ee,#faf4ee 16px,#f3eae2 16px,#f3eae2 17px);
- border:2px solid var(--ink);border-radius:0;box-shadow:3px 3px 0 #f3c2d1;
-}
-.gallery-grid .photo-slot:before{border:1px solid #3332}
-.rsvp-card{
- border:2px solid var(--ink);
- background:#fffdfa;
- padding:23px 19px;box-shadow:6px 6px 0 #f5c5d4;
-}
-.rsvp-card label.field{color:var(--ink)}
-.field-control{border:1px solid #827577;background:#fff;border-radius:0}
-.field-control:focus{border-color:var(--wine)}
-.segmented span{border-radius:0;border:1px solid #a59b97}
-.segmented input:checked+span{background:#fbd9e5;border:1px solid #df3d7a;color:#37232c}
-.form-consent input{accent-color:var(--wine)}
-.action,.action.secondary{
- border:2px solid var(--ink);border-radius:0;
- background:var(--ink);color:white;
- font-weight:700;box-shadow:4px 4px 0 #f0b4c9;
-}
-.action:hover{background:#383036}
-.action.secondary{background:#fff;color:var(--ink)}
-.action.secondary:hover{background:#fbdfeb}
-.map-qr{border:2px solid var(--ink);width:176px;height:176px;box-shadow:5px 5px 0 #f4c1d2}
-.map-caption{color:var(--muted)}
-footer{
- border-top:2px dashed var(--ink);
- color:var(--ink);font-weight:700;letter-spacing:.08em;
- padding:36px 22px 68px;
-}
-footer:after{
- content:"KEEP THIS TICKET  ·  NO. 021427";
- display:block;color:#e63d77;
- font:700 11px/1.8 var(--font);letter-spacing:.12em;margin-top:14px;
-}
-.bottom-nav{
- background:rgba(255,250,245,.97);border-top:2px solid var(--ink);
- box-shadow:0 -3px 15px #5d455019;
-}
-.bottom-nav a,.bottom-nav button{color:var(--ink)}
-.bottom-nav a+a,.bottom-nav button{border-left:1px dashed #9f9494}
-.bottom-nav a:first-child{background:#f9deea}
-@keyframes ticketIn{
-  from{opacity:0;transform:translateY(32px) rotate(-2deg) scale(.97)}
-  to{opacity:1;transform:translateY(0) rotate(1.25deg) scale(1)}
-}
-.hero .ticket-stub{animation:ticketIn .95s cubic-bezier(.18,.85,.25,1) both}
-.ticket-motion section.block{opacity:0;transform:translateY(38px);transition:opacity .68s ease,transform .68s cubic-bezier(.2,.78,.25,1)}
-.ticket-motion section.block.ticket-visible{opacity:1;transform:translateY(0)}
-@media(max-width:370px){
- .hero{padding:35px 19px 40px}
- .hero-title{font-size:58px}
- section.block{padding:50px 18px 58px}
- section.block:before{left:18px;right:18px}
- .ticket-stub{padding:12px 10px}
-}
-@media(prefers-reduced-motion:reduce){
- .hero .ticket-stub{animation:none!important;transform:none!important}
- .ticket-motion section.block{opacity:1!important;transform:none!important;transition:none!important}
-}
-
-
-/* INTERACTIVE CHOCOLATE UNWRAPPING INTRO — original minimal kitsch design. */
-.page{overflow:visible}
-.unwrap-intro{
-  height:188vh;height:188svh;
-  min-height:940px;
-  position:relative;background:#fff9f3;
-}
-.unwrap-pin{
+.choco-screen{
   position:sticky;top:0;
   height:100vh;height:100svh;
-  min-height:570px;
-  overflow:hidden;
-  padding:clamp(23px,5svh,48px) 16px 18px;
-  background:
-    radial-gradient(circle at 85% 7%,#fce6ee 0,transparent 43%),
-    radial-gradient(circle at 9% 87%,#f8e7e2 0,transparent 34%),
-    #fff9f3;
-  display:flex;align-items:center;justify-content:space-around;flex-direction:column;
-  text-align:center;
+  min-height:0;
+  overflow:hidden;isolation:isolate;
+  background:#f6f3ee;
 }
-.unwrap-pin::before,.unwrap-pin::after{
-  content:"";position:absolute;left:15px;right:15px;height:2px;
-  background:repeating-linear-gradient(to right,#33282c 0 10px,transparent 10px 18px);
-  opacity:.75;pointer-events:none;
-}
-.unwrap-pin::before{top:13px}.unwrap-pin::after{bottom:13px}
-.unwrap-intro-head{z-index:5;position:relative;flex:0 0 auto}
-.unwrap-intro-head .tiny{
-  display:inline-block;padding:5px 13px;background:#f44e8c;
-  color:#fff;letter-spacing:.12em;font:700 11px/1.3 "Gowun Dodum",sans-serif;
-  transform:rotate(-3deg);
-}
-.unwrap-intro-head h2{
-  font:400 clamp(39px,10vw,59px)/.98 "DM Serif Display",Georgia,serif;
-  color:#272126;margin:13px 0 5px;letter-spacing:-.055em;
-}
-.unwrap-intro-head h2 em{color:#ec4083;font-style:italic}
-.unwrap-intro-head p{font-size:12px;color:#6a5e5e;margin:5px 0 0}
-.unwrap-stage{
-  position:relative;z-index:1;
-  width:min(100%,400px);
-  height:clamp(344px,51svh,432px);
-  min-height:344px;max-height:432px;
-  margin:-4px auto 0;overflow:visible;
-}
-.unwrap-stage:before{
-  content:"";position:absolute;inset:7% 8% 9%;
-  background:radial-gradient(ellipse,#f5a7bb66,transparent 67%);
-  filter:blur(18px);
-}
-.unwrap-ticket{
-  position:absolute;top:22px;left:12%;right:12%;height:320px;max-height:90%;
-  border:2px solid #2d2628;background:#fffdf8;
-  box-shadow:6px 7px 0 #f8adca,0 17px 25px #3e252844;
-  color:#282126;z-index:1;opacity:.98;
-  transform:translate3d(0,111px,0) rotate(-2deg);
-  will-change:transform;
-}
-.unwrap-ticket:before,.unwrap-ticket:after{
-  content:"";position:absolute;top:52%;width:19px;height:19px;
-  border:2px solid #2d2628;border-radius:50%;background:#fff9f3;
-  transform:translateY(-50%);z-index:2;
-}
-.unwrap-ticket:before{left:-12px}.unwrap-ticket:after{right:-12px}
-.unwrap-ticket-inside{
-  position:absolute;inset:10px;
-  border:1px dashed #5a4d4f;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:9px;padding:15px;
-}
-.unwrap-ticket-no{font:700 10px/1.5 "Gowun Dodum",sans-serif;letter-spacing:.12em;color:#e83c7c}
-.unwrap-ticket-congrats{font:700 10px/1.3 "Gowun Dodum",sans-serif;letter-spacing:.16em}
-.unwrap-ticket-title{
-  font:400 clamp(34px,9vw,45px)/.93 "DM Serif Display",Georgia,serif;
-  margin:6px 0 0;letter-spacing:-.055em;
-}
-.unwrap-ticket-title em{font-style:italic;color:#ed4585}
-.unwrap-ticket-rule{width:58%;height:2px;background:#2d2628}
-.unwrap-ticket-names{font:700 17px/1.5 "Noto Serif KR",serif;letter-spacing:-.065em}
-.unwrap-ticket-date{font:400 14px/1.4 "DM Serif Display",Georgia,serif;letter-spacing:.055em}
-.unwrap-ticket-place{font:500 11px/1.5 "Gowun Dodum",sans-serif;color:#665b5b}
-.unwrap-choc{
-  position:absolute;z-index:3;top:102px;left:8%;right:8%;bottom:8px;
-  border:9px solid #603628;outline:1px solid #44261e;
-  border-radius:5px;background:#4f2b25;overflow:hidden;
-  box-shadow:0 15px 28px #37202166;
-  will-change:transform,opacity;
-}
-.unwrap-choc-grid{
-  position:absolute;inset:6px;
-  display:grid;grid-template-columns:repeat(4,1fr);
-  grid-template-rows:repeat(3,1fr);gap:5px;
-}
-.unwrap-choc-grid i{
-  display:block;border-radius:5px;
-  background:linear-gradient(140deg,#81503c,#593225 48%,#41231c);
-  border:3px ridge #7c4b39;box-shadow:inset 2px 2px 6px #a36b4a66;
-}
-.unwrap-choc-caption{
-  position:absolute;bottom:13px;left:10px;right:10px;
-  color:#fff2e3;font:700 10px/1.5 "Gowun Dodum",sans-serif;letter-spacing:.08em;
-  text-shadow:0 2px 3px #20110f;
-}
-.unwrap-foil{
-  position:absolute;top:81px;bottom:0;width:50.4%;
-  z-index:4;
-  border:2px solid #2d2628;
-  background:
-    repeating-linear-gradient(90deg,#f47da5 0 9px,#eb6598 9px 12px,#f67eaa 12px 20px),
-    #f36b9e;
-  box-shadow:0 10px 18px #42232940;
-  will-change:transform,opacity;
+.choco-ticket{
+  position:absolute;z-index:1;
+  top:50%;left:50%;
+  width:min(84%,420px);height:min(74%,620px);
+  transform:translate(-50%,-50%) scale(.94);
+  background:#fffdf9;border:1px solid #c7beb4;
+  box-shadow:0 13px 40px #3d312526;
+  color:#37312d;
   display:flex;align-items:center;justify-content:center;
+  padding:16px;
 }
-.unwrap-foil:before{
-  content:"";position:absolute;inset:8px;
-  border:2px solid #fff4ed;pointer-events:none;opacity:.85;
+.choco-ticket:before,.choco-ticket:after{
+ content:"";position:absolute;top:51%;
+ width:28px;height:28px;border-radius:50%;
+ background:#f6f3ee;border:1px solid #c7beb4;
 }
-.unwrap-foil-left{left:4%;transform-origin:left center;border-right:1px dashed #fff}
-.unwrap-foil-right{right:4%;transform-origin:right center;border-left:1px dashed #fff}
-.unwrap-foil-word{
-  position:relative;z-index:1;
-  color:#fffdf3;font:400 clamp(34px,10vw,47px)/1 "DM Serif Display",Georgia,serif;
-  text-shadow:2px 3px 0 #7c3551;
+.choco-ticket:before{left:-15px}
+.choco-ticket:after{right:-15px}
+.choco-ticket-inner{
+ border:1px solid #d9d0c9;width:100%;height:100%;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ text-align:center;gap:13px;padding:14px 17px;
 }
-.unwrap-foil-left .unwrap-foil-word{transform:rotate(-7deg)}
-.unwrap-foil-right .unwrap-foil-word{transform:rotate(8deg)}
-.unwrap-sticker{
-  position:absolute;z-index:5;
-  top:51%;left:50%;
-  transform:translate(-50%,-50%) rotate(-8deg);
-  background:#fffef9;border:2px solid #2d2628;padding:8px 13px;
-  color:#272126;font:700 11px "Gowun Dodum",sans-serif;
-  letter-spacing:.07em;box-shadow:3px 3px 0 #c9336a;
-  white-space:nowrap;pointer-events:none;
+.choco-ticket-inner .topline{
+  font:400 11px/1.5 "Gowun Dodum",sans-serif;
+  letter-spacing:.15em;color:#86796e
 }
-.unwrap-controls{z-index:5;display:flex;flex-direction:column;align-items:center;gap:9px}
-.unwrap-open{
-  border:2px solid #2b2528;border-radius:0;min-width:186px;min-height:49px;
-  background:#272126;color:#fff;font:700 14px "Gowun Dodum",sans-serif;
-  box-shadow:5px 5px 0 #f4a5bf;
-  padding:10px 18px;
+.choco-ticket-inner h2{
+  font:400 clamp(40px,10vw,62px)/1.06 "DM Serif Display",Georgia,serif;
+  margin:6px 0 3px;letter-spacing:-.05em;color:#302d2a;
 }
-.unwrap-open:focus-visible{outline:3px solid #f05a91;outline-offset:4px}
-.unwrap-swipe{color:#66575c;font:700 12px "Gowun Dodum",sans-serif;letter-spacing:.04em}
-.unwrap-swipe b{display:inline-block;color:#e3447e;animation:unwrap-bounce 1.5s ease-in-out infinite}
-@keyframes unwrap-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-.unwrap-intro.is-revealed .unwrap-ticket{
-  animation:unwrap-glow 1.6s ease-out .3s 1;
+.choco-ticket-inner .ticket-rule{width:76%;height:1px;background:#c8bcb1;margin:10px 0}
+.choco-ticket-inner .couple{font:500 21px/1.6 "Noto Serif KR",serif;letter-spacing:-.055em}
+.choco-ticket-inner .when{font:400 17px/1.4 "DM Serif Display",Georgia,serif;letter-spacing:.04em}
+.choco-ticket-inner .where{font:400 12px/1.75 "Gowun Dodum",sans-serif;color:#615a54}
+.choco-ticket-inner .serial{font:400 10px/1.4 "Gowun Dodum",sans-serif;letter-spacing:.12em;color:#9a8e86}
+.choco-chocolate{
+  position:absolute;z-index:2;inset:0;
+  background:#422a20;overflow:hidden;
+  box-shadow:inset 0 0 70px #20130b96;
 }
-@keyframes unwrap-glow{
-  0%,100%{filter:brightness(1)}
-  45%{filter:brightness(1.12)}
+.choco-grid{
+  position:absolute;inset:5% 7%;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(5,1fr);
+  gap:clamp(5px,2vw,11px);
+  opacity:.95;
 }
-@media(max-height:670px){
- .unwrap-pin{min-height:0;padding-top:15px;padding-bottom:11px}
- .unwrap-intro-head h2{font-size:40px;margin:8px 0 2px}
- .unwrap-stage{height:clamp(290px,49svh,350px);min-height:290px}
- .unwrap-ticket{height:275px}
- .unwrap-ticket-inside{gap:6px;padding:11px}
- .unwrap-ticket-title{font-size:33px}
- .unwrap-choc{top:90px}
- .unwrap-foil{top:75px}
- .unwrap-controls{gap:5px}
- .unwrap-open{min-height:42px}
+.choco-grid i{
+  border:5px ridge #6a4635;
+  border-radius:8px;
+  box-shadow:inset 5px 5px 9px #a4765444,inset -7px -9px 11px #1c120e8c,2px 2px 5px #120b0880;
+  background:linear-gradient(140deg,#80553e 0%,#5a392b 48%,#39251d 100%);
+}
+.choco-wrap-half{
+  position:absolute;top:0;bottom:0;z-index:3;width:50.2%;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,transparent 2px 7px),
+    linear-gradient(150deg,#4e3c31 0%,#665348 32%,#4e3d33 72%,#3c302a 100%);
+  box-shadow:inset 0 0 48px #1e171258;
+  will-change:transform,opacity;
+}
+.choco-wrap-left{left:0;border-right:1px solid #947e6a}
+.choco-wrap-right{right:0;border-left:1px solid #947e6a}
+.choco-wrap-half:before{
+  content:"";position:absolute;top:20px;bottom:20px;
+  width:1px;background:rgba(240,228,205,.27)
+}
+.choco-wrap-left:before{left:22px}
+.choco-wrap-right:before{right:22px}
+.choco-cover-details{
+  position:absolute;z-index:4;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;color:#f7f0e6;
+  padding:30px;
+  pointer-events:none;
+}
+.choco-cover-details:before,.choco-cover-details:after{
+  content:"";height:1px;background:#e0cabb73;width:min(78%,360px)
+}
+.choco-cover-details:before{margin-bottom:29px}
+.choco-cover-details:after{margin-top:29px}
+.choco-cover-kicker{
+ font:400 11px/1.5 "Gowun Dodum",sans-serif;
+ letter-spacing:.24em;color:#e7d8ca
+}
+.choco-cover-details h2{
+ margin:9px 0 2px;
+ font:400 clamp(80px,19vw,125px)/1.13 "DM Serif Display",Georgia,serif;
+ letter-spacing:-.065em;color:#fff5e9;
+}
+.choco-cover-details .cover-sub{
+ font:400 12px/1.6 "Gowun Dodum",sans-serif;
+ letter-spacing:.17em;color:#e0cfc0
+}
+.choco-cover-details .cover-date{
+ font:400 15px/1.6 "DM Serif Display",Georgia,serif;
+ letter-spacing:.12em;margin-top:25px;color:#fff5e9
+}
+.choco-cover-bottom{
+  position:absolute;z-index:6;left:0;right:0;bottom:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:24px 16px max(34px,env(safe-area-inset-bottom));
+}
+.choco-open{
+ background:#f5efe8;color:#352b25;border:1px solid #f5efe8;
+ padding:13px 27px;min-height:48px;min-width:165px;
+ font:600 13px "Gowun Dodum",sans-serif;letter-spacing:.055em;
+ border-radius:2px;
+ box-shadow:0 8px 19px #2017114d;
+}
+.choco-open:focus-visible{outline:3px solid white;outline-offset:4px}
+.choco-scroll{
+ font:400 11px "Gowun Dodum",sans-serif;
+ color:#f9ede0;letter-spacing:.14em;text-align:center;
+}
+.choco-scroll span{display:block;font-size:18px;line-height:1.25}
+.choco-sequence.is-open .choco-scroll{color:#6b605a}
+.choco-sequence.is-open .choco-open{background:#44352d;color:#fff;border-color:#44352d}
+@media(min-width:570px){
+ .choco-screen{border-left:1px solid #584538;border-right:1px solid #584538}
+}
+@media(max-height:650px){
+ .choco-cover-details h2{font-size:75px}
+ .choco-cover-details:before{margin-bottom:14px}
+ .choco-cover-details:after{margin-top:14px}
+ .choco-cover-details .cover-date{margin-top:9px}
+ .choco-ticket-inner{gap:7px}
+ .choco-ticket-inner h2{font-size:38px}
+ .choco-ticket-inner .couple{font-size:18px}
+ .choco-cover-bottom{gap:7px;padding-bottom:18px}
+ .choco-open{min-height:42px}
 }
 @media(prefers-reduced-motion:reduce){
- .unwrap-swipe b{animation:none}
- .unwrap-intro.is-revealed .unwrap-ticket{animation:none}
- .unwrap-ticket,.unwrap-choc,.unwrap-foil,.unwrap-sticker{will-change:auto!important}
+ .choco-wrap-half,.choco-chocolate{will-change:auto}
 }
 
 </style>
@@ -432,57 +289,50 @@ footer:after{
 <body>
 <div class="page">
 
-<section class="unwrap-intro" id="unwrap-intro" aria-label="초콜릿 포장 안의 웨딩 티켓 열기">
-  <div class="unwrap-pin">
-    <div class="unwrap-intro-head">
-      <span class="tiny">A SWEET SURPRISE</span>
-      <h2>Unwrap <em>our day!</em></h2>
-      <p>두 사람의 특별한 초대권이 도착했어요.</p>
-    </div>
-    <div class="unwrap-stage" id="unwrap-stage">
-      <div class="unwrap-ticket" id="unwrap-ticket" aria-label="웨딩 티켓: 이상민, 최은윤, 2027년 2월 14일">
-        <div class="unwrap-ticket-inside">
-          <span class="unwrap-ticket-no">NO. 021427 · ADMIT ONE</span>
-          <span class="unwrap-ticket-congrats">★ CONGRATULATIONS ★</span>
-          <div class="unwrap-ticket-title">You’re<em>invited!</em></div>
-          <div class="unwrap-ticket-rule"></div>
-          <div class="unwrap-ticket-names">이상민 ♥ 최은윤</div>
-          <div class="unwrap-ticket-date">FEBRUARY 14, 2027</div>
-          <div class="unwrap-ticket-place">오후 1시 30분 · 빌라드지디 수서</div>
-        </div>
+<section class="choco-sequence" id="choco-sequence" aria-label="초콜릿 포장을 열고 결혼식 초대권 확인하기">
+  <div class="choco-screen">
+    <div class="choco-ticket" id="choco-ticket">
+      <div class="choco-ticket-inner">
+        <span class="topline">YOU ARE INVITED</span>
+        <h2>Our<br>Wedding</h2>
+        <span class="ticket-rule"></span>
+        <span class="couple">이상민 &amp; 최은윤</span>
+        <span class="when">FEBRUARY 14, 2027</span>
+        <span class="where">오후 1시 30분<br>빌라드지디 수서</span>
+        <span class="serial">PRIVATE INVITATION · 021427</span>
       </div>
-      <div class="unwrap-choc" id="unwrap-choc" aria-hidden="true">
-        <div class="unwrap-choc-grid">
-          <i></i><i></i><i></i><i></i>
-          <i></i><i></i><i></i><i></i>
-          <i></i><i></i><i></i><i></i>
-        </div>
-        <div class="unwrap-choc-caption">12 PIECES OF LOVE · 100% HAPPINESS</div>
-      </div>
-      <div class="unwrap-foil unwrap-foil-left" id="unwrap-foil-left" aria-hidden="true"><span class="unwrap-foil-word">LO</span></div>
-      <div class="unwrap-foil unwrap-foil-right" id="unwrap-foil-right" aria-hidden="true"><span class="unwrap-foil-word">VE</span></div>
-      <div class="unwrap-sticker" id="unwrap-sticker" aria-hidden="true">TEAR TO OPEN ♥</div>
     </div>
-    <div class="unwrap-controls">
-      <button class="unwrap-open" type="button" id="unwrap-open">♥ 티켓 열어보기</button>
-      <div class="unwrap-swipe" id="unwrap-swipe" aria-live="polite">또는 아래로 스크롤 <b aria-hidden="true">↓</b></div>
+    <div class="choco-chocolate" id="choco-chocolate" aria-hidden="true">
+      <div class="choco-grid">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i>
+      </div>
+    </div>
+    <div class="choco-wrap-half choco-wrap-left" id="choco-wrap-left" aria-hidden="true"></div>
+    <div class="choco-wrap-half choco-wrap-right" id="choco-wrap-right" aria-hidden="true"></div>
+    <div class="choco-cover-details" id="choco-cover-details" aria-hidden="true">
+      <div class="choco-cover-kicker">A SPECIAL INVITATION</div>
+      <h2>S &amp; E</h2>
+      <div class="cover-sub">OUR SWEETEST DAY</div>
+      <div class="cover-date">02 · 14 · 2027</div>
+    </div>
+    <div class="choco-cover-bottom">
+      <button type="button" class="choco-open" id="choco-open">초대장 열기</button>
+      <div class="choco-scroll" id="choco-scroll">또는 위로 밀어 열기<span aria-hidden="true">↓</span></div>
     </div>
   </div>
 </section>
 <header class="hero" id="top">
-<div class="ticket-no" aria-label="웨딩 초대권"><span>★ SPECIAL ENTRY</span><span class="highlight">NO. 021427</span></div>
 <div class="eyebrow">A day to remember</div>
 <div class="lead">소중한 분들을 초대합니다</div>
-<h1 class="hero-title">Lucky<em>you!</em></h1>
+<h1 class="hero-title">Our<em>Wedding</em></h1>
 <div class="photo-slot" aria-label="웨딩 사진을 나중에 넣을 공간"><div class="ph">OUR MOMENT<small>사진은 추후 추가됩니다</small></div></div>
 <div class="names">이상민 <b>♥</b> 최은윤</div>
 <div class="hero-date">2027. 02. 14 · SUN</div>
 <div class="hero-place">오후 1시 30분 · 빌라드지디 수서</div>
-<div class="ticket-stub" aria-label="웨딩 초대권"><div><strong>YOU ARE INVITED!</strong><small>이상민 &amp; 최은윤 · 2027.02.14</small></div><div class="stub-num">♥ 01</div></div>
-<div class="scroll-note">SCROLL TO UNFOLD</div>
+<div class="scroll-note">SCROLL TO DISCOVER</div>
 </header>
-
-
 <main>
 <section class="block" id="invitation">
 <div class="eyebrow">With love</div><h2 class="section-head">Invitation</h2>
@@ -658,93 +508,66 @@ document.getElementById("share-btn").addEventListener("click",share);
 document.getElementById("bottom-share").addEventListener("click",share);
 document.getElementById("copy-link").addEventListener("click",copyLink);
 
-
+/* Progressive wrapper opening: first viewport is 100% packaging.
+   Two halves separate, cocoa squares slide down, paper invitation stays. */
 (function(){
-  const sections=Array.from(document.querySelectorAll("section.block"));
-  if(!sections.length)return;
-  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduce||!("IntersectionObserver" in window))return;
-  document.documentElement.classList.add("ticket-motion");
-  const io=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        entry.target.classList.add("ticket-visible");
-        io.unobserve(entry.target);
-      }
-    });
-  },{threshold:.06,rootMargin:"0px 0px -40px 0px"});
-  sections.forEach(section=>io.observe(section));
-})();
-
-
-/* Chocolate wrapper scroll-controlled reveal + explicit touch-friendly button. */
-(function(){
- const intro=document.getElementById("unwrap-intro");
- if(!intro)return;
- const ticket=document.getElementById("unwrap-ticket");
- const choc=document.getElementById("unwrap-choc");
- const left=document.getElementById("unwrap-foil-left");
- const right=document.getElementById("unwrap-foil-right");
- const sticker=document.getElementById("unwrap-sticker");
- const btn=document.getElementById("unwrap-open");
- const hint=document.getElementById("unwrap-swipe");
- const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- let manual=false,queued=false,progress=0;
- function clamp(x){return Math.min(1,Math.max(0,x))}
- function ease(x){return 1-Math.pow(1-x,3)}
- function render(p){
-   progress=clamp(p);const e=ease(progress);
-   ticket.style.transform="translate3d(0,"+(111-123*e).toFixed(2)+"px,0) rotate("+(-2+2*e).toFixed(2)+"deg)";
-   choc.style.transform="translate3d(0,"+(205*e).toFixed(2)+"px,0) rotate("+(7*e).toFixed(2)+"deg)";
-   choc.style.opacity=String(Math.max(0,1-1.35*e));
-   left.style.transform="translate3d("+(-205*e).toFixed(2)+"px,"+(26*e).toFixed(2)+"px,0) rotate("+(-24*e).toFixed(2)+"deg)";
-   right.style.transform="translate3d("+(205*e).toFixed(2)+"px,"+(26*e).toFixed(2)+"px,0) rotate("+(24*e).toFixed(2)+"deg)";
-   left.style.opacity=right.style.opacity=String(Math.max(0,1-.96*e));
-   sticker.style.opacity=String(Math.max(0,1-2.6*e));
-   sticker.style.transform="translate(-50%,-50%) rotate("+(-8-30*e).toFixed(1)+"deg) scale("+(1-.28*e).toFixed(2)+")";
-   if(progress>.94||manual){
-     intro.classList.add("is-revealed");
-     btn.textContent="청첩장 내용 보기 ↓";
-     hint.textContent="티켓을 꺼냈어요! 아래로 내려가 보세요.";
-   }else{
-     intro.classList.remove("is-revealed");
-     btn.textContent="♥ 티켓 열어보기";
-     hint.textContent="또는 아래로 스크롤 ↓";
-   }
+ const section=document.getElementById("choco-sequence");
+ if(!section)return;
+ const left=document.getElementById("choco-wrap-left");
+ const right=document.getElementById("choco-wrap-right");
+ const chocolate=document.getElementById("choco-chocolate");
+ const cover=document.getElementById("choco-cover-details");
+ const ticket=document.getElementById("choco-ticket");
+ const open=document.getElementById("choco-open");
+ const hint=document.getElementById("choco-scroll");
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let manual=false,progress=0,pending=false;
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ const ease=x=>1-Math.pow(1-clamp(x),3);
+ function draw(p){
+   progress=clamp(p);
+   const unwrap=ease(progress/.6);
+   const reveal=ease((progress-.28)/.72);
+   left.style.transform="translate3d("+(-104*unwrap).toFixed(3)+"%,0,0)";
+   right.style.transform="translate3d("+(104*unwrap).toFixed(3)+"%,0,0)";
+   cover.style.opacity=String(clamp(1-unwrap*2.5));
+   chocolate.style.transform="translate3d(0,"+(104*reveal).toFixed(2)+"%,0)";
+   chocolate.style.opacity=String(clamp(1-reveal*1.55));
+   ticket.style.transform="translate(-50%,-50%) scale("+(0.94+0.06*reveal).toFixed(3)+")";
+   section.classList.toggle("is-open",progress>.96);
+   open.textContent=progress>.96?"청첩장 보기 ↓":"초대장 열기";
+   hint.style.opacity=progress>.25?"0":"1";
  }
  function fromScroll(){
-   queued=false;
+   pending=false;
    if(manual)return;
-   const total=Math.max(1,intro.offsetHeight-window.innerHeight);
-   const y=-intro.getBoundingClientRect().top;
-   render(clamp(y/total));
+   const total=Math.max(1,section.offsetHeight-window.innerHeight);
+   draw(clamp(-section.getBoundingClientRect().top/total));
  }
- function queueScroll(){
-   if(queued)return;
-   queued=true;
+ function requestUpdate(){
+   if(pending)return;pending=true;
    requestAnimationFrame(fromScroll);
  }
- btn.addEventListener("click",function(){
-   if(progress>.93||manual){
-     document.getElementById("top").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+ open.addEventListener("click",function(){
+   if(progress>.95){
+     document.getElementById("top").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
      return;
    }
    manual=true;
-   if(reduce){render(1);return;}
-   const start=performance.now(),duration=1100,from=progress;
-   function tick(time){
-     const part=clamp((time-start)/duration);
-     render(from+(1-from)*(1-Math.pow(1-part,3)));
-     if(part<1)requestAnimationFrame(tick);
+   if(reduced){draw(1);return;}
+   const start=performance.now(),initial=progress;
+   function frame(now){
+     const t=clamp((now-start)/1200);
+     draw(initial+(1-initial)*ease(t));
+     if(t<1)requestAnimationFrame(frame);
    }
-   requestAnimationFrame(tick);
+   requestAnimationFrame(frame);
  });
- if(reduce){render(1);return;}
- window.addEventListener("scroll",queueScroll,{passive:true});
- window.addEventListener("resize",queueScroll,{passive:true});
- window.addEventListener("pageshow",queueScroll);
- render(0);
- queueScroll();
+ if(reduced){draw(1);return;}
+ window.addEventListener("scroll",requestUpdate,{passive:true});
+ window.addEventListener("resize",requestUpdate,{passive:true});
+ window.addEventListener("pageshow",requestUpdate);
+ draw(0);requestUpdate();
 })();
 
 </script>
