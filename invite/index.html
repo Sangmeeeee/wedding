@@ -12,7 +12,7 @@
 <title>이상민 ♥ 최은윤 | 모바일 청첩장</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Serif+KR:wght@400;500;600;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Serif+Display&family=Noto+Serif+KR:wght@400;500;600;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f6f1e8;--wine:#87383e;--wineDark:#662b32;--ink:#4a3937;--muted:#82736e;--line:#d8c5b7;--card:#fcf9f3;--font:"Gowun Dodum","Apple SD Gothic Neo",sans-serif;--serif:"Noto Serif KR","AppleMyungjo",serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eae0d6;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.8;word-break:keep-all}
@@ -284,6 +284,163 @@ footer{color:#8e8179}
  .choco-wrap-half,.choco-chocolate{will-change:auto}
 }
 
+
+/* 2026-12-27: photo-envelope reference; warm ivory and sparing burgundy accent. */
+:root{
+ --paper:#f8f5ee;
+ --wine:#814252;
+ --wineDark:#3c3430;
+ --ink:#393430;
+ --muted:#847972;
+ --line:#dfd6cc;
+ --card:#fefcf8;
+}
+html,body{background:#eee9e2}
+.page{background:var(--paper)}
+.hero{padding-top:83px;padding-bottom:90px}
+.hero .eyebrow{
+ font:400 clamp(31px,8.3vw,43px)/1.05 "Allura",Georgia,serif;
+ color:#796a60;letter-spacing:0;text-transform:none;
+ max-width:420px;margin:0 auto;
+}
+.hero .lead{font-size:12px;color:#968980;margin:13px auto 10px}
+.hero .hero-title{
+ font:400 15px/1.6 "DM Serif Display",Georgia,serif;
+ letter-spacing:.13em;color:#72645c;
+ margin:11px 0 33px;text-transform:uppercase;
+}
+.hero .hero-title em{
+ display:inline;font:inherit;color:inherit;
+ margin-left:6px;letter-spacing:.11em;
+}
+.hero .photo-slot{
+ aspect-ratio:3/4;
+ max-width:400px;
+ background:linear-gradient(155deg,#e3e1dd,#cec8c4 76%);
+ border:none;
+ box-shadow:none;overflow:hidden;
+ margin:0 auto 40px;
+}
+.hero .photo-slot .ph{
+ font:400 15px/1.5 "DM Serif Display",Georgia,serif;
+ color:#85807c;letter-spacing:.1em;
+ transform:translateY(-28px);z-index:0
+}
+.hero .photo-slot .ph small{
+ font:400 11px/1.7 var(--font);
+ color:#8b847f;letter-spacing:.06em
+}
+.hero .photo-slot:before{
+ content:"";position:absolute;
+ inset:auto 0 0;height:39%;width:100%;
+ background:linear-gradient(145deg,#f0ece6,#ded8d1);
+ border:0;
+ clip-path:polygon(0 0,51% 60%,51% 100%,0 100%);
+ z-index:2;pointer-events:none;
+}
+.hero .photo-slot:after{
+ content:"";position:absolute;right:0;bottom:0;
+ width:100%;height:39%;
+ background:linear-gradient(215deg,#efece5,#d7d0c9);
+ clip-path:polygon(100% 0,49% 60%,49% 100%,100% 100%);
+ z-index:2;pointer-events:none;
+}
+.hero .hero-date{
+ font:400 21px/1.5 "DM Serif Display",Georgia,serif;
+ letter-spacing:.045em;color:#796d66;
+ margin-top:8px;
+}
+.hero .names{
+ color:#62574f;font:500 22px/1.8 var(--serif);
+ letter-spacing:-.035em;margin:4px 0 3px;
+}
+.hero .names b{color:var(--wine);font:400 15px Georgia,serif;margin:0 10px}
+.hero .hero-place{color:#827870;font-size:13px}
+.scroll-note{font-size:10px;font-weight:400;letter-spacing:.15em;color:#9b8d84}
+.scroll-note:after{background:#baa89c}
+section.block{padding-top:89px;padding-bottom:95px}
+section.block:before{height:1px;background:#ded5ca}
+.section-head{font-size:34px;color:#625950}
+section.block .eyebrow{color:#a1877c}
+#wedding-day{padding-top:105px}
+#wedding-day .section-head{
+ font:400 clamp(51px,12vw,70px)/1.04 "Allura",Georgia,serif;
+ letter-spacing:0;color:#4e453e;
+ margin-bottom:23px;
+}
+#wedding-day .date-frame{
+ border:0;box-shadow:none;background:transparent;
+ padding:24px 11px 6px;
+}
+#wedding-day .month{
+ font:400 44px/1.15 "DM Serif Display",Georgia,serif;
+ color:#93857b;margin:0 auto 24px;
+}
+#wedding-day .calendar{
+ max-width:380px;
+ gap:10px 0;
+ padding-top:25px;
+ border-top:1px solid #a8978b;
+}
+#wedding-day .calendar .wd{color:#84776e;font:400 14px Georgia,serif;margin:0 0 10px}
+#wedding-day .calendar span{color:#8b7d73;font:400 19px Georgia,serif;min-height:44px}
+#wedding-day .calendar .sun{color:#986f79}
+#wedding-day .calendar .wedding{
+ position:relative;color:#6e3d4c;
+ font-weight:700;
+ isolation:isolate;
+}
+#wedding-day .calendar .wedding:before{
+ content:"♡";position:absolute;left:50%;top:50%;
+ width:52px;height:52px;display:flex;align-items:center;justify-content:center;
+ background:none;box-shadow:none;border:0;
+ transform:translate(-50%,-50%) rotate(-12deg);
+ font:400 57px/1 Georgia,serif;
+ color:var(--wine);z-index:-1;
+}
+#wedding-day .date-note{color:#7c7068;font-size:13px}
+.countdown-clock{
+ display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;
+ align-items:start;gap:5px;max-width:360px;
+ margin:43px auto 0;
+}
+.countdown-clock .clock-unit{display:flex;flex-direction:column;align-items:center;gap:8px}
+.countdown-clock .clock-unit span{
+ font:400 clamp(24px,6.6vw,33px)/1.2 "DM Serif Display",Georgia,serif;
+ color:#81746b;letter-spacing:0;
+}
+.countdown-clock .clock-unit small{
+ font:400 10px/1.4 "Gowun Dodum",sans-serif;
+ color:#aaa097;letter-spacing:.13em;
+}
+.countdown-clock i{font:400 24px/1.1 Georgia,serif;color:#bbb0a5;font-style:normal}
+.action{background:var(--wine);border-color:var(--wine)}
+.action:hover{background:#693645}
+.action.secondary{background:transparent;color:var(--wine);border-color:#b598a0}
+.action.secondary:hover{background:#f1e9e7}
+.calendar .wedding{font-weight:700}
+.segmented input:checked+span{background:#eee6e5;border-color:#936776;color:#623d46}
+.rsvp-card{background:#fefcf8}
+.field-control:focus{border-color:var(--wine)}
+.form-consent input{accent-color:var(--wine)}
+footer{color:#867970}
+.bottom-nav a,.bottom-nav button{color:#493d3c}
+/* Keep wrapper full-screen, but stretch the scrub distance for a graceful reveal. */
+.choco-sequence{height:275vh;height:275svh;min-height:1260px}
+.choco-cover-details h2{color:#f9f0e3}
+.choco-cover-details .cover-sub{color:#f4e9dc}
+.choco-open{border-radius:2px}
+@media(max-width:370px){
+ .hero{padding:64px 20px 72px}
+ .hero .eyebrow{font-size:30px}
+ #wedding-day .calendar span{font-size:16px;min-height:36px}
+ #wedding-day .calendar .wedding:before{font-size:49px}
+ .countdown-clock{gap:2px}
+}
+@media(prefers-reduced-motion:reduce){
+ .choco-sequence{height:100vh;height:100svh;min-height:550px}
+}
+
 </style>
 </head>
 <body>
@@ -324,12 +481,12 @@ footer{color:#8e8179}
   </div>
 </section>
 <header class="hero" id="top">
-<div class="eyebrow">A day to remember</div>
+<div class="eyebrow">Invite you to celebrate our marriage</div>
 <div class="lead">소중한 분들을 초대합니다</div>
 <h1 class="hero-title">Our<em>Wedding</em></h1>
 <div class="photo-slot" aria-label="웨딩 사진을 나중에 넣을 공간"><div class="ph">OUR MOMENT<small>사진은 추후 추가됩니다</small></div></div>
-<div class="names">이상민 <b>♥</b> 최은윤</div>
 <div class="hero-date">2027. 02. 14 · SUN</div>
+<div class="names">이상민 <b>♥</b> 최은윤</div>
 <div class="hero-place">오후 1시 30분 · 빌라드지디 수서</div>
 <div class="scroll-note">SCROLL TO DISCOVER</div>
 </header>
@@ -347,14 +504,19 @@ footer{color:#8e8179}
 </div>
 </section>
 <section class="block" id="wedding-day">
-<div class="eyebrow">Save the date</div><h2 class="section-head">February 2027</h2>
+<div class="eyebrow">Save the date</div><h2 class="section-head">The Wedding day</h2>
 <div class="date-frame">
 <div class="month">February · 2027</div>
 <div class="calendar" id="calendar" aria-label="2027년 2월 달력, 14일 결혼식"></div>
 <p class="date-note">2027년 2월 14일 일요일 · 오후 1시 30분</p>
 <p class="date-note">빌라드지디 수서</p>
 </div>
-<div class="countdown" aria-live="off"><small id="dday-label">예식까지</small><span id="dday">D-DAY</span></div>
+<div class="countdown countdown-clock" role="group" aria-label="예식까지 남은 시간">
+  <div class="clock-unit"><span id="days">--</span><small>DAYS</small></div><i>:</i>
+  <div class="clock-unit"><span id="hours">--</span><small>HOURS</small></div><i>:</i>
+  <div class="clock-unit"><span id="minutes">--</span><small>MINS</small></div><i>:</i>
+  <div class="clock-unit"><span id="seconds">--</span><small>SECS</small></div>
+</div>
 <div style="margin-top:22px"><button type="button" class="action secondary" id="add-calendar">캘린더에 일정 저장</button></div>
 </section>
 <section class="block" id="gallery">
@@ -428,20 +590,26 @@ const RSVP_ENDPOINT = "";
 const DIRECTIONS_URL = "https://sangmeeeee.github.io/wedding/";
 const WEDDING_URL = "https://sangmeeeee.github.io/wedding/invite/";
 
-const weekdays=["월","화","수","목","금","토","일"];
+const weekdays=["일","월","화","수","목","금","토"];
 const cal=document.getElementById("calendar");
 weekdays.forEach(function(day,index){const el=document.createElement("span");el.className="wd"+(index===6?" sun":"");el.textContent=day;cal.appendChild(el)});
 const start=new Date(Date.UTC(2027,1,1)).getUTCDay();
-for(let n=0;n<(start+6)%7;n++){let el=document.createElement("span");el.setAttribute("aria-hidden","true");cal.appendChild(el)}
+for(let n=0;n<start;n++){let el=document.createElement("span");el.setAttribute("aria-hidden","true");cal.appendChild(el)}
 for(let d=1;d<=28;d++){const el=document.createElement("span");el.textContent=d;if(d===14){el.className="wedding";el.setAttribute("aria-label","2월 14일 예식일")}cal.appendChild(el)}
 function displayDday(){
  const target=Date.parse("2027-02-14T13:30:00+09:00");
- const diff=target-Date.now();
- const day=Math.ceil(diff/86400000);
- const el=document.getElementById("dday");
- el.textContent=diff>0?"D-"+day:diff>-86400000?"D-DAY":"예식일이 지났습니다";
+ let remaining=Math.max(0,target-Date.now());
+ const d=Math.floor(remaining/86400000);remaining%=86400000;
+ const h=Math.floor(remaining/3600000);remaining%=3600000;
+ const m=Math.floor(remaining/60000);remaining%=60000;
+ const s=Math.floor(remaining/1000);
+ document.getElementById("days").textContent=String(d);
+ document.getElementById("hours").textContent=String(h).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(m).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(s).padStart(2,"0");
 }
 displayDday();
+setInterval(displayDday,1000);
 
 document.getElementById("add-calendar").addEventListener("click",function(){
  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Sangmeeeee//Wedding Invitation//KO","BEGIN:VEVENT",
@@ -508,8 +676,8 @@ document.getElementById("share-btn").addEventListener("click",share);
 document.getElementById("bottom-share").addEventListener("click",share);
 document.getElementById("copy-link").addEventListener("click",copyLink);
 
-/* Progressive wrapper opening: first viewport is 100% packaging.
-   Two halves separate, cocoa squares slide down, paper invitation stays. */
+/* Fullscreen chocolate wrapper, slowly unwrapping by scrolling or pressing the button.
+   Smooth target interpolation prevents a quick swipe from snapping it open instantly. */
 (function(){
  const section=document.getElementById("choco-sequence");
  if(!section)return;
@@ -521,53 +689,64 @@ document.getElementById("copy-link").addEventListener("click",copyLink);
  const open=document.getElementById("choco-open");
  const hint=document.getElementById("choco-scroll");
  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- let manual=false,progress=0,pending=false;
+ let manual=false,progress=0,target=0,queued=false,lastTime=0;
  const clamp=x=>Math.max(0,Math.min(1,x));
- const ease=x=>1-Math.pow(1-clamp(x),3);
+ const smoothstep=x=>{x=clamp(x);return x*x*(3-2*x)};
  function draw(p){
    progress=clamp(p);
-   const unwrap=ease(progress/.6);
-   const reveal=ease((progress-.28)/.72);
+   const unwrap=smoothstep(progress/.71);
+   const reveal=smoothstep((progress-.22)/.78);
    left.style.transform="translate3d("+(-104*unwrap).toFixed(3)+"%,0,0)";
    right.style.transform="translate3d("+(104*unwrap).toFixed(3)+"%,0,0)";
-   cover.style.opacity=String(clamp(1-unwrap*2.5));
+   cover.style.opacity=String(clamp(1-unwrap*1.95));
    chocolate.style.transform="translate3d(0,"+(104*reveal).toFixed(2)+"%,0)";
-   chocolate.style.opacity=String(clamp(1-reveal*1.55));
+   chocolate.style.opacity=String(clamp(1-reveal*1.36));
    ticket.style.transform="translate(-50%,-50%) scale("+(0.94+0.06*reveal).toFixed(3)+")";
-   section.classList.toggle("is-open",progress>.96);
-   open.textContent=progress>.96?"청첩장 보기 ↓":"초대장 열기";
-   hint.style.opacity=progress>.25?"0":"1";
+   section.classList.toggle("is-open",progress>.955);
+   open.textContent=progress>.955?"청첩장 보기 ↓":"초대장 열기";
+   hint.style.opacity=progress>.3?"0":"1";
  }
- function fromScroll(){
-   pending=false;
+ function updateTarget(){
    if(manual)return;
    const total=Math.max(1,section.offsetHeight-window.innerHeight);
-   draw(clamp(-section.getBoundingClientRect().top/total));
+   target=clamp(-section.getBoundingClientRect().top/total);
+   if(!queued){
+     queued=true;lastTime=0;
+     requestAnimationFrame(animateScroll);
+   }
  }
- function requestUpdate(){
-   if(pending)return;pending=true;
-   requestAnimationFrame(fromScroll);
+ function animateScroll(time){
+   if(manual){queued=false;return}
+   const delta=lastTime?Math.min(80,time-lastTime):16;
+   lastTime=time;
+   const blend=1-Math.exp(-delta/460);
+   const next=progress+(target-progress)*blend;
+   draw(Math.abs(next-target)<.001?target:next);
+   if(Math.abs(progress-target)>.001){requestAnimationFrame(animateScroll)}
+   else{queued=false;lastTime=0}
  }
  open.addEventListener("click",function(){
-   if(progress>.95){
+   if(progress>.955){
      document.getElementById("top").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
      return;
    }
    manual=true;
-   if(reduced){draw(1);return;}
-   const start=performance.now(),initial=progress;
+   if(reduced){draw(1);return}
+   const initial=progress;
+   const duration=2500;
+   const start=performance.now();
    function frame(now){
-     const t=clamp((now-start)/1200);
-     draw(initial+(1-initial)*ease(t));
+     const t=clamp((now-start)/duration);
+     draw(initial+(1-initial)*smoothstep(t));
      if(t<1)requestAnimationFrame(frame);
    }
    requestAnimationFrame(frame);
  });
- if(reduced){draw(1);return;}
- window.addEventListener("scroll",requestUpdate,{passive:true});
- window.addEventListener("resize",requestUpdate,{passive:true});
- window.addEventListener("pageshow",requestUpdate);
- draw(0);requestUpdate();
+ if(reduced){draw(1);return}
+ window.addEventListener("scroll",updateTarget,{passive:true});
+ window.addEventListener("resize",updateTarget,{passive:true});
+ window.addEventListener("pageshow",updateTarget);
+ draw(0);updateTarget();
 })();
 
 </script>
