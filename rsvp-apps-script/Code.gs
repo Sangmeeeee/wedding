@@ -25,6 +25,7 @@ function doGet() {
 
 function doPost(e) {
   const p = e && e.parameter || {};
+  const nonce = String(p.receipt_nonce || '');
   const id = String(p.response_id || '');
   const name = String(p.guest_name || '').trim();
   const side = String(p.side || '');
@@ -39,7 +40,7 @@ function doPost(e) {
     && ['참석','불참','미정'].includes(attendance)
     && (attendance !== '참석' || (Number.isInteger(count) && count >= 1 && count <= 30
        && ['예정','안 함','미정'].includes(meal)));
-  if (!valid) return resultPage_('응답을 저장하지 못했습니다.', '입력 내용을 확인한 뒤 다시 제출해 주세요.');
+  if (!valid) return resultPage_('응답을 저장하지 못했습니다.', '입력 내용을 확인한 뒤 다시 제출해 주세요.', nonce, false);
 
   const lock = LockService.getScriptLock();
   try {
@@ -55,19 +56,22 @@ function doPost(e) {
     const row = [id,new Date(),safeName,side,attendance,count,meal,'동의'];
     sheet.getRange(existing ? existing.getRow() : last+1,1,1,row.length).setValues([row]);
     SpreadsheetApp.flush();
-    return resultPage_('참석 응답이 접수되었습니다.', '소중한 마음을 전해 주셔서 감사합니다.');
+    return resultPage_('참석 응답이 접수되었습니다.', '소중한 마음을 전해 주셔서 감사합니다.', nonce, true);
   } catch (err) {
     // Never return guest data, spreadsheet identifiers or internal errors to visitors.
-    return resultPage_('응답을 저장하지 못했습니다.', '잠시 후 다시 시도해 주세요.');
+    return resultPage_('응답을 저장하지 못했습니다.', '잠시 후 다시 시도해 주세요.', nonce, false);
   } finally {
     if (lock.hasLock()) lock.releaseLock();
   }
 }
 
-function resultPage_(title, detail) {
-  return HtmlService.createHtmlOutput(
+function resultPage_(title, detail, nonce, ok) {
+  const embedded = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(nonce || ''));
+  const receipt = embedded ? '<script>if(window.top!==window){window.top.postMessage(' + JSON.stringify({type:'wedding-rsvp-receipt',nonce:nonce,ok:ok===true}) + ',"https://sangmeeeee.github.io");}</' + 'script>' : '';
+  const page = HtmlService.createHtmlOutput(
     '<!doctype html><html lang="ko"><head><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<meta charset="utf-8"><title>참석 응답</title><style>body{background:#f7f4ed;color:#262629;font:16px/1.8 sans-serif;text-align:center;padding:64px 25px}h1{font:400 24px/1.5 sans-serif;color:#89192d}p{max-width:300px;margin:0 auto}</style></head>' +
-    '<body><h1>'+title+'</h1><p>'+detail+'</p></body></html>'
+    '<body><h1>'+title+'</h1><p>'+detail+'</p>'+receipt+'</body></html>'
   );
+  return embedded ? page.setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL) : page;
 }
