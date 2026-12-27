@@ -7,6 +7,8 @@
  --font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
  --paper-image:linear-gradient(#f7f2e42e,#f7f2e42e),url("./paper-texture.webp");
 }
+/* Keep one-finger scrolling while suppressing browser page zoom gestures where supported. */
+html,body{touch-action:pan-x pan-y}
 .heart-icon{display:inline-block;width:.85em;height:.85em;background:url("./pencil/heart.webp") center/contain no-repeat;vertical-align:baseline;flex:none}
 @keyframes stationery-reveal{
  0%{opacity:.14;transform:translateY(13px)}
