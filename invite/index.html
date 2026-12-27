@@ -19,41 +19,15 @@
 a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}[hidden]{display:none!important}
 .page{position:relative;max-width:570px;min-height:100vh;margin:0 auto;background:var(--paper);box-shadow:0 10px 45px #24242A17;overflow:visible}
 .eyebrow{font:500 12px/1.8 var(--english);letter-spacing:.16em;color:var(--burgundy);text-transform:uppercase}
-.letter-sequence{position:relative;height:232vh;height:232svh;min-height:1110px;background:var(--paper)}
-.letter-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(38px,8svh,74px) 17px max(30px,env(safe-area-inset-bottom))}
-.letter-intro{text-align:center;position:relative;z-index:6}
-.letter-intro .pretitle{font:400 11px/1.6 var(--font);letter-spacing:.17em;color:var(--muted);margin:0}
-.letter-intro h2{font:italic 500 clamp(49px,12vw,72px)/1 var(--english);color:var(--burgundy);letter-spacing:-.035em;margin:9px 0 3px}
-.letter-intro .subtitle{font:400 13px/1.8 var(--serif);color:var(--ink);margin:10px 0 0}
-.envelope-stage{position:relative;width:min(86%,430px);aspect-ratio:1.43;max-width:430px;margin:10px auto;perspective:1200px;filter:drop-shadow(0 17px 17px #2020271b);flex:none}
-.envelope-back{position:absolute;inset:0;z-index:1;background:#EEECEE;border:1px solid #C8C3C6}
-.envelope-letter{position:absolute;z-index:2;left:9%;width:82%;height:118%;bottom:7%;background:var(--white);border:1px solid #D8D3D5;box-shadow:0 6px 16px #25252b17;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:15px 10px;will-change:transform}
-.envelope-letter:before{content:"";position:absolute;inset:9px;border:1px solid #E8E3E4;pointer-events:none}
-.envelope-letter .letter-mini{font:400 10px/1.4 var(--font);color:var(--muted);letter-spacing:.13em}
-.envelope-letter .letter-title{font:italic 500 clamp(33px,9vw,49px)/.98 var(--english);letter-spacing:-.035em;color:var(--burgundy);margin:7px 0 4px}
-.envelope-letter .letter-rule{background:var(--burgundy);height:1px;width:45px}
-.envelope-letter .letter-names{font:500 clamp(16px,4.6vw,21px)/1.65 var(--serif);color:var(--ink)}
-.envelope-letter .letter-date{font:500 16px/1.2 var(--english);letter-spacing:.05em;color:var(--burgundy)}
-.envelope-letter .letter-place{font:400 11px/1.6 var(--font);color:var(--muted)}
-.envelope-front{position:absolute;inset:0;z-index:3;background:linear-gradient(125deg,#F7F5F5,#E8E4E7);border:1px solid #CAC5C8;clip-path:polygon(0 0,50% 63%,100% 0,100% 100%,0 100%)}
-.envelope-flap{position:absolute;z-index:4;top:0;left:0;width:100%;height:63%;background:linear-gradient(145deg,#FFFCF9,#E6E2E4);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0%;backface-visibility:hidden;will-change:transform}
-.envelope-seal{position:absolute;z-index:5;left:50%;top:61%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--burgundy);color:white;font:italic 500 18px var(--english);pointer-events:none}
-.letter-controls{z-index:6;position:relative;display:flex;flex-direction:column;align-items:center;gap:11px}
-.letter-open{min-height:47px;padding:10px 26px;background:var(--burgundy);color:white;border:1px solid var(--burgundy);border-radius:2px;font:500 13px var(--font);letter-spacing:.045em}
-.letter-open:hover{background:#751225}.letter-open:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-.letter-hint{font:400 11px/1.7 var(--font);color:var(--muted);letter-spacing:.03em}
 header.hero{text-align:center;padding:85px 26px 82px}
 .hero .eyebrow{display:block;margin:0 auto;max-width:460px;font:italic 500 clamp(31px,7.9vw,44px)/1.04 var(--english);letter-spacing:-.02em;text-transform:none;color:var(--burgundy)}
 .hero .lead{font:400 12px/1.8 var(--serif);color:var(--muted);margin:22px 0 18px}
 .hero-title{font:italic 500 21px/1.3 var(--english);letter-spacing:.13em;text-transform:uppercase;color:var(--burgundy);margin:0 auto 36px}
 .hero-title em{font:inherit;margin-left:6px}
 .photo-slot{position:relative;background:linear-gradient(150deg,#F0EDEF,#DEDADE);border:1px solid var(--line);overflow:hidden;display:flex;justify-content:center;align-items:center}
-.hero .photo-slot{width:100%;max-width:390px;aspect-ratio:3/4;margin:0 auto 44px;border:0}
+.hero .photo-slot{width:100%;max-width:390px;aspect-ratio:2/3;margin:0 auto 44px;border:0}
 .photo-slot .ph{color:#929096;font:500 18px/1.5 var(--english);letter-spacing:.06em;text-align:center;transform:translateY(-26px)}
 .photo-slot .ph small{display:block;color:#99959A;font:400 11px var(--font);margin-top:7px;letter-spacing:0}
-.hero .photo-slot:before,.hero .photo-slot:after{content:"";position:absolute;bottom:0;width:100%;height:39%;z-index:2;pointer-events:none}
-.hero .photo-slot:before{left:0;background:linear-gradient(145deg,#F8F6F4,#E5E1E3);clip-path:polygon(0 0,51% 60%,51% 100%,0 100%)}
-.hero .photo-slot:after{right:0;background:linear-gradient(210deg,#F8F6F4,#DDD9DE);clip-path:polygon(100% 0,49% 60%,49% 100%,100% 100%)}
 .hero-date{font:500 25px/1.4 var(--english);letter-spacing:.04em;color:var(--burgundy);margin:4px 0}
 .names{font:500 22px/1.7 var(--serif);color:var(--ink);margin:4px 0}
 .names b{color:var(--burgundy);font:400 16px Georgia,serif;margin:0 10px}
@@ -112,9 +86,8 @@ footer{text-align:center;padding:40px 20px 60px;border-top:1px solid var(--line)
 .bottom-nav{position:sticky;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom);background:#FAF8F4F4;border-top:1px solid var(--line);backdrop-filter:blur(12px)}
 .bottom-nav a,.bottom-nav button{min-height:50px;padding:15px 6px;border:0;background:transparent;color:var(--burgundy);font:500 12px/1.5 var(--font);text-align:center;text-decoration:none}
 .bottom-nav a+a,.bottom-nav button{border-left:1px solid var(--line)}
-@media(max-width:365px){.letter-sticky{padding:28px 8px 22px}.letter-intro h2{font-size:45px}.envelope-stage{width:90%}.envelope-letter{gap:7px}.envelope-letter .letter-title{font-size:33px}header.hero{padding:64px 20px 74px}section.block{padding:75px 17px}section.block:before{left:17px;right:17px}.calendar span{min-height:38px;font-size:17px}}
-@media(max-height:650px){.letter-sticky{padding-top:23px;padding-bottom:15px}.letter-intro h2{font-size:44px}.envelope-stage{width:min(72%,340px);margin:4px auto}.letter-controls{gap:5px}.letter-open{min-height:40px}.envelope-letter{gap:6px}.envelope-letter .letter-title{font-size:31px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.envelope-letter,.envelope-flap{will-change:auto}}
+@media(max-width:365px){header.hero{padding:64px 20px 74px}section.block{padding:75px 17px}section.block:before{left:17px;right:17px}.calendar span{min-height:38px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 
 /* Paper001 by ambientCG (CC0): https://commons.wikimedia.org/wiki/File:Paper001_4K_Color.png
@@ -127,125 +100,23 @@ body{background:#f0eef0}
  background-repeat:repeat,repeat;
  background-size:auto,850px auto;
 }
-.paper-story{
- position:fixed;z-index:100;inset:0;
- width:100%;max-width:570px;height:100vh;height:100dvh;
- margin:0 auto;
- background-color:#faf8f4;
- opacity:1;
- overflow:hidden;
- transform:translateY(0);
-}
-.paper-sheet{
- position:absolute;inset:0;
- background-color:#faf8f4;
- background-image:linear-gradient(#faf8f49e,#faf8f49e),var(--paper-texture);
- background-size:auto,850px auto;
- background-repeat:repeat;
- overflow:hidden;
- isolation:isolate;
- box-shadow:inset 0 0 34px #4340480a;
-}
-.paper-letter{
- position:absolute;z-index:1;left:7%;right:7%;top:50%;
- transform:translateY(-45%) scale(.965);
- opacity:0;
- text-align:center;display:flex;flex-direction:column;align-items:center;
- color:#29292d;gap:12px;pointer-events:none;
-}
-.paper-kicker{font:500 11px/1.4 var(--font);letter-spacing:.16em;color:#797279}
-.paper-letter h2{font:500 clamp(49px,13vw,70px)/1.05 var(--english);letter-spacing:-.045em;color:#941c31;margin:6px 0 4px}
-.paper-rule{display:block;width:44px;height:1px;background:#941c31}
-.paper-couple{font:500 clamp(18px,5vw,22px)/1.65 var(--serif);margin:5px 0 0}
-.paper-couple span{color:#941c31;margin:0 6px}
-.paper-date{font:500 20px/1.3 var(--english);letter-spacing:.06em;color:#941c31;margin:0}
-.paper-fold-top,.paper-fold-bottom{
- position:absolute;z-index:3;left:0;width:100%;height:50.2%;
- background-color:#faf8f4;
- background-image:linear-gradient(#faf8f4a3,#faf8f4a3),var(--paper-texture);
- background-repeat:repeat;
- background-size:auto,850px auto;
- backface-visibility:hidden;
- -webkit-backface-visibility:hidden;
- will-change:transform,opacity;
-}
-.paper-fold-top{
- top:0;
- transform-origin:center top;
- border-bottom:1px solid #bbb2b7c9;
- box-shadow:0 10px 21px #4639432b,inset 0 -17px 26px #81767c17;
-}
-.paper-fold-bottom{
- bottom:0;
- transform-origin:center bottom;
- border-top:1px solid #bbb2b7c9;
- box-shadow:0 -10px 21px #46394324,inset 0 17px 27px #81767c16;
-}
-.paper-hit{
- position:absolute;z-index:4;inset:0;width:100%;height:100%;
- padding:0;border:0;border-radius:0;
- background:transparent;cursor:pointer;
- touch-action:pan-y;-webkit-tap-highlight-color:transparent;
-}
-.paper-hit:focus-visible{outline:3px solid #941c31;outline-offset:-9px}
-.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
-.paper-story.opening .paper-fold-top{
- transform:translate3d(0,-105%,0) rotateX(13deg);
- transition:transform 1430ms cubic-bezier(.18,.65,.21,1);
-}
-.paper-story.opening .paper-fold-bottom{
- transform:translate3d(0,105%,0) rotateX(-13deg);
- transition:transform 1540ms cubic-bezier(.18,.65,.21,1) 160ms;
-}
-.paper-story.opening .paper-letter{
- opacity:1;transform:translateY(-50%) scale(1);
- transition:opacity 930ms ease 900ms,transform 1050ms ease 870ms;
-}
-.paper-story.leaving{
- opacity:0;transform:translateY(-2%);
- transition:opacity 760ms ease,transform 760ms ease;
- pointer-events:none;
-}
 .rsvp-card{
  background-color:#fffdfa;
  background-image:linear-gradient(#fffdfbe0,#fffdfbe0),var(--paper-texture);
  background-size:auto,850px auto;
 }
-.hero .photo-slot .fine-hearts{position:absolute;z-index:3;color:#941c31;font:400 26px/1 Georgia,serif;opacity:.53;pointer-events:none}
-.hero .photo-slot .heart-one{bottom:23%;left:14%;transform:rotate(-19deg)}
-.hero .photo-slot .heart-two{bottom:12%;right:17%;font-size:19px;transform:rotate(12deg)}
-.hero .photo-slot .heart-three{bottom:5%;left:48%;font-size:15px;transform:rotate(-10deg)}
 .section-head,#wedding-day .section-head{font-style:normal}
-@media(prefers-reduced-motion:reduce){
- .paper-story.opening .paper-fold-top,.paper-story.opening .paper-fold-bottom,
- .paper-story.opening .paper-letter,.paper-story.leaving{transition-duration:.01ms;transition-delay:0ms}
-}
 
 </style>
-<link rel="stylesheet" href="./handmade-design.css">
+<link rel="stylesheet" href="./handmade-design.css?v=20261227-photo">
 </head>
 <body>
 <div class="page">
 
-<section class="paper-story" id="paper-story" aria-label="편지지 초대장">
- <div class="paper-sheet" id="paper-sheet">
-  <div class="paper-letter" id="paper-letter" aria-hidden="true">
-   <span class="paper-kicker">A SPECIAL INVITATION</span>
-   <h2>You're Invited.</h2>
-   <span class="paper-rule"></span>
-   <p class="paper-couple">이상민 <span>♡</span> 최은윤</p>
-   <p class="paper-date">FEBRUARY 14, 2027</p>
-  </div>
-  <div class="paper-fold-top" aria-hidden="true"></div>
-  <div class="paper-fold-bottom" aria-hidden="true"></div>
-  <button class="paper-hit" id="paper-open" type="button" aria-label="편지지 열기: 화면을 터치하거나 위로 스크롤해 주세요"><span class="visually-hidden">편지지 열기</span></button>
- </div>
-</section>
-<noscript><style>#paper-story{display:none!important}</style></noscript>
 <header class="hero" id="top">
 <h1 class="hero-handtitle">Invite you to celebrate our marriage</h1>
 <div class="lead">소중한 분들을 초대합니다</div>
-<div class="photo-slot" aria-label="웨딩 사진을 나중에 넣을 공간"><div class="ph">OUR MOMENT<small>사진은 추후 추가됩니다</small></div><img class="hand-hearts" src="./hand-heart-pattern.svg" alt="" loading="eager" decoding="async"></div>
+<div class="photo-slot"><img class="hero-photo" src="./wedding-photo-20261227.webp" alt="서로를 바라보는 신랑 이상민과 신부 최은윤의 흑백 웨딩 사진" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high"></div>
 <div class="hero-date">2027. 02. 14 · SUN</div>
 <div class="names">이상민 <b>♥</b> 최은윤</div>
 <div class="hero-place">오후 1시 30분 · 빌라드지디 수서</div>
@@ -437,54 +308,6 @@ document.getElementById("share-btn").addEventListener("click",share);
 
 document.getElementById("copy-link").addEventListener("click",copyLink);
 
-/* One-time letter opening: after the reveal, overlay is removed from the DOM.
-   Tap, swipe/scroll, mouse wheel, and keyboard all work without vendor-specific APIs. */
-(function(){
- const cover=document.getElementById("paper-story");
- const button=document.getElementById("paper-open");
- if(!cover||!button)return;
- const reduced=typeof window.matchMedia==="function"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- let opened=false,finished=false,startTouch=null;
- const previousOverflow=document.body.style.overflow;
- document.body.style.overflow="hidden";
- function finish(){
-   if(finished)return;
-   finished=true;
-   document.body.style.overflow=previousOverflow;
-   cover.remove();
-   window.removeEventListener("wheel",onWheel);
-   window.removeEventListener("touchstart",onTouchStart);
-   window.removeEventListener("touchend",onTouchEnd);
-   window.removeEventListener("keydown",onKey);
- }
- function openLetter(){
-   if(opened)return;
-   opened=true;
-   if(reduced){finish();return;}
-   cover.classList.add("opening");
-   window.setTimeout(function(){cover.classList.add("leaving")},2310);
-   window.setTimeout(finish,3160);
- }
- function onWheel(e){if(e.deltaY>5)openLetter()}
- function onTouchStart(e){startTouch=e.touches&&e.touches[0]?e.touches[0].clientY:null}
- function onTouchEnd(e){
-   if(startTouch==null)return;
-   const ending=e.changedTouches&&e.changedTouches[0]?e.changedTouches[0].clientY:startTouch;
-   if(startTouch-ending>18)openLetter();
-   startTouch=null;
- }
- function onKey(e){
-   if(["ArrowDown","PageDown"," ","Enter"].includes(e.key)){
-     if(e.key===" "||e.key==="ArrowDown"||e.key==="PageDown")e.preventDefault();
-     openLetter();
-   }
- }
- button.addEventListener("click",openLetter);
- window.addEventListener("wheel",onWheel,{passive:true});
- window.addEventListener("touchstart",onTouchStart,{passive:true});
- window.addEventListener("touchend",onTouchEnd,{passive:true});
- window.addEventListener("keydown",onKey);
-})();
 </script>
 </body>
 </html>

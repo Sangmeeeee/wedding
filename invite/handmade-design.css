@@ -9,10 +9,6 @@ body{background:#eeeaea}
  background-repeat:repeat,repeat;
  background-size:auto,720px auto;
 }
-.paper-sheet,.paper-fold-top,.paper-fold-bottom{
- background-image:linear-gradient(#faf8f49e,#faf8f49e),var(--paper-texture);
- background-size:auto,720px auto;
-}
 /* A headline written onto the textured paper, not a digital label */
 header.hero{padding:92px 25px 95px}
 .hero .hero-handtitle{
@@ -31,38 +27,16 @@ header.hero{padding:92px 25px 95px}
  font:400 12px/1.85 var(--serif);
  color:#756d73;margin:21px auto 38px;letter-spacing:-.02em
 }
-/* Photograph awaiting the couple's actual photos; envelope's cotton folds
-   and ink hearts already exist as independent artwork. */
+/* Original portrait photograph, displayed without cropping or overlays. */
 .hero .photo-slot{
- max-width:398px;aspect-ratio:3/4;
+ max-width:398px;aspect-ratio:2/3;
  margin:0 auto 52px;
- background:linear-gradient(165deg,#e5e4e3,#c2c1c2 95%);
+ background:transparent;
  border:1px solid #fcfaf9;
  box-shadow:0 3px 5px #25202812,0 13px 24px #211b2221;
 }
-.hero .photo-slot .ph{
- color:#78747b;transform:translateY(-30px);
- font:italic 500 30px/1.35 var(--english);
-}
-.hero .photo-slot .ph small{
- font:400 11px/2 var(--font);
- color:#757177;letter-spacing:.03em
-}
-.hero .photo-slot:before{
- height:43%;
- background-image:linear-gradient(140deg,#fefcf2a0,#eae5dfad),var(--paper-texture);
- background-size:auto,800px auto;
- clip-path:polygon(0 0,51% 61%,51% 100%,0 100%);
-}
-.hero .photo-slot:after{
- height:43%;
- background-image:linear-gradient(215deg,#fefcf2a0,#eae5dfad),var(--paper-texture);
- background-size:auto,800px auto;
- clip-path:polygon(100% 0,49% 61%,49% 100%,100% 100%);
-}
-.hero .photo-slot .hand-hearts{
- position:absolute;left:0;bottom:0;width:100%;height:43%;
- object-fit:fill;z-index:4;pointer-events:none;opacity:.9;
+.hero .photo-slot .hero-photo{
+ display:block;width:100%;height:100%;object-fit:contain;
 }
 .hero-date,.hero .names{
  display:table;position:relative;
