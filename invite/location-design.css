@@ -9,7 +9,7 @@ html.embedded .directions-page{box-shadow:none}
 .location-header{text-align:center;padding-bottom:49px}
 .location-header h1,.location-block h2{font:300 19px/1.5 var(--font);letter-spacing:-.015em;color:var(--berry);text-align:center}
 .location-header h1{margin:0 auto 25px}
-.hand-heart{width:51px;height:auto;margin:0 auto 24px;transform:rotate(-9deg)}
+.hand-heart{width:62px;height:auto;margin:0 auto 25px;transform:rotate(-7deg)}
 .venue{font:400 clamp(22px,6.3vw,29px)/1.45 var(--font);letter-spacing:-.055em;margin-bottom:13px}
 .wedding-date{font-size:15px;font-weight:300;line-height:1.8;color:var(--slate);letter-spacing:-.03em}
 .address-line{display:flex;align-items:center;justify-content:center;gap:8px;margin:11px auto 29px;flex-wrap:wrap}
@@ -47,7 +47,7 @@ html.embedded .directions-page{box-shadow:none}
 .station{padding:18px 0 21px;border-top:1px solid var(--line)}
 .station:last-child{padding-bottom:0}
 .station-title{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.exit-no{display:grid;place-items:center;width:29px;height:29px;background:var(--pencil-berry);background-blend-mode:normal,normal,multiply,normal;background-size:auto,auto,180px auto,auto;color:white;font-size:15px;font-weight:400;line-height:1;border-radius:50%;flex:none}
+.exit-no{display:grid;place-items:center;width:32px;height:32px;background:url("./pencil/dot.webp") center/contain no-repeat;color:white;font-size:15px;font-weight:400;line-height:1;flex:none}
 .station p{font-size:15px;font-weight:300;line-height:1.9;letter-spacing:-.015em;color:var(--ink);padding-left:39px}
 @media(min-width:450px){.directions-page{padding-inline:50px}.map-action{font-size:13px}}
 @media(max-width:350px){.directions-page{padding-inline:19px}.map-buttons{gap:5px}.map-action{font-size:11px}.address-line{gap:5px}.address-line p{font-size:14px}.station p{padding-left:0}}
