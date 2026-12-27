@@ -115,42 +115,79 @@ footer{text-align:center;padding:40px 20px 60px;border-top:1px solid var(--line)
 @media(max-width:365px){.letter-sticky{padding:28px 8px 22px}.letter-intro h2{font-size:45px}.envelope-stage{width:90%}.envelope-letter{gap:7px}.envelope-letter .letter-title{font-size:33px}header.hero{padding:64px 20px 74px}section.block{padding:75px 17px}section.block:before{left:17px;right:17px}.calendar span{min-height:38px;font-size:17px}}
 @media(max-height:650px){.letter-sticky{padding-top:23px;padding-bottom:15px}.letter-intro h2{font-size:44px}.envelope-stage{width:min(72%,340px);margin:4px auto}.letter-controls{gap:5px}.letter-open{min-height:40px}.envelope-letter{gap:6px}.envelope-letter .letter-title{font-size:31px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.envelope-letter,.envelope-flap{will-change:auto}}
+
+/* Ivory cotton-rag texture, quiet editorial layout, discreet burgundy hearts. */
+.page{background:#faf8f4 url("./cotton-paper-texture.svg") repeat 0 0 / 256px 256px}
+.paper-story{position:relative;height:226vh;height:226svh;min-height:1060px;background:#eeeef0}
+.paper-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:#faf8f4}
+.paper-sheet{
+ position:relative;width:100%;height:100%;
+ background:#faf8f4 url("./cotton-paper-texture.svg") repeat 0 0 / 256px 256px;
+ box-shadow:inset 7px 0 12px #302b3510,inset -7px 0 12px #302b3510;
+ perspective:1050px;overflow:hidden;
+}
+.paper-sheet:before,.paper-sheet:after{content:"";position:absolute;left:0;right:0;height:1px;background:#77717b23;z-index:1}
+.paper-sheet:before{top:33.3%}.paper-sheet:after{top:66.6%}
+.paper-fold{
+ position:absolute;left:0;width:100%;height:33.4%;
+ background:#faf8f4 url("./cotton-paper-texture.svg") repeat 0 0 / 256px 256px;
+ backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform;z-index:4;
+}
+.paper-fold-top{top:0;transform-origin:center top;border-bottom:1px solid #bbb4b955;box-shadow:0 4px 10px #39313912}
+.paper-fold-bottom{bottom:0;transform-origin:center bottom;border-top:1px solid #bbb4b955;box-shadow:0 -4px 10px #39313912}
+.paper-message{
+ position:absolute;top:50%;left:7%;right:7%;z-index:2;
+ transform:translateY(-47%);opacity:0;pointer-events:none;
+ display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;
+}
+.paper-kicker{color:#7c767b;font:400 11px/1.3 var(--font);letter-spacing:.19em}
+.paper-message h2{color:#941c31;font:500 clamp(48px,12vw,75px)/1.05 var(--english);letter-spacing:-.043em;margin:9px 0 4px}
+.paper-rule{width:47px;height:1px;background:#941c31;margin:7px auto}
+.paper-couple{font:500 clamp(18px,5vw,23px)/1.65 var(--serif);margin:0}
+.paper-couple span{color:#941c31;margin:0 7px}
+.paper-date{font:500 21px/1.25 var(--english);letter-spacing:.07em;color:#941c31;margin:4px 0 0}
+.paper-location{font:400 12px/1.6 var(--font);color:var(--muted);margin:0}
+.paper-next{color:#979096;font:500 11px/1.4 var(--english);letter-spacing:.12em;margin-top:34px;opacity:0}
+.paper-story.is-open .paper-next{opacity:1}
+.paper-hit{position:absolute;inset:0;z-index:5;border:0;width:100%;height:100%;background:transparent;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.paper-hit:focus-visible{outline:3px solid #941c31;outline-offset:-8px}
+.visually-hidden{position:absolute;width:1px;height:1px;clip:rect(0 0 0 0);clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.rsvp-card{background:#fffcf9 url("./cotton-paper-texture.svg") repeat 0 0 / 256px 256px}
+.hero .photo-slot .fine-hearts{position:absolute;z-index:3;color:#941c31;font:400 26px/1 Georgia,serif;opacity:.53;pointer-events:none}
+.hero .photo-slot .heart-one{bottom:23%;left:14%;transform:rotate(-19deg)}
+.hero .photo-slot .heart-two{bottom:12%;right:17%;font-size:19px;transform:rotate(12deg)}
+.hero .photo-slot .heart-three{bottom:5%;left:48%;font-size:15px;transform:rotate(-10deg)}
+.section-head,#wedding-day .section-head{font-style:normal}
+@media(prefers-reduced-motion:reduce){.paper-story{height:100vh;height:100svh;min-height:0}.paper-fold{display:none}.paper-message{opacity:1}.paper-next{opacity:1}}
+
 </style>
 </head>
 <body>
 <div class="page">
 
-<section class="letter-sequence" id="letter-sequence" aria-label="봉투에서 청첩장 꺼내기">
-<div class="letter-sticky">
-<div class="letter-intro">
-<p class="pretitle">A SPECIAL LETTER FOR YOU</p>
-<h2>You're invited.</h2>
-<p class="subtitle">소중한 당신을 초대합니다.</p>
-</div>
-<div class="envelope-stage" id="envelope-stage">
-<div class="envelope-back"></div>
-<div class="envelope-letter" id="envelope-letter">
-<div class="letter-mini">TO OUR FAVORITE PEOPLE</div>
-<div class="letter-title">The Wedding<br>Invitation</div>
-<div class="letter-rule"></div>
-<div class="letter-names">이상민 &amp; 최은윤</div>
-<div class="letter-date">FEBRUARY 14, 2027</div>
-<div class="letter-place">오후 1시 30분 · 빌라드지디 수서</div>
-</div>
-<div class="envelope-front"></div>
-<div class="envelope-flap" id="envelope-flap"></div>
-<div class="envelope-seal" id="envelope-seal">S&amp;E</div>
-</div>
-<div class="letter-controls">
-<button class="letter-open" id="letter-open" type="button">편지 열어보기</button>
-<div class="letter-hint" id="letter-hint">아래로 스크롤해 편지를 열어보세요 ↓</div>
-</div>
-</div></section>
+<section class="paper-story" id="paper-story" aria-label="편지지 펼치기">
+ <div class="paper-pin">
+  <div class="paper-sheet" id="paper-sheet">
+   <div class="paper-fold paper-fold-top" id="paper-fold-top" aria-hidden="true"></div>
+   <div class="paper-fold paper-fold-bottom" id="paper-fold-bottom" aria-hidden="true"></div>
+   <div class="paper-message" id="paper-message">
+    <span class="paper-kicker">A LETTER TO YOU</span>
+    <h2>You're Invited.</h2>
+    <span class="paper-rule"></span>
+    <p class="paper-couple">이상민 <span>♡</span> 최은윤</p>
+    <p class="paper-date">FEBRUARY 14, 2027</p>
+    <p class="paper-location">오후 1시 30분 · 빌라드지디 수서</p>
+    <p class="paper-next">SCROLL TO CONTINUE ↓</p>
+   </div>
+   <button type="button" class="paper-hit" id="paper-open" aria-label="편지지 펼치기: 화면을 터치하거나 아래로 스크롤하세요"><span class="visually-hidden">편지지 펼치기</span></button>
+  </div>
+ </div>
+</section>
 <header class="hero" id="top">
 <div class="eyebrow">Invite you to celebrate our marriage</div>
 <div class="lead">소중한 분들을 초대합니다</div>
 <h1 class="hero-title">Our<em>Wedding</em></h1>
-<div class="photo-slot" aria-label="웨딩 사진을 나중에 넣을 공간"><div class="ph">OUR MOMENT<small>사진은 추후 추가됩니다</small></div></div>
+<div class="photo-slot" aria-label="웨딩 사진을 나중에 넣을 공간"><div class="ph">OUR MOMENT<small>사진은 추후 추가됩니다</small></div><span class="fine-hearts heart-one" aria-hidden="true">♡</span><span class="fine-hearts heart-two" aria-hidden="true">♡</span><span class="fine-hearts heart-three" aria-hidden="true">♡</span></div>
 <div class="hero-date">2027. 02. 14 · SUN</div>
 <div class="names">이상민 <b>♥</b> 최은윤</div>
 <div class="hero-place">오후 1시 30분 · 빌라드지디 수서</div>
@@ -342,57 +379,58 @@ document.getElementById("share-btn").addEventListener("click",share);
 document.getElementById("bottom-share").addEventListener("click",share);
 document.getElementById("copy-link").addEventListener("click",copyLink);
 
-/* Slow, scroll-driven envelope opening. */
+/* Paper sheet folds, then reveals the invitation; no platform-specific animation. */
 (function(){
-const sec=document.getElementById("letter-sequence");
-const flap=document.getElementById("envelope-flap");
-const paper=document.getElementById("envelope-letter");
-const seal=document.getElementById("envelope-seal");
-const button=document.getElementById("letter-open");
-const hint=document.getElementById("letter-hint");
-if(!sec||!flap||!paper||!seal||!button)return;
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const limit=v=>Math.min(1,Math.max(0,v));
-const easing=v=>{v=limit(v);return v*v*(3-2*v)};
-let shown=0,target=0,manual=false,request=0,last=0;
-function paint(v){
-shown=limit(v);
-const fold=easing(shown/.52);
-const rise=easing((shown-.24)/.76);
-flap.style.transform="rotateX("+(-177*fold)+"deg)";
-paper.style.transform="translate3d(0,"+(paper.offsetHeight*(.30-.68*rise))+"px,0)";
-seal.style.opacity=String(limit(1-fold*3));
-seal.style.visibility=fold>.45?"hidden":"visible";
-button.textContent=shown>.96?"청첩장 보기 ↓":"편지 열어보기";
-hint.style.opacity=shown>.34?"0":"1";
-}
-function animate(t){
-if(manual){request=0;return}
-let d=last?Math.min(80,t-last):16;last=t;
-let blend=1-Math.exp(-d/360);
-let next=shown+(target-shown)*blend;
-paint(Math.abs(next-target)<.001?target:next);
-if(Math.abs(shown-target)>.001)request=requestAnimationFrame(animate);
-else{request=0;last=0}
-}
-function sync(){
-if(manual)return;
-target=limit(-sec.getBoundingClientRect().top/Math.max(1,sec.offsetHeight-innerHeight));
-if(!request){last=0;request=requestAnimationFrame(animate)}
-}
-button.addEventListener("click",()=>{
-if(shown>.96){document.getElementById("top").scrollIntoView({behavior:reduce?"auto":"smooth"});return}
-manual=true;
-if(reduce){paint(1);return}
-const initial=shown,start=performance.now();
-function frame(now){const t=limit((now-start)/2800);paint(initial+(1-initial)*easing(t));if(t<1)requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
-});
-if(reduce){paint(1);return}
-addEventListener("scroll",sync,{passive:true});
-addEventListener("resize",sync,{passive:true});
-addEventListener("pageshow",sync);
-paint(0);sync();
+ const story=document.getElementById("paper-story");
+ const top=document.getElementById("paper-fold-top");
+ const bottom=document.getElementById("paper-fold-bottom");
+ const msg=document.getElementById("paper-message");
+ const btn=document.getElementById("paper-open");
+ if(!story||!top||!bottom||!msg||!btn)return;
+ const reduced=typeof window.matchMedia==="function"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function clip(x){return Math.max(0,Math.min(1,x))}
+ function smooth(x){x=clip(x);return x*x*(3-2*x)}
+ let current=0,target=0,manual=false,raf=0,last=0;
+ function render(p){
+  current=clip(p);
+  const a=smooth(current/.63),b=smooth((current-.15)/.72),r=smooth((current-.49)/.46);
+  top.style.transform="rotateX("+(-168*a).toFixed(1)+"deg)";
+  bottom.style.transform="rotateX("+(166*b).toFixed(1)+"deg)";
+  msg.style.opacity=String(r);
+  msg.style.transform="translateY("+(-47-2*r).toFixed(1)+"%)";
+  story.classList.toggle("is-open",current>.94);
+  btn.setAttribute("aria-label",current>.94?"청첩장 본문으로 이동":"편지지 펼치기: 화면을 터치하거나 아래로 스크롤하세요");
+ }
+ function frame(t){
+  if(manual){raf=0;return}
+  const dt=last?Math.min(t-last,70):16;last=t;
+  const next=current+(target-current)*(1-Math.exp(-dt/410));
+  render(Math.abs(target-next)<.001?target:next);
+  if(Math.abs(target-current)>.001)raf=requestAnimationFrame(frame);
+  else{raf=0;last=0}
+ }
+ function sync(){
+  if(manual)return;
+  target=clip(-story.getBoundingClientRect().top/Math.max(1,story.offsetHeight-window.innerHeight));
+  if(!raf){last=0;raf=requestAnimationFrame(frame)}
+ }
+ btn.addEventListener("click",function(){
+  if(current>.94){document.getElementById("top").scrollIntoView({behavior:reduced?"auto":"smooth"});return}
+  manual=true;
+  if(reduced){render(1);return}
+  const start=performance.now(),from=current;
+  function clickFrame(t){
+   const p=clip((t-start)/3100);
+   render(from+(1-from)*smooth(p));
+   if(p<1)requestAnimationFrame(clickFrame);
+  }
+  requestAnimationFrame(clickFrame);
+ });
+ if(reduced){render(1);return}
+ window.addEventListener("scroll",sync,{passive:true});
+ window.addEventListener("resize",sync,{passive:true});
+ window.addEventListener("pageshow",sync);
+ render(0);sync();
 })();
 </script>
 </body>
