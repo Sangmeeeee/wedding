@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./wedding-theme.css?v=20261227-8">
-<link rel="stylesheet" href="./editorial-design.css?v=20261227-10">
+<link rel="stylesheet" href="./wedding-theme.css?v=20261227-11">
+<link rel="stylesheet" href="./editorial-design.css?v=20261227-12">
 <script src="./scroll-reveal.js?v=20261227-8" defer></script>
 </head>
 <body>
@@ -63,15 +63,14 @@
 </section>
 <section class="block gallery" id="gallery">
  <h2 class="section-head" data-reveal>GALLERY</h2>
- <button type="button" class="gallery-photo" data-reveal id="gallery-open" aria-label="웨딩 사진 크게 보기"><img src="./wedding-photo-20261227.webp" alt="이상민과 최은윤의 웨딩 사진" width="1024" height="1536" loading="lazy" decoding="async"></button>
- <p class="gallery-caption">사진 크게 보기</p>
+ <figure class="gallery-photo" data-reveal><img src="./wedding-photo-20261227.webp" alt="이상민과 최은윤의 웨딩 사진" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></figure>
 </section>
 <section id="directions" class="directions-embed" aria-label="오시는 길">
- <iframe id="directions-frame" src="../?v=20261227-8" title="빌라드지디 수서 오시는 길 · 주차 및 셔틀버스 안내" loading="lazy" width="100%" height="1300"></iframe>
+ <iframe id="directions-frame" src="../?v=20261227-11" title="빌라드지디 수서 오시는 길 · 주차 및 셔틀버스 안내" loading="lazy" width="100%" height="1300"></iframe>
 </section>
 <section class="block" id="rsvp">
  <h2 class="section-head" data-reveal>RSVP</h2>
- <img class="rsvp-heart" src="./hand-heart.svg" width="100" height="94" alt="" aria-hidden="true" data-reveal>
+ <img class="rsvp-heart" src="./hand-heart.svg?v=20261227-11" width="100" height="94" alt="" aria-hidden="true" data-reveal>
  <p class="section-sub">참석 여부를 알려주시면<br>예식을 준비하는 데 큰 도움이 됩니다.</p>
  <button type="button" class="action secondary rsvp-trigger" id="rsvp-open" aria-haspopup="dialog" aria-controls="rsvp-dialog" data-reveal>참석 의사 전달하기</button>
 </section>
@@ -114,17 +113,13 @@
 <label><input type="radio" name="meal" value="미정"><span>미정</span></label>
 </div>
 </div>
-<label class="form-consent"><input type="checkbox" id="privacy" required><span>성함·참석 관련 응답을 예식 준비 목적으로 수집하는 데 동의합니다. 수집된 응답은 비공개로 관리하고 예식 종료 후 정리합니다.</span></label>
+<label class="form-consent"><input type="checkbox" id="privacy" name="consent" value="yes" required><span>성함·참석 관련 응답을 예식 준비 목적으로 수집하는 데 동의합니다. 수집된 응답은 비공개로 관리하고 예식 종료 후 정리합니다.</span></label>
 <div class="honeypot" aria-hidden="true"><label>이 칸은 비워 두세요<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <input type="hidden" name="response_id" id="response-id">
 <button type="submit" class="action form-submit" id="rsvp-submit" disabled>참석 응답 연결 준비 중</button>
 <p class="form-status" id="rsvp-status" role="status">아직 구글 시트가 연결되지 않아 응답을 제출할 수 없습니다.</p>
 <p class="notice-text">전화번호는 받지 않습니다. 나중에 같은 기기·브라우저에서 다시 제출하면 이전 응답을 수정하도록 준비했습니다.</p>
 </form>
-</dialog>
-<dialog id="gallery-dialog" aria-label="웨딩 사진 확대 보기">
- <button id="gallery-close" class="gallery-close" type="button" aria-label="사진 닫기">×</button>
- <img src="./wedding-photo-20261227.webp" alt="서로를 바라보는 신랑과 신부의 웨딩 사진" width="1024" height="1536" loading="lazy">
 </dialog>
 <script>
 
@@ -275,13 +270,6 @@ rsvpDialog.addEventListener("click",function(e){
  const b=rsvpDialog.getBoundingClientRect();
  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)rsvpDialog.close();
 });
-const galleryDialog=document.getElementById("gallery-dialog");
-document.getElementById("gallery-open").addEventListener("click",function(){
- if(typeof galleryDialog.showModal==="function")galleryDialog.showModal();
- else window.open("./wedding-photo-20261227.webp","_blank","noopener");
-});
-document.getElementById("gallery-close").addEventListener("click",function(){galleryDialog.close()});
-galleryDialog.addEventListener("click",function(e){if(e.target===galleryDialog)galleryDialog.close()});
 
 </script>
 </body>
