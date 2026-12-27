@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./wedding-theme.css?v=20261227-8">
-<link rel="stylesheet" href="./editorial-design.css?v=20261227-9">
+<link rel="stylesheet" href="./editorial-design.css?v=20261227-10">
 <script src="./scroll-reveal.js?v=20261227-8" defer></script>
 </head>
 <body>
@@ -73,9 +73,24 @@
  <h2 class="section-head" data-reveal>RSVP</h2>
  <img class="rsvp-heart" src="./hand-heart.svg" width="100" height="94" alt="" aria-hidden="true" data-reveal>
  <p class="section-sub">참석 여부를 알려주시면<br>예식을 준비하는 데 큰 도움이 됩니다.</p>
- <details class="rsvp-details" data-reveal>
-  <summary class="action secondary"><span>참석 의사 전달하기</span><span class="toggle-mark" aria-hidden="true"></span></summary>
-  <form id="rsvp-form" class="rsvp-card" method="POST" target="_blank" autocomplete="on">
+ <button type="button" class="action secondary rsvp-trigger" id="rsvp-open" aria-haspopup="dialog" aria-controls="rsvp-dialog" data-reveal>참석 의사 전달하기</button>
+</section>
+<section class="block" id="share">
+ <div class="ribbon-mark" aria-hidden="true" data-reveal><i></i><i></i><i></i><i></i><b></b></div>
+ <h2 class="section-head" data-reveal>SHARE</h2>
+ <p class="section-sub">소중한 분들께 청첩장을 전해주세요.</p>
+ <div class="share-bar" data-reveal><button type="button" class="action secondary" id="share-btn">청첩장 공유하기</button><button type="button" class="action secondary" id="copy-link">링크 복사하기</button></div>
+ <p class="notice-text" id="share-status" role="status"></p>
+</section>
+</main>
+<footer>이상민 &amp; 최은윤<br><span>14 FEBRUARY 2027</span></footer>
+</div>
+<dialog id="rsvp-dialog" aria-labelledby="rsvp-dialog-title">
+ <header class="rsvp-modal-header">
+  <h2 id="rsvp-dialog-title">참석 의사 전달하기</h2>
+  <button type="button" class="rsvp-close" id="rsvp-close" aria-label="참석 입력창 닫기" autofocus></button>
+ </header>
+ <form id="rsvp-form" class="rsvp-card" method="POST" target="_blank" autocomplete="on">
 <label class="field" for="guest-name">성함</label>
 <input class="field-control" type="text" name="guest_name" id="guest-name" maxlength="30" placeholder="성함을 입력해 주세요" autocomplete="name" required>
 <div class="field" style="margin:17px 0 7px;font-size:13px;font-weight:700">하객 구분</div>
@@ -106,18 +121,7 @@
 <p class="form-status" id="rsvp-status" role="status">아직 구글 시트가 연결되지 않아 응답을 제출할 수 없습니다.</p>
 <p class="notice-text">전화번호는 받지 않습니다. 나중에 같은 기기·브라우저에서 다시 제출하면 이전 응답을 수정하도록 준비했습니다.</p>
 </form>
- </details>
-</section>
-<section class="block" id="share">
- <div class="ribbon-mark" aria-hidden="true" data-reveal><i></i><i></i><i></i><i></i><b></b></div>
- <h2 class="section-head" data-reveal>SHARE</h2>
- <p class="section-sub">소중한 분들께 청첩장을 전해주세요.</p>
- <div class="share-bar" data-reveal><button type="button" class="action secondary" id="share-btn">청첩장 공유하기</button><button type="button" class="action secondary" id="copy-link">링크 복사하기</button></div>
- <p class="notice-text" id="share-status" role="status"></p>
-</section>
-</main>
-<footer>이상민 &amp; 최은윤<br><span>14 FEBRUARY 2027</span></footer>
-</div>
+</dialog>
 <dialog id="gallery-dialog" aria-label="웨딩 사진 확대 보기">
  <button id="gallery-close" class="gallery-close" type="button" aria-label="사진 닫기">×</button>
  <img src="./wedding-photo-20261227.webp" alt="서로를 바라보는 신랑과 신부의 웨딩 사진" width="1024" height="1536" loading="lazy">
@@ -254,6 +258,23 @@ window.addEventListener("resize",resizeDirections,{passive:true});
 window.addEventListener("orientationchange",resizeDirections,{passive:true});
 if(directionsFrame.contentDocument&&directionsFrame.contentDocument.readyState==="complete"&&directionsFrame.contentDocument.URL!=="about:blank")setupDirections();
 
+// Open the existing RSVP form in a compact, accessible modal.
+const rsvpDialog=document.getElementById("rsvp-dialog");
+const rsvpOpen=document.getElementById("rsvp-open");
+rsvpOpen.addEventListener("click",function(){
+ rsvpDialog.showModal();
+ document.documentElement.classList.add("rsvp-modal-open");
+});
+document.getElementById("rsvp-close").addEventListener("click",function(){rsvpDialog.close()});
+rsvpDialog.addEventListener("close",function(){
+ document.documentElement.classList.remove("rsvp-modal-open");
+ rsvpOpen.focus({preventScroll:true});
+});
+rsvpDialog.addEventListener("click",function(e){
+ if(e.target!==rsvpDialog)return;
+ const b=rsvpDialog.getBoundingClientRect();
+ if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)rsvpDialog.close();
+});
 const galleryDialog=document.getElementById("gallery-dialog");
 document.getElementById("gallery-open").addEventListener("click",function(){
  if(typeof galleryDialog.showModal==="function")galleryDialog.showModal();
