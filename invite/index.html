@@ -21,6 +21,9 @@
 /* Whole-image viewer: fit without cropping or interactive magnification. */
 .photo-trigger{display:block;width:100%;border:0;padding:0;background:transparent;line-height:0;touch-action:manipulation}
 .photo-trigger img{pointer-events:none}
+/* Cover is static and cannot open the gallery viewer or native image actions. */
+.hero-image{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;line-height:0}
+.hero-image img{display:block;pointer-events:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 html.photo-modal-open,html.photo-modal-open body{overflow:hidden}
 #photo-dialog{position:fixed;inset:0;margin:auto;padding:0;border:0;max-width:100%;width:min(100%,720px);max-height:100%;height:100%;background:#171719;color:#fff;overscroll-behavior:contain;touch-action:pan-x pan-y}
 #photo-dialog:not([open]){display:none}
@@ -63,7 +66,7 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
  <div class="cover-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
  <div class="hero-composition">
   <h1 class="hero-title">Happy wedding day <span class="heart-icon" aria-hidden="true"></span></h1>
-  <div class="hero-image"><button class="photo-trigger" type="button" aria-label="웨딩 사진 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./wedding-photo-20261227.webp" alt="서로를 바라보는 신랑 이상민과 신부 최은윤의 흑백 웨딩 사진" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high" draggable="false"></button></div>
+  <div class="hero-image"><img src="./wedding-photo-20261227.webp" alt="서로를 바라보는 신랑 이상민과 신부 최은윤의 흑백 웨딩 사진" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high" draggable="false"></div>
   <div class="cover-date" aria-label="2027년 2월 14일"><span>FEB</span><strong>14</strong><span>2027</span></div>
  </div>
  <div class="hero-footer">
