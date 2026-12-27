@@ -37,9 +37,12 @@ p,h1,h2{margin:0}
 .invitation-copy{text-align:left;max-width:390px;margin:0 auto;font-size:16px;font-weight:300;line-height:2.15;letter-spacing:-.025em}
 .invitation-copy p+p{margin-top:24px}
 .heart-mark{margin:37px auto 25px;color:var(--berry);font-size:23px;line-height:1}
-.family{font-size:15px;letter-spacing:-.04em;line-height:2.4;text-align:center;color:var(--slate)}
-.family strong{font-size:17px;font-weight:500;color:var(--ink);margin-left:6px}
-.family span{font-weight:300}
+.family{display:grid;grid-template-columns:max-content 2.2em max-content;justify-content:center;align-items:baseline;column-gap:.45em;font-size:15px;letter-spacing:-.04em;line-height:2.4;color:var(--slate);white-space:nowrap}
+.family>div{display:contents}
+.family-parents{text-align:left;font-weight:400}
+.family-particle,.family-relation{font-weight:300}
+.family-relation{text-align:center}
+.family strong{font-size:17px;font-weight:500;color:var(--ink);text-align:left}
 #wedding-day{padding-top:64px}
 .date-frame{max-width:414px;margin:auto}
 .month{font:600 clamp(26px,7.8vw,37px)/1.3 var(--font);letter-spacing:-.045em}
