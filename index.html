@@ -16,8 +16,9 @@
 <script src="./invite/no-zoom.js?v=20261227-14" defer></script>
 <style>
 .venue-map{width:100%;margin:22px auto 16px;position:relative;border:1px solid var(--line);background:var(--soft);padding:5px}
-.venue-map iframe{display:block;border:0;width:100%;height:clamp(225px,62vw,285px);pointer-events:none}
-.venue-map .map-credit{display:block;font-size:10px;line-height:1.4;text-align:right;color:var(--muted);padding:5px 3px 1px}
+.venue-map .root_daum_roughmap{width:100%!important;box-sizing:border-box;max-width:100%;border:0!important;padding:0!important}
+.venue-map .kakao-map-fallback{display:block;text-align:center;padding:26px 12px;color:var(--berry);font-size:14px;line-height:1.6}
+.venue-map .kakao-map-fallback[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -31,10 +32,28 @@
   <p id="address">서울시 강남구 밤고개로21길 79</p>
   <button type="button" id="copy" class="copy-button">복사</button>
  </div>
- <div class="venue-map" aria-label="빌라드지디 수서 위치 지도" data-reveal>
-  <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=127.1079%2C37.4695%2C127.1223%2C37.4788&amp;layer=mapnik&amp;marker=37.4741471%2C127.1150996" title="빌라드지디 수서 위치 지도" loading="lazy" referrerpolicy="no-referrer" tabindex="-1"></iframe>
-  <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+ <div class="venue-map" aria-label="빌라드지디 수서 카카오맵 위치 지도" data-reveal>
+  <div id="daumRoughmapContainer1798382049373" class="root_daum_roughmap root_daum_roughmap_landing"></div>
+  <a class="kakao-map-fallback" id="kakao-map-fallback" href="https://map.kakao.com/link/map/1610731648" target="_blank" rel="noopener noreferrer" hidden>카카오맵에서 예식장 위치 확인</a>
  </div>
+ <!-- Official Kakao Map public embed generated for this venue. This key identifies the shared map, not an API credential. -->
+ <script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
+ <script charset="UTF-8">
+ (function(){
+  var map=document.getElementById("daumRoughmapContainer1798382049373");
+  var fallback=document.getElementById("kakao-map-fallback");
+  try{
+   var width=Math.max(200,Math.floor(map.parentElement.clientWidth-10));
+   new daum.roughmap.Lander({
+    "timestamp":"1798382049373",
+    "key":"7fvuvbms9jy",
+    "mapWidth":String(width),
+    "mapHeight":String(Math.min(285,Math.max(220,Math.round(width*2/3))))
+   }).render();
+  }catch(_){fallback.hidden=false;}
+  window.setTimeout(function(){if(!map.querySelector(".wrap_map")&&!map.querySelector("iframe")&&!map.querySelector("img"))fallback.hidden=false;},8000);
+ })();
+ </script>
  <nav class="map-buttons" aria-label="예식장 위치 및 길찾기">
   <a class="map-action" href="https://map.naver.com/p/entry/place/1973278943" target="_blank" rel="noopener noreferrer" aria-label="NAVER MAP, 빌라드지디 수서 위치">NAVER MAP</a>
   <a class="map-action" href="https://map.kakao.com/link/map/%EB%B9%8C%EB%9D%BC%EB%93%9C%EC%A7%80%EB%94%94%20%EC%88%98%EC%84%9C,37.4741471,127.1150996" target="_blank" rel="noopener noreferrer" aria-label="KAKAO MAP, 빌라드지디 수서 위치">KAKAO MAP</a>
