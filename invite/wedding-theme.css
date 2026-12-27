@@ -2,10 +2,10 @@
    https://commons.wikimedia.org/wiki/File:Paper001_4K_Color.png */
 :root{
  color-scheme:light;
- --paper:#f8f2e7;--outer:#e8e2d8;--ink:#2b272a;--slate:#62616b;--muted:#6e6664;
- --berry:#941c31;--line:#cdbfb7;--soft:#f0e8dc;
+ --paper:#f7f4ed;--outer:#e9e6df;--ink:#262629;--slate:#686b75;--muted:#6d6a69;
+ --berry:#89192d;--line:#c8c5c1;--soft:#efebe4;
  --font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
- --paper-image:linear-gradient(#f3ecdd60,#f3ecdd60),url("./paper-texture.webp");
+ --paper-image:linear-gradient(#f7f2e42e,#f7f2e42e),url("./paper-texture.webp");
 }
 @keyframes stationery-reveal{
  0%{opacity:.14;transform:translateY(13px)}
