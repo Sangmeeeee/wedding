@@ -1,0 +1,17 @@
+/* Shared mobile wedding stationery theme. Paper001 by ambientCG, CC0.
+   https://commons.wikimedia.org/wiki/File:Paper001_4K_Color.png */
+:root{
+ color-scheme:light;
+ --paper:#f8f2e7;--outer:#e8e2d8;--ink:#2b272a;--slate:#62616b;--muted:#6e6664;
+ --berry:#941c31;--line:#cdbfb7;--soft:#f0e8dc;
+ --font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ --paper-image:linear-gradient(#f3ecdd60,#f3ecdd60),url("./paper-texture.webp");
+}
+@keyframes stationery-reveal{
+ 0%{opacity:.14;transform:translateY(13px)}
+ 60%{opacity:1;transform:translateY(-1.5px)}
+ 83%{transform:translateY(.5px)}
+ 100%{opacity:1;transform:translateY(0)}
+}
+[data-reveal].reveal-once{animation:stationery-reveal .44s cubic-bezier(.2,.72,.25,1) both}
+@media(prefers-reduced-motion:reduce){[data-reveal].reveal-once{animation:none!important;transform:none!important;opacity:1!important}}

@@ -1,0 +1,54 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--outer);color:var(--ink);font:400 16px/1.85 var(--font);word-break:keep-all;-webkit-text-size-adjust:100%}
+html.embedded body{background:var(--paper)}
+a{color:inherit}button{font:inherit;cursor:pointer}img{display:block;max-width:100%}
+p,h1,h2,h3{margin:0}button:focus-visible,a:focus-visible{outline:2px solid var(--berry);outline-offset:4px}
+.directions-page{max-width:570px;margin:auto;padding:65px 29px 68px;background-color:var(--paper);background-image:var(--paper-image);background-size:auto,640px auto;background-repeat:repeat,repeat;box-shadow:0 0 48px #25252911}
+html.embedded .directions-page{box-shadow:none}
+.location-header{text-align:center;padding-bottom:49px}
+.location-header h1,.location-block h2{font:500 21px/1.5 var(--font);letter-spacing:-.035em;color:var(--berry);text-align:center}
+.location-header h1{margin:0 auto 25px}
+.hand-heart{width:51px;height:auto;margin:0 auto 24px;transform:rotate(-9deg)}
+.venue{font:500 clamp(24px,6.8vw,30px)/1.45 var(--font);letter-spacing:-.055em;margin-bottom:13px}
+.wedding-date{font-size:15px;line-height:1.8;color:var(--slate);letter-spacing:-.03em}
+.address-line{display:flex;align-items:center;justify-content:center;gap:8px;margin:11px auto 29px;flex-wrap:wrap}
+.address-line p{font-size:15px;font-weight:400;letter-spacing:-.035em;color:var(--slate)}
+.copy-button{border:1px solid var(--line);background:transparent;color:var(--berry);padding:5px 12px;border-radius:3px;font-size:13px;font-weight:500;line-height:1.5;min-height:36px}
+.map-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 auto;max-width:440px}
+.map-action{display:flex;align-items:center;justify-content:center;min-width:0;min-height:48px;padding:10px 4px;font:500 12px/1.5 var(--font);letter-spacing:.015em;text-decoration:none;text-align:center;border:1px solid #a3938f;border-radius:5px;color:var(--ink);background:#fffdf550;transition:background-color .18s ease,transform .19s cubic-bezier(.2,.72,.3,1)}
+.map-action.primary{color:#fff;background:var(--berry);border-color:var(--berry)}
+.map-action:hover,.copy-button:hover{background:#ede2d7}
+.map-action.primary:hover{background:#7a1629}
+.map-action:active,.copy-button:active{transform:scale(.975)}
+.status{font-size:13px;color:var(--berry);line-height:1.7;margin:12px auto 0;max-width:420px}
+.status:empty{display:none}
+.location-block{max-width:448px;margin:0 auto;padding:35px 0 46px}
+.location-block h2{margin:0 0 30px}
+.parking-notice{background:#941c3109;border:1px solid #b66f7b55;border-radius:5px;padding:18px 16px;line-height:1.85;margin-bottom:18px;font-size:15px}
+.recommendation{font-size:16px;color:var(--berry);font-weight:500;line-height:1.6;margin-bottom:10px;letter-spacing:-.04em}
+.recommendation span{font-size:15px;margin-right:5px}
+.timing{font-size:14px;font-weight:500;color:var(--berry);margin-top:12px;letter-spacing:-.02em}
+.parking-card{background:#fffdf68c;border:1px solid var(--line);border-radius:5px;padding:21px 17px 19px;margin:0 0 13px}
+.parking-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin-bottom:12px}
+.parking-top h3,.station h3{font:500 18px/1.5 var(--font);letter-spacing:-.035em}
+.parking-free{font-size:14px;font-weight:500;color:var(--berry)}
+.parking-name{font-size:16px;font-weight:500;line-height:1.7;margin-bottom:5px;letter-spacing:-.035em}
+.muted{font-size:14px;color:var(--slate);line-height:1.85;letter-spacing:-.02em}
+.parking-steps{padding-left:25px;margin:17px 0 0;color:var(--ink);font-size:15px}
+.parking-steps li{padding-left:3px;margin:4px 0}
+.parking-steps li::marker{color:var(--berry);font-weight:500}
+.parking-maps{grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0 0}
+.parking-contact{font-size:14px;text-align:center;color:var(--slate);margin-top:24px}
+.parking-contact a{font-weight:500;color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+.shuttle{padding-top:38px;padding-bottom:4px}
+.shuttle-time{text-align:center;color:var(--slate);font-size:14px;line-height:1.85;margin:-3px auto 22px}
+.shuttle-time strong{font-size:20px;line-height:1.8;letter-spacing:-.045em;color:var(--berry);font-weight:500}
+.station{padding:18px 0 21px;border-top:1px solid var(--line)}
+.station:last-child{padding-bottom:0}
+.station-title{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.exit-no{display:grid;place-items:center;width:29px;height:29px;background:var(--berry);color:white;font-size:15px;font-weight:500;line-height:1;border-radius:50%;flex:none}
+.station p{font-size:15px;line-height:1.9;letter-spacing:-.015em;color:var(--ink);padding-left:39px}
+@media(min-width:450px){.directions-page{padding-inline:42px}.map-action{font-size:13px}.parking-card{padding-inline:22px}.parking-notice{padding-inline:21px}}
+@media(max-width:350px){.directions-page{padding-inline:19px}.map-buttons{gap:5px}.map-action{font-size:11px}.address-line{gap:5px}.address-line p{font-size:14px}.parking-card{padding-inline:13px}.station p{padding-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.map-action,.copy-button{transition:none}}

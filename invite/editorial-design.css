@@ -1,15 +1,7 @@
-/* Editorial wedding stationery, designed for Sangmin & Eunyun.
-   Paper: ambientCG Paper001 (CC0), used by the existing invitation.\n   Source: https://commons.wikimedia.org/wiki/File:Paper001_4K_Color.png */
-:root{
- color-scheme:light;
- --paper:#fafaf9;--ink:#252529;--slate:#606b7b;--muted:#6b6c71;
- --berry:#941c31;--line:#c7c8ca;--soft:#eeedef;
- --font:"DM Sans","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
- --texture:url("./paper-texture.webp")
-}
+/* Layout for the wedding invitation. Shared colours, fonts and paper live in wedding-theme.css. */
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#e9e8e6;color:var(--ink);font:400 16px/1.9 var(--font);word-break:keep-all;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--outer);color:var(--ink);font:400 16px/1.9 var(--font);word-break:keep-all;-webkit-text-size-adjust:100%}
 button,input,select,summary{font:inherit}
 button,summary{cursor:pointer}
 a{color:inherit}
@@ -21,12 +13,12 @@ p,h1,h2{margin:0}
 .page{
  max-width:570px;margin:0 auto;min-height:100vh;overflow:hidden;
  background-color:var(--paper);
- background-image:linear-gradient(#ffffff28,#ffffff28),var(--texture);
+ background-image:var(--paper-image);
  background-size:auto,640px auto;background-repeat:repeat,repeat;
  box-shadow:0 0 48px #25252911
 }
 .hero{position:relative;padding:64px 25px 85px}
-.hero-title{font:400 clamp(35px,10vw,55px)/1.01 var(--font);letter-spacing:-.065em;color:var(--berry);margin:0 0 37px}
+.hero-title{font:300 clamp(35px,10vw,55px)/1.01 var(--font);letter-spacing:-.065em;color:var(--berry);margin:0 0 37px}
 .hero::after{content:"";position:absolute;right:9%;top:48px;width:15px;height:15px;background:var(--berry);border-radius:50%}
 .hero-composition{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:15px;align-items:end;position:relative}
 .hero-image{border:2px solid #252529;background:#ddd;max-width:420px}
@@ -79,8 +71,8 @@ p,h1,h2{margin:0}
 #gallery-dialog::backdrop{background:#121114}
 #gallery-dialog img{height:100%;max-height:calc(100dvh - 75px);width:auto;object-fit:contain;margin:auto}
 .gallery-close{position:absolute;top:max(4px,env(safe-area-inset-top));right:12px;display:grid;place-items:center;background:transparent;color:#fff;border:0;width:48px;height:48px;font-size:35px}
-.directions-embed{margin:0;padding:0;background:#f5f0e5}
-.directions-embed iframe{display:block;width:100%;border:0;max-width:100%;background:#f5f0e5}
+.directions-embed{margin:0;padding:0;background:var(--paper)}
+.directions-embed iframe{display:block;width:100%;border:0;max-width:100%;background:var(--paper)}
 #rsvp{padding-top:84px}
 .section-sub{color:var(--muted);font-size:15px;line-height:2;margin:0 0 27px;letter-spacing:-.025em;font-weight:400}
 .rsvp-details{max-width:420px;margin:auto;text-align:left}

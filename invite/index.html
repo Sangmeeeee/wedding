@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f9f8f6">
+<meta name="theme-color" content="#f8f2e7">
 <meta name="description" content="이상민 ♥ 최은윤 | 2027년 2월 14일 오후 1시 30분 | 빌라드지디 수서">
 <meta property="og:type" content="website">
 <meta property="og:title" content="이상민 ♥ 최은윤 · Wedding Invitation">
@@ -12,8 +12,10 @@
 <title>이상민 ♥ 최은윤 | 모바일 청첩장</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./editorial-design.css?v=20261227-3">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./wedding-theme.css?v=20261227-4">
+<link rel="stylesheet" href="./editorial-design.css?v=20261227-4">
+<script src="./scroll-reveal.js?v=20261227-4" defer></script>
 </head>
 <body>
 <div class="page">
@@ -30,26 +32,26 @@
 </header>
 <main>
 <section class="block" id="invitation">
- <h2 class="section-head">INVITATION</h2>
- <div class="invitation-copy">
+ <h2 class="section-head" data-reveal>INVITATION</h2>
+ <div class="invitation-copy" data-reveal>
   <p>사랑이 시작된 날처럼 설레는 마음으로<br>평생을 약속하는 날을 맞이합니다.</p>
   <p>서로를 아끼고 사랑하며<br>앞으로의 모든 날들을 함께하겠습니다.</p>
   <p>저희의 새로운 시작에<br>귀한 걸음 해주시면 감사하겠습니다.</p>
  </div>
  <div class="heart-mark" aria-hidden="true">♥</div>
- <div class="family">
+ <div class="family" data-reveal>
   <div>이관우 · 여신혜<span>의 아들</span> <strong>이상민</strong></div>
   <div>최동호 · 이현희<span>의 딸</span> <strong>최은윤</strong></div>
  </div>
 </section>
 <section class="block" id="wedding-day">
- <h2 class="section-head">WEDDING DAY</h2>
- <div class="date-frame">
+ <h2 class="section-head" data-reveal>WEDDING DAY</h2>
+ <div class="date-frame" data-reveal>
   <p class="month">2027. 02. 14</p>
   <p class="date-note">일요일 · 오후 1시 30분</p>
   <div class="calendar" id="calendar" aria-label="2027년 2월 달력, 14일 결혼식"></div>
  </div>
- <div class="countdown countdown-clock" role="group" aria-label="예식까지 남은 시간">
+ <div class="countdown countdown-clock" data-reveal role="group" aria-label="예식까지 남은 시간">
   <div class="clock-unit"><span id="days">--</span><small>DAYS</small></div><i aria-hidden="true">:</i>
   <div class="clock-unit"><span id="hours">--</span><small>HOURS</small></div><i aria-hidden="true">:</i>
   <div class="clock-unit"><span id="minutes">--</span><small>MIN</small></div><i aria-hidden="true">:</i>
@@ -59,17 +61,17 @@
  <button type="button" class="action secondary" id="add-calendar">캘린더에 일정 저장</button>
 </section>
 <section class="block gallery" id="gallery">
- <h2 class="section-head">GALLERY</h2>
- <button type="button" class="gallery-photo" id="gallery-open" aria-label="웨딩 사진 크게 보기"><img src="./wedding-photo-20261227.webp" alt="이상민과 최은윤의 웨딩 사진" width="1024" height="1536" loading="lazy" decoding="async"></button>
+ <h2 class="section-head" data-reveal>GALLERY</h2>
+ <button type="button" class="gallery-photo" data-reveal id="gallery-open" aria-label="웨딩 사진 크게 보기"><img src="./wedding-photo-20261227.webp" alt="이상민과 최은윤의 웨딩 사진" width="1024" height="1536" loading="lazy" decoding="async"></button>
  <p class="gallery-caption">사진을 누르면 크게 볼 수 있어요.</p>
 </section>
 <section id="directions" class="directions-embed" aria-label="오시는 길">
  <iframe id="directions-frame" src="../" title="빌라드지디 수서 오시는 길 · 주차 및 셔틀버스 안내" loading="lazy" width="100%" height="1300"></iframe>
 </section>
 <section class="block" id="rsvp">
- <h2 class="section-head">RSVP</h2>
+ <h2 class="section-head" data-reveal>RSVP</h2>
  <p class="section-sub">참석 여부를 알려주시면<br>예식을 준비하는 데 큰 도움이 됩니다.</p>
- <details class="rsvp-details">
+ <details class="rsvp-details" data-reveal>
   <summary class="action secondary"><span>참석 의사 전달하기</span><span class="toggle-mark" aria-hidden="true"></span></summary>
   <form id="rsvp-form" class="rsvp-card" method="POST" target="_blank" autocomplete="on">
 <label class="field" for="guest-name">성함</label>
@@ -106,9 +108,9 @@
 </section>
 <section class="block" id="share">
  <div class="heart-mark" aria-hidden="true">♥</div>
- <h2 class="section-head">SHARE</h2>
+ <h2 class="section-head" data-reveal>SHARE</h2>
  <p class="section-sub">소중한 분들께 청첩장을 전해주세요.</p>
- <div class="share-bar"><button type="button" class="action" id="share-btn">청첩장 공유하기</button><button type="button" class="action secondary" id="copy-link">링크 복사하기</button></div>
+ <div class="share-bar" data-reveal><button type="button" class="action" id="share-btn">청첩장 공유하기</button><button type="button" class="action secondary" id="copy-link">링크 복사하기</button></div>
  <p class="notice-text" id="share-status" role="status"></p>
 </section>
 </main>
@@ -219,26 +221,30 @@ document.getElementById("copy-link").addEventListener("click",copyLink);
 /* The original directions page remains independent. Resize the same-origin frame to its
    actual page content so visitors can scroll continuously without a nested scroll area. */
 const directionsFrame=document.getElementById("directions-frame");
-let resizeFramePending=0;
+let resizeFramePending=0,frameObserver=null;
 function resizeDirections(){
  if(resizeFramePending)cancelAnimationFrame(resizeFramePending);
  resizeFramePending=requestAnimationFrame(function(){
   try{
    const doc=directionsFrame.contentDocument;
-   if(!doc||!doc.body||doc.URL==='about:blank')return;
-   directionsFrame.style.height="1px";
-   const height=Math.max(doc.body.scrollHeight,doc.documentElement.scrollHeight);
-   directionsFrame.style.height=Math.ceil(height+2)+"px";
-  }catch(_){
-   directionsFrame.style.height="1500px";
-  }
+   if(!doc||!doc.body||doc.URL==="about:blank")return;
+   const main=doc.querySelector("main");
+   const height=main?main.getBoundingClientRect().height:doc.body.scrollHeight;
+   if(height>0)directionsFrame.style.height=Math.ceil(height+2)+"px";
+  }catch(_){directionsFrame.style.height="1500px"}
  });
 }
 function setupDirections(){
  resizeDirections();
  try{
   const doc=directionsFrame.contentDocument;
-  if(doc&&doc.fonts)doc.fonts.ready.then(resizeDirections);
+  if(!doc||!doc.body)return;
+  if(doc.fonts)doc.fonts.ready.then(resizeDirections);
+  if(frameObserver)frameObserver.disconnect();
+  if("ResizeObserver" in window){
+   frameObserver=new ResizeObserver(resizeDirections);
+   frameObserver.observe(doc.querySelector("main")||doc.body);
+  }
  }catch(_){}
 }
 directionsFrame.addEventListener("load",setupDirections);
