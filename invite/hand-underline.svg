@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 55" role="img" aria-label="Hand drawn burgundy pencil underline">
+<defs><filter id="handmade" x="-3%" y="-40%" width="106%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".021 .15" numOctaves="2" seed="12" result="rough"/><feDisplacementMap in="SourceGraphic" in2="rough" scale="2.9" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+<g fill="none" stroke="#941c31" stroke-linecap="round" stroke-linejoin="round" filter="url(#handmade)">
+<path d="M16 26 C127 15 209 22 310 21 S492 16 580 20 S783 19 985 26" stroke-width="7.3" opacity=".87"/>
+<path d="M28 31 C192 27 284 26 396 27 S597 22 708 27 S868 28 970 31" stroke-width="2.4" opacity=".43"/>
+<path d="M71 19 C204 15 338 20 437 18" stroke-width="1.6" opacity=".31"/>
+<path d="M647 31 C759 27 864 26 941 31" stroke-width="1.1" opacity=".35"/>
+</g>
+<g fill="#faf8f4" opacity=".43">
+<ellipse cx="107" cy="25" rx="2.5" ry=".8"/><ellipse cx="274" cy="21" rx="1.8" ry=".8"/><ellipse cx="377" cy="24" rx="2.7" ry=".85"/><ellipse cx="549" cy="19" rx="1.9" ry=".7"/><ellipse cx="786" cy="25" rx="2.7" ry=".85"/><ellipse cx="906" cy="27" rx="1.4" ry=".7"/>
+</g></svg>
