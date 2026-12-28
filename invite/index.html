@@ -64,9 +64,9 @@ html.photo-modal-open,html.photo-modal-open body{overflow:hidden}
 #photo-full{display:block;flex:0 1 auto;min-height:0;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom));object-fit:contain;user-select:none;-webkit-touch-callout:none;pointer-events:none}
 /* Original-resolution, single-photo, horizontal swipe gallery. */
 #gallery .gallery-carousel{width:min(90%,480px);margin:0 auto}
-#gallery .gallery-track{display:flex;width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;user-select:none;-webkit-user-select:none}
+#gallery .gallery-track{display:flex;width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:auto;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;user-select:none;-webkit-user-select:none}
 #gallery .gallery-track::-webkit-scrollbar{display:none}
-#gallery .gallery-track .photo-trigger{flex:0 0 100%;width:100%;min-width:0;aspect-ratio:2/3;display:grid;place-items:center;scroll-snap-align:center;scroll-snap-stop:always;overflow:hidden;touch-action:pan-x pan-y;background:#19181b;cursor:pointer}
+#gallery .gallery-track .photo-trigger{flex:0 0 100%;width:100%;min-width:0;aspect-ratio:2/3;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;scroll-snap-align:center;scroll-snap-stop:always;overflow:hidden;touch-action:pan-x pan-y;background:#19181b;cursor:pointer}
 #gallery .gallery-track .photo-trigger img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center;transform:none;transition:none;user-select:none;-webkit-touch-callout:none}
 #gallery .gallery-track .photo-trigger:focus-visible,#gallery .gallery-nav:focus-visible{outline:1px solid #eee;outline-offset:-2px}
 #gallery .gallery-navigation{display:flex;justify-content:space-between;align-items:center;margin:7px 0 0;color:#dfd9d8}
@@ -249,10 +249,12 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
    <button class="photo-trigger" type="button" data-photo-number="18" aria-label="웨딩 사진 18번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/18.webp" alt="이상민과 최은윤의 웨딩 사진 18번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
    <button class="photo-trigger" type="button" data-photo-number="19" aria-label="웨딩 사진 19번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/19.webp" alt="이상민과 최은윤의 웨딩 사진 19번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
    <button class="photo-trigger" type="button" data-photo-number="20" aria-label="웨딩 사진 20번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/20.webp" alt="이상민과 최은윤의 웨딩 사진 20번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="21" aria-label="웨딩 사진 21번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/21.webp" alt="이상민과 최은윤의 웨딩 사진 21번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="22" aria-label="웨딩 사진 22번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/22.webp" alt="이상민과 최은윤의 웨딩 사진 22번" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></button>
   </div>
   <nav class="gallery-navigation" aria-label="갤러리 사진 이동">
    <button class="gallery-nav" id="gallery-prev" type="button" aria-label="갤러리 이전 사진" disabled></button>
-   <span class="gallery-count" id="gallery-count" aria-live="polite">1 / 20</span>
+   <span class="gallery-count" id="gallery-count" aria-live="polite">1 / 22</span>
    <button class="gallery-nav" id="gallery-next" type="button" aria-label="갤러리 다음 사진"></button>
   </nav>
  </div>
@@ -625,7 +627,7 @@ function updateGallery(){
 function goGallery(index,instant){
  index=Math.max(0,Math.min(photoButtons.length-1,index));
  galleryTarget=index;
- galleryTrack.scrollTo({left:index*galleryTrack.clientWidth,behavior:instant||window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+ galleryTrack.scrollTo({left:index*galleryTrack.clientWidth,behavior:instant||window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
  updateGallery();
  clearTimeout(gallerySettle);
  gallerySettle=setTimeout(function(){galleryTarget=null;updateGallery()},180);
