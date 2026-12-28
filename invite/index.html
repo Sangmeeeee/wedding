@@ -69,30 +69,45 @@ html.photo-modal-open,html.photo-modal-open body{overflow:hidden}
 #rsvp-dialog #guest-name{box-sizing:border-box;height:49px;min-height:49px;padding:11px 12px;font:400 16px/24px var(--font);-webkit-appearance:none;appearance:none;transform:none}
 #rsvp-dialog #guest-name:focus{outline:none;border-color:var(--berry);box-shadow:0 0 0 1px var(--berry)}
 @media(prefers-reduced-motion:reduce){#rsvp-dialog[open]{animation:none}}
-/* A compact handwritten reply card, using the invitation's existing pencil artwork. */
-#rsvp-dialog{width:min(392px,calc(100% - 36px));border:1px solid #9a655d70;border-radius:5px;background-color:var(--paper);background-image:var(--paper-image);box-shadow:0 18px 50px #30231f38,inset 0 0 0 4px #fff9;max-height:min(78dvh,680px,calc(var(--rsvp-visible-height,100dvh) - 24px))}
-#rsvp-dialog::backdrop{background:#30282378}
-#rsvp-dialog .rsvp-modal-header{display:flex;align-items:center;gap:10px;min-height:80px;padding:17px 47px 15px 20px;border-bottom:1px dashed #89192d38;background:transparent}
-#rsvp-dialog .rsvp-letter-ribbon{width:42px;height:41px;object-fit:contain;flex:0 0 42px;transform:rotate(-8deg);pointer-events:none}
-#rsvp-dialog .rsvp-modal-header h2{font:400 18px/1.5 var(--font);color:var(--berry);letter-spacing:-.045em;word-break:keep-all}
-#rsvp-dialog .rsvp-close{top:17px;right:7px;color:var(--ink)}
-#rsvp-dialog .rsvp-close:focus-visible{outline:1px solid var(--berry);outline-offset:-4px;border-radius:50%}
-#rsvp-dialog .rsvp-card{padding:0 21px 22px;scrollbar-width:thin;scrollbar-color:#b99496 transparent}
-#rsvp-dialog .rsvp-card .field{font-weight:400!important;color:#514a48;margin-top:18px}
-#rsvp-dialog .field-control{border:1px solid #b9aaa2;border-radius:4px;background:#fffaf490;color:var(--ink);font-size:16px}
-#rsvp-dialog .field-control::placeholder{color:#8b8078;opacity:1}
-#rsvp-dialog .field-control:focus{border-color:var(--berry);outline:none;box-shadow:0 0 0 1px var(--berry)}
-#rsvp-dialog .segmented{gap:7px}
-#rsvp-dialog .segmented span{position:relative;min-height:45px;display:grid;place-items:center;padding:11px 4px;border:1px solid #c3b7af;border-radius:4px;background:#fffaf477;font-weight:400;font-size:13px}
-#rsvp-dialog .segmented input:checked+span{color:var(--berry);border-color:#89192da6;background:#f3e4e3;font-weight:500}
-#rsvp-dialog .segmented input:checked+span::after{content:"";position:absolute;top:4px;right:5px;width:10px;height:11px;background:url("./pencil/heart.webp") center/contain no-repeat;pointer-events:none}
-#rsvp-dialog .form-consent{font-weight:300;font-size:12px;color:#625a54;margin-top:22px}
-#rsvp-dialog .form-submit{border-color:var(--berry);background-color:var(--berry);background-image:linear-gradient(#89192de8,#89192de8),url("./paper-texture.webp");background-size:auto,320px auto;border-radius:4px;color:#fff9ee;font-size:15px;font-weight:400;box-shadow:0 2px 5px #89192d19}
+/* A handwritten reply on a single sheet of softly deckled stationery. */
+#rsvp-dialog{width:min(416px,calc(100% - 28px));padding:8px 6px;max-width:none;max-height:min(90dvh,770px,calc(var(--rsvp-visible-height,100dvh) - 18px));border:0;border-radius:0;background:transparent;box-shadow:none;isolation:isolate}
+#rsvp-dialog::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-color:var(--paper);background-image:var(--paper-image);background-size:auto,640px auto;clip-path:polygon(0.9% 0.7%,7% 0.3%,14% 0.8%,21% 0.2%,28% 0.5%,35% 0.1%,43% 0.6%,51% 0.25%,59% 0.7%,67% 0.2%,75% 0.6%,83% 0.15%,91% 0.5%,99.2% 0.4%,99.7% 7%,99.3% 15%,99.8% 23%,99.35% 31%,99.8% 39%,99.4% 47%,99.85% 55%,99.4% 63%,99.85% 71%,99.3% 79%,99.65% 87%,99.25% 95%,99.4% 99.1%,91% 99.7%,83% 99.2%,75% 99.75%,67% 99.3%,59% 99.7%,51% 99.4%,43% 99.8%,35% 99.3%,27% 99.7%,19% 99.15%,11% 99.7%,1% 99.2%,0.25% 94%,0.8% 86%,0.3% 78%,0.65% 70%,0.2% 62%,0.7% 54%,0.25% 46%,0.65% 38%,0.2% 30%,0.8% 22%,0.25% 14%,0.7% 6%)}
+#rsvp-dialog::backdrop{background:#30272285}
+#rsvp-dialog .rsvp-modal-header{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:13px 35px 8px;min-height:90px;border:0;background:none;text-align:center}
+#rsvp-dialog .rsvp-letter-ribbon{display:block;width:53px;height:38px;object-fit:contain;transform:rotate(-7deg);pointer-events:none;margin:0 auto 3px}
+#rsvp-dialog .rsvp-modal-header h2{font:300 21px/1.45 var(--font);color:var(--berry);letter-spacing:-.055em;word-break:keep-all}
+#rsvp-dialog .rsvp-close{top:3px;right:5px;color:var(--ink);border:none;background:transparent}
+#rsvp-dialog .rsvp-close::before,#rsvp-dialog .rsvp-close::after{height:1px;width:17px;background:#6f5e58}
+#rsvp-dialog .rsvp-close:focus-visible{outline:1px dashed var(--berry);outline-offset:-3px;border-radius:50%}
+#rsvp-dialog .rsvp-card{padding:0 clamp(20px,6.5vw,32px) 19px;scrollbar-width:thin;scrollbar-color:#d1c0b9 transparent}
+#rsvp-dialog .rsvp-card .field{font-weight:400!important;font-size:13px!important;color:var(--berry);letter-spacing:.015em;line-height:1.45;margin:15px 0 4px!important}
+#rsvp-dialog .field-control,#rsvp-dialog #guest-name{display:block;min-height:41px;height:41px;padding:8px 2px 7px;border:0;border-bottom:1px solid #8e8075a0;border-radius:0;background:transparent;background-image:none;color:var(--ink);font:400 16px/24px var(--font);box-shadow:none;-webkit-appearance:none;appearance:none;transform:none}
+#rsvp-dialog .field-control::placeholder{color:#948984;opacity:1;font-weight:300}
+#rsvp-dialog .field-control:focus,#rsvp-dialog #guest-name:focus{border:0;border-bottom:1.5px solid var(--berry);box-shadow:none;outline:none}
+#rsvp-dialog .field-control[type="number"]{width:100%;padding-right:8px}
+#rsvp-dialog .segmented{gap:3px 7px;align-items:center;margin:0}
+#rsvp-dialog .segmented span{display:flex;align-items:center;justify-content:flex-start;gap:7px;min-height:42px;padding:9px 1px;border:0;border-radius:0;background:transparent;color:#554b47;font:300 14px/1.5 var(--font);white-space:nowrap;text-align:left;position:relative}
+#rsvp-dialog .segmented span::before{content:"";display:block;flex:none;width:17px;height:17px;background:url("./pencil/outline-heart.webp") center/contain no-repeat;opacity:.45}
+#rsvp-dialog .segmented input:checked+span{background:transparent;border:0;color:var(--berry);font-weight:500}
+#rsvp-dialog .segmented input:checked+span::before{background-image:url("./pencil/heart.webp");opacity:1}
+#rsvp-dialog .segmented input:checked+span::after{content:none}
+#rsvp-dialog .segmented input:focus-visible+span{outline:1px dashed var(--berry);outline-offset:2px;border-radius:6px}
+#rsvp-dialog .form-consent{display:flex;align-items:flex-start;gap:8px;margin:20px 0 0;color:#675b54;font:300 12px/1.8 var(--font)}
+#rsvp-dialog .form-consent input{appearance:none;-webkit-appearance:none;display:block;width:17px;height:17px;flex:none;margin:4px 0 0;border:0;border-radius:0;background:url("./pencil/outline-heart.webp") center/contain no-repeat;opacity:.7}
+#rsvp-dialog .form-consent input:checked{background-image:url("./pencil/heart.webp");opacity:1}
+#rsvp-dialog .form-consent input:focus-visible{outline:1px dashed var(--berry);outline-offset:3px}
+#rsvp-dialog .form-submit{display:flex;width:min(100%,252px);min-height:47px;gap:9px;align-items:center;justify-content:center;margin:21px auto 0;padding:8px 13px;border:1px solid #89192db7;border-radius:49% 51% 46% 53% / 47% 50% 53% 52%;background:transparent;color:var(--berry);font:400 15px/1.5 var(--font);box-shadow:none;transition:background-color .16s ease}
+#rsvp-dialog .form-submit::before{content:"";width:16px;height:17px;background:url("./pencil/heart.webp") center/contain no-repeat;flex:none}
+#rsvp-dialog .form-submit:active{background:#89192d0e}
 #rsvp-dialog .form-submit:disabled{opacity:.55;cursor:default}
-#rsvp-dialog .notice-text{font-size:12px;text-align:center}
-#rsvp-dialog #rsvp-confirmation{padding:28px 21px 22px}
-#rsvp-dialog .rsvp-letter-heart{display:block;width:44px;height:48px;object-fit:contain;margin:0 auto 14px;pointer-events:none}
-@media(max-width:360px){#rsvp-dialog .rsvp-modal-header{padding-left:15px;gap:8px}#rsvp-dialog .rsvp-modal-header h2{font-size:17px}#rsvp-dialog .rsvp-card{padding-inline:16px}#rsvp-dialog .segmented span{font-size:12px}}
+#rsvp-dialog .form-submit:focus-visible{outline:2px dashed var(--berry);outline-offset:3px}
+#rsvp-dialog .notice-text{font-size:11px;text-align:center;margin:8px 0 1px}
+#rsvp-dialog .form-status{margin:8px 0;font-size:12px}
+#rsvp-dialog .form-status:empty{display:none}
+#rsvp-dialog #rsvp-confirmation{padding:23px 26px 20px}
+#rsvp-dialog .rsvp-letter-heart{display:block;width:50px;height:54px;object-fit:contain;margin:0 auto 15px;pointer-events:none}
+@media(max-width:360px){#rsvp-dialog .rsvp-card{padding-inline:16px}#rsvp-dialog .segmented span{font-size:13px;gap:5px}#rsvp-dialog .segmented span::before{width:15px;height:15px}#rsvp-dialog .rsvp-modal-header h2{font-size:19px}}
+@media(max-height:540px){#rsvp-dialog .rsvp-modal-header{min-height:64px;padding-top:7px;padding-bottom:4px}#rsvp-dialog .rsvp-letter-ribbon{width:39px;height:26px;margin-bottom:0}#rsvp-dialog .rsvp-modal-header h2{font-size:17px}}
 
 /* The Google response stays in a non-interactive, off-screen frame. */
 #rsvp-receipt-frame{position:absolute;left:-10000px;top:0;width:1px;height:1px;opacity:0;border:0;pointer-events:none}
