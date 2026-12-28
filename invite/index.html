@@ -69,6 +69,31 @@ html.photo-modal-open,html.photo-modal-open body{overflow:hidden}
 #rsvp-dialog #guest-name{box-sizing:border-box;height:49px;min-height:49px;padding:11px 12px;font:400 16px/24px var(--font);-webkit-appearance:none;appearance:none;transform:none}
 #rsvp-dialog #guest-name:focus{outline:none;border-color:var(--berry);box-shadow:0 0 0 1px var(--berry)}
 @media(prefers-reduced-motion:reduce){#rsvp-dialog[open]{animation:none}}
+/* A compact handwritten reply card, using the invitation's existing pencil artwork. */
+#rsvp-dialog{width:min(392px,calc(100% - 36px));border:1px solid #9a655d70;border-radius:5px;background-color:var(--paper);background-image:var(--paper-image);box-shadow:0 18px 50px #30231f38,inset 0 0 0 4px #fff9;max-height:min(78dvh,680px,calc(var(--rsvp-visible-height,100dvh) - 24px))}
+#rsvp-dialog::backdrop{background:#30282378}
+#rsvp-dialog .rsvp-modal-header{display:flex;align-items:center;gap:10px;min-height:80px;padding:17px 47px 15px 20px;border-bottom:1px dashed #89192d38;background:transparent}
+#rsvp-dialog .rsvp-letter-ribbon{width:42px;height:41px;object-fit:contain;flex:0 0 42px;transform:rotate(-8deg);pointer-events:none}
+#rsvp-dialog .rsvp-modal-header h2{font:400 18px/1.5 var(--font);color:var(--berry);letter-spacing:-.045em;word-break:keep-all}
+#rsvp-dialog .rsvp-close{top:17px;right:7px;color:var(--ink)}
+#rsvp-dialog .rsvp-close:focus-visible{outline:1px solid var(--berry);outline-offset:-4px;border-radius:50%}
+#rsvp-dialog .rsvp-card{padding:0 21px 22px;scrollbar-width:thin;scrollbar-color:#b99496 transparent}
+#rsvp-dialog .rsvp-card .field{font-weight:400!important;color:#514a48;margin-top:18px}
+#rsvp-dialog .field-control{border:1px solid #b9aaa2;border-radius:4px;background:#fffaf490;color:var(--ink);font-size:16px}
+#rsvp-dialog .field-control::placeholder{color:#8b8078;opacity:1}
+#rsvp-dialog .field-control:focus{border-color:var(--berry);outline:none;box-shadow:0 0 0 1px var(--berry)}
+#rsvp-dialog .segmented{gap:7px}
+#rsvp-dialog .segmented span{position:relative;min-height:45px;display:grid;place-items:center;padding:11px 4px;border:1px solid #c3b7af;border-radius:4px;background:#fffaf477;font-weight:400;font-size:13px}
+#rsvp-dialog .segmented input:checked+span{color:var(--berry);border-color:#89192da6;background:#f3e4e3;font-weight:500}
+#rsvp-dialog .segmented input:checked+span::after{content:"";position:absolute;top:4px;right:5px;width:10px;height:11px;background:url("./pencil/heart.webp") center/contain no-repeat;pointer-events:none}
+#rsvp-dialog .form-consent{font-weight:300;font-size:12px;color:#625a54;margin-top:22px}
+#rsvp-dialog .form-submit{border-color:var(--berry);background-color:var(--berry);background-image:linear-gradient(#89192de8,#89192de8),url("./paper-texture.webp");background-size:auto,320px auto;border-radius:4px;color:#fff9ee;font-size:15px;font-weight:400;box-shadow:0 2px 5px #89192d19}
+#rsvp-dialog .form-submit:disabled{opacity:.55;cursor:default}
+#rsvp-dialog .notice-text{font-size:12px;text-align:center}
+#rsvp-dialog #rsvp-confirmation{padding:28px 21px 22px}
+#rsvp-dialog .rsvp-letter-heart{display:block;width:44px;height:48px;object-fit:contain;margin:0 auto 14px;pointer-events:none}
+@media(max-width:360px){#rsvp-dialog .rsvp-modal-header{padding-left:15px;gap:8px}#rsvp-dialog .rsvp-modal-header h2{font-size:17px}#rsvp-dialog .rsvp-card{padding-inline:16px}#rsvp-dialog .segmented span{font-size:12px}}
+
 /* The Google response stays in a non-interactive, off-screen frame. */
 #rsvp-receipt-frame{position:absolute;left:-10000px;top:0;width:1px;height:1px;opacity:0;border:0;pointer-events:none}
 #rsvp-form[hidden],#rsvp-confirmation[hidden]{display:none!important}
@@ -241,6 +266,7 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
 </dialog>
 <dialog id="rsvp-dialog" aria-labelledby="rsvp-dialog-title">
  <header class="rsvp-modal-header">
+  <img class="rsvp-letter-ribbon" src="./pencil/ribbon.webp" width="256" height="249" alt="" aria-hidden="true" draggable="false">
   <h2 id="rsvp-dialog-title">참석 의사 전달하기</h2>
   <button type="button" class="rsvp-close" id="rsvp-close" aria-label="참석 입력창 닫기" autofocus></button>
  </header>
@@ -277,6 +303,7 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
 <p class="notice-text">응답을 변경하려면 다시 제출해 주세요.</p>
 </form>
 <div id="rsvp-confirmation" hidden role="status" aria-live="polite">
+ <img class="rsvp-letter-heart" src="./pencil/heart.webp" width="166" height="180" alt="" aria-hidden="true" draggable="false">
  <h3>참석 응답이 접수되었습니다.</h3>
  <p>소중한 마음을 전해 주셔서 감사합니다.</p>
  <button type="button" class="action form-submit" id="rsvp-done">닫기</button>
