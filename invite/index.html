@@ -62,6 +62,23 @@ html.photo-modal-open,html.photo-modal-open body{overflow:hidden}
 #photo-close::before,#photo-close::after{content:"";position:absolute;top:21px;left:12px;width:18px;height:1px;background:currentColor;transform:rotate(45deg)}
 #photo-close::after{transform:rotate(-45deg)}
 #photo-full{display:block;flex:0 1 auto;min-height:0;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom));object-fit:contain;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+/* Numbered wedding gallery: originals, uncropped thumbnails, no zoom. */
+#gallery .gallery-grid{width:min(88%,480px);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center}
+#gallery .gallery-grid .photo-trigger{display:grid;place-items:center;aspect-ratio:2/3;min-width:0;overflow:hidden;background:#19181b;cursor:pointer}
+#gallery .gallery-grid .photo-trigger img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;transform:none;transition:none;user-select:none;-webkit-touch-callout:none}
+#gallery .gallery-grid .photo-trigger:focus-visible{outline:1px solid #eee;outline-offset:2px}
+#photo-dialog[open]{touch-action:pan-y}
+#photo-dialog .photo-top{justify-content:space-between}
+#photo-dialog .photo-count{font:300 13px/1.5 var(--font);letter-spacing:.09em;color:#efebeb;padding-left:8px}
+#photo-dialog .photo-navigation{display:flex;align-items:center;justify-content:space-between;width:min(100%,320px);flex:0 0 44px}
+#photo-dialog .photo-nav{display:grid;place-items:center;width:52px;height:44px;border:0;background:transparent;color:white;cursor:pointer}
+#photo-dialog .photo-nav::before{content:"";width:13px;height:13px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+#photo-dialog #photo-prev::before{transform:rotate(-135deg)}
+#photo-dialog .photo-nav:disabled{opacity:.25;cursor:default}
+#photo-dialog .photo-nav:focus-visible{outline:1px solid #eee;outline-offset:2px}
+#photo-dialog #photo-full{max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px - env(safe-area-inset-top) - env(safe-area-inset-bottom));object-fit:contain;transform:none;transition:none}
+@media(max-width:360px){#gallery .gallery-grid{gap:5px;width:90%}}
+
 /* Avoid transformed input ancestors in iOS WebKit and keep the caret aligned. */
 #rsvp-dialog[open]{transform:none;animation:rsvp-fade .16s ease-out}
 @keyframes rsvp-fade{from{opacity:0}to{opacity:1}}
@@ -202,7 +219,19 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
 </section>
 <section class="block gallery" id="gallery">
  <h2 class="section-head" data-reveal>GALLERY</h2>
- <figure class="gallery-photo" data-reveal><button class="photo-trigger" type="button" aria-label="갤러리 사진 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./wedding-photo-20261227.webp" alt="이상민과 최은윤의 웨딩 사진" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button></figure>
+ <div class="gallery-grid" data-reveal>
+  <button class="photo-trigger" type="button" data-photo-number="10" aria-label="웨딩 사진 10번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/10.webp" alt="이상민과 최은윤의 웨딩 사진 10번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+  <button class="photo-trigger" type="button" data-photo-number="11" aria-label="웨딩 사진 11번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/11.webp" alt="이상민과 최은윤의 웨딩 사진 11번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+  <button class="photo-trigger" type="button" data-photo-number="12" aria-label="웨딩 사진 12번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/12.webp" alt="이상민과 최은윤의 웨딩 사진 12번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+  <button class="photo-trigger" type="button" data-photo-number="13" aria-label="웨딩 사진 13번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/13.webp" alt="이상민과 최은윤의 웨딩 사진 13번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+  <button class="photo-trigger" type="button" data-photo-number="14" aria-label="웨딩 사진 14번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/14.webp" alt="이상민과 최은윤의 웨딩 사진 14번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+  <button class="photo-trigger" type="button" data-photo-number="15" aria-label="웨딩 사진 15번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/15.webp" alt="이상민과 최은윤의 웨딩 사진 15번" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></button>
+  <button class="photo-trigger" type="button" data-photo-number="16" aria-label="웨딩 사진 16번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/16.webp" alt="이상민과 최은윤의 웨딩 사진 16번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+  <button class="photo-trigger" type="button" data-photo-number="17" aria-label="웨딩 사진 17번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/17.webp" alt="이상민과 최은윤의 웨딩 사진 17번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+  <button class="photo-trigger" type="button" data-photo-number="18" aria-label="웨딩 사진 18번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/18.webp" alt="이상민과 최은윤의 웨딩 사진 18번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+  <button class="photo-trigger" type="button" data-photo-number="19" aria-label="웨딩 사진 19번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/19.webp" alt="이상민과 최은윤의 웨딩 사진 19번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+  <button class="photo-trigger" type="button" data-photo-number="20" aria-label="웨딩 사진 20번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/20.webp" alt="이상민과 최은윤의 웨딩 사진 20번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+ </div>
 </section>
 <section id="directions" class="directions-embed" aria-label="오시는 길">
  <iframe id="directions-frame" src="../?v=20261228-23" title="빌라드지디 수서 오시는 길 · 주차 및 셔틀버스 안내" loading="lazy" width="100%" height="1300"></iframe>
@@ -276,8 +305,9 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
  </div>
 </dialog>
 <dialog id="photo-dialog" aria-label="웨딩 사진 전체 보기">
- <div class="photo-top"><button id="photo-close" type="button" aria-label="사진 닫기" autofocus></button></div>
+ <div class="photo-top"><span class="photo-count" id="photo-count" aria-live="polite"></span><button id="photo-close" type="button" aria-label="사진 닫기" autofocus></button></div>
  <img id="photo-full" alt="" draggable="false">
+ <div class="photo-navigation"><button class="photo-nav" id="photo-prev" type="button" aria-label="이전 사진"></button><button class="photo-nav" id="photo-next" type="button" aria-label="다음 사진"></button></div>
 </dialog>
 <dialog id="rsvp-dialog" aria-labelledby="rsvp-dialog-title">
  <header class="rsvp-modal-header">
@@ -553,23 +583,52 @@ if(directionsFrame.contentDocument&&directionsFrame.contentDocument.readyState==
 // Tapping a photo opens its unchanged source fitted to the viewport, never a zoomable viewer.
 const photoDialog=document.getElementById("photo-dialog");
 const photoFull=document.getElementById("photo-full");
-let photoTrigger=null;
-document.querySelectorAll(".photo-trigger").forEach(function(button){
+const photoButtons=Array.from(document.querySelectorAll("#gallery .photo-trigger"));
+const photoCount=document.getElementById("photo-count");
+const photoPrev=document.getElementById("photo-prev");
+const photoNext=document.getElementById("photo-next");
+let photoTrigger=null,photoIndex=0,photoSwipe=null;
+function showPhoto(index){
+ if(index<0||index>=photoButtons.length)return;
+ photoIndex=index;
+ const image=photoButtons[index].querySelector("img");
+ photoFull.src=image.getAttribute("src");
+ photoFull.alt=image.alt;
+ photoCount.textContent=(index+1)+" / "+photoButtons.length;
+ photoPrev.disabled=index===0;
+ photoNext.disabled=index===photoButtons.length-1;
+}
+photoButtons.forEach(function(button,index){
  button.addEventListener("click",function(){
-  const image=button.querySelector("img");
   photoTrigger=button;
-  photoFull.src=image.currentSrc||image.src;
-  photoFull.alt=image.alt;
+  showPhoto(index);
   photoDialog.showModal();
   document.documentElement.classList.add("photo-modal-open");
  });
 });
+photoPrev.addEventListener("click",function(){showPhoto(photoIndex-1)});
+photoNext.addEventListener("click",function(){showPhoto(photoIndex+1)});
+photoDialog.addEventListener("keydown",function(e){
+ if(e.key==="ArrowLeft"){e.preventDefault();showPhoto(photoIndex-1);}
+ else if(e.key==="ArrowRight"){e.preventDefault();showPhoto(photoIndex+1);}
+});
+photoDialog.addEventListener("touchstart",function(e){
+ if(e.touches.length!==1||e.target.closest("button")){photoSwipe=null;return;}
+ photoSwipe={x:e.touches[0].clientX,y:e.touches[0].clientY};
+},{passive:true});
+photoDialog.addEventListener("touchcancel",function(){photoSwipe=null},{passive:true});
+photoDialog.addEventListener("touchend",function(e){
+ if(!photoSwipe||e.touches.length||!e.changedTouches.length){photoSwipe=null;return;}
+ const dx=e.changedTouches[0].clientX-photoSwipe.x,dy=e.changedTouches[0].clientY-photoSwipe.y;
+ photoSwipe=null;
+ if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5)showPhoto(photoIndex+(dx<0?1:-1));
+},{passive:true});
 document.getElementById("photo-close").addEventListener("click",function(){photoDialog.close()});
 photoDialog.addEventListener("close",function(){
  document.documentElement.classList.remove("photo-modal-open");
+ photoSwipe=null;
  if(photoTrigger)photoTrigger.focus({preventScroll:true});
 });
-photoDialog.addEventListener("click",function(e){if(e.target===photoDialog)photoDialog.close()});
 
 // Open the existing RSVP form in a compact, accessible modal.
 const rsvpDialog=document.getElementById("rsvp-dialog");
