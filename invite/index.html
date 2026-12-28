@@ -74,6 +74,18 @@ html.photo-modal-open,html.photo-modal-open body{overflow:hidden}
 .account-list summary::after{content:"";width:9px;height:9px;border-right:1px solid var(--berry);border-bottom:1px solid var(--berry);transform:rotate(45deg);margin-right:8px}
 .account-list details[open] summary::after{transform:rotate(225deg)}
 .account-content{padding:4px 4px 18px;font-size:14px;color:var(--muted)}
+.account-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.account-row:last-of-type{padding-bottom:4px}
+.account-info{min-width:0}
+.account-holder{margin:0 0 5px;color:var(--ink);font-size:15px;font-weight:400;line-height:1.6}
+.account-holder span{display:inline-block;min-width:43px;color:var(--muted);font-size:13px;font-weight:300}
+.account-number{margin:0;font-size:13px;color:var(--ink);line-height:1.6;word-break:keep-all}
+.account-number span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.account-copy{flex:0 0 auto;min-width:44px;min-height:36px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--berry);font:400 12px/1.5 var(--font);padding:5px 9px;cursor:pointer}
+.account-copy:active{background:var(--soft)}
+.account-copy:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
+.account-copy-status{margin:10px 0 0;color:var(--berry);font-size:12px;line-height:1.5}
+.account-copy-status:empty{display:none}
 html.share-modal-open,html.share-modal-open body{overflow:hidden}
 #share-dialog{position:fixed;inset:0;margin:auto;width:min(390px,calc(100% - 36px));padding:23px;border:1px solid var(--line);border-radius:9px;background-color:var(--paper);background-image:var(--paper-image);background-size:auto,640px auto;color:var(--ink);box-shadow:0 16px 55px #27222630}
 #share-dialog::backdrop{background:#25222672}
@@ -152,7 +164,21 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
  <h3 class="account-heading" data-reveal>마음 전하는 곳</h3>
  <p class="section-sub" data-reveal>부득이하게 함께하지 못하시는 분들을 위해<br>마음 전하실 곳을 함께 안내드립니다.<br><br>멀리서 보내주시는 축하의 마음도<br>소중히 간직하겠습니다.<br>진심으로 감사드립니다.</p>
  <div class="account-list" data-reveal>
-  <details><summary>신랑 측 계좌번호</summary><div class="account-content">계좌 안내 준비 중입니다.</div></details>
+  <details><summary>신랑 측 계좌번호</summary><div class="account-content">
+   <div class="account-row">
+    <div class="account-info"><p class="account-holder"><span>신랑</span> 이상민</p><p class="account-number">국민은행 <span>816502-01-282169</span></p></div>
+    <button type="button" class="account-copy" data-account="81650201282169" aria-label="이상민 계좌번호 복사">복사</button>
+   </div>
+   <div class="account-row">
+    <div class="account-info"><p class="account-holder"><span>아버지</span> 이관우</p><p class="account-number">iM뱅크 <span>164-13-068741</span></p></div>
+    <button type="button" class="account-copy" data-account="16413068741" aria-label="이관우 계좌번호 복사">복사</button>
+   </div>
+   <div class="account-row">
+    <div class="account-info"><p class="account-holder"><span>어머니</span> 여신혜</p><p class="account-number">국민은행 <span>808401-01-220628</span></p></div>
+    <button type="button" class="account-copy" data-account="80840101220628" aria-label="여신혜 계좌번호 복사">복사</button>
+   </div>
+   <p class="account-copy-status" role="status" aria-live="polite"></p>
+  </div></details>
   <details><summary>신부 측 계좌번호</summary><div class="account-content">계좌 안내 준비 중입니다.</div></details>
  </div>
 </section>
@@ -372,6 +398,19 @@ shareDialog.addEventListener("click",function(e){
 });
 
 document.getElementById("copy-link").addEventListener("click",copyLink);
+document.querySelectorAll(".account-copy").forEach(function(button){
+ button.addEventListener("click",async function(){
+  const number=button.dataset.account;
+  const feedback=button.closest(".account-content").querySelector(".account-copy-status");
+  try{
+   if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error("Clipboard unavailable");
+   await navigator.clipboard.writeText(number);
+   feedback.textContent="계좌번호가 복사되었습니다.";
+  }catch(_){
+   window.prompt("아래 계좌번호를 복사해 주세요.",number);
+  }
+ });
+});
 
 
 
