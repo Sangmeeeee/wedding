@@ -42,8 +42,13 @@
 .music-note i::after{content:"";position:absolute;left:-6px;bottom:-2px;width:9px;height:6px;transform:rotate(-19deg);background:currentColor;border-radius:55%}
 .music-note::after{content:"";position:absolute;width:29px;height:2px;background:currentColor;box-shadow:0 1px 0 var(--paper);border-radius:2px;left:-2px;top:12px;transform:rotate(45deg)}
 .music-toggle[aria-pressed="true"] .music-note::after{display:none}
-.music-feedback{position:fixed;top:calc(max(14px,env(safe-area-inset-top)) + 54px);right:max(15px,calc((100vw - 570px)/2 + 15px));z-index:20;max-width:calc(100vw - 30px);padding:7px 11px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--berry);font:400 12px/1.5 var(--font);box-shadow:0 2px 12px #26262912}
-.music-feedback:empty{display:none}
+/* Music attribution stays folded beneath the music switch until requested. */
+.music-credit{position:fixed;top:calc(max(14px,env(safe-area-inset-top)) + 53px);right:max(15px,calc((100vw - 570px)/2 + 15px));z-index:21;max-width:calc(100vw - 30px);padding:8px 10px;border:1px solid #89192d23;border-radius:4px;background:var(--paper);color:#57504b;font:400 11px/1.6 var(--font);text-align:right;box-shadow:0 2px 12px #26262912}
+.music-credit[hidden]{display:none}
+.music-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.music-credit .music-title{color:var(--berry);display:block;font-weight:500;font-size:12px}
+.music-credit .music-feedback{margin:3px 0 0;color:var(--berry);font-size:11px}
+.music-credit .music-feedback:empty{display:none}
 @media(prefers-reduced-motion:reduce){.music-toggle{transition:none}}
 
 /* Whole-image viewer: fit without cropping or interactive magnification. */
@@ -181,8 +186,12 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
 </head>
 <body>
 <div class="page">
-<button id="music-toggle" type="button" class="music-toggle" aria-label="배경 음악 준비 중" title="배경 음악 준비 중" aria-pressed="false" disabled><span class="music-note" aria-hidden="true"><i></i><i></i></span></button>
-<p id="music-feedback" class="music-feedback" role="status"></p>
+<button id="music-toggle" type="button" class="music-toggle" aria-label="배경 음악 정보" title="배경 음악 정보" aria-pressed="false" aria-expanded="false" aria-controls="music-credit"><span class="music-note" aria-hidden="true"><i></i><i></i></span></button>
+<aside id="music-credit" class="music-credit" aria-label="배경 음악 출처" hidden>
+ <a class="music-title" href="https://freemusicarchive.org/music/Jahzzar/Blinded_by_dust/Last_Dance" target="_blank" rel="noopener noreferrer">Last Dance</a>
+ <a href="https://www.betterwithmusic.com/" target="_blank" rel="noopener noreferrer">Jahzzar</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>
+ <p id="music-feedback" class="music-feedback" role="status"></p>
+</aside>
 <audio id="wedding-music" preload="none" loop></audio>
 <header class="hero" id="top">
  <div class="cover-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -388,32 +397,48 @@ const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzmUZ4rJnL2AkOPJz
 const DIRECTIONS_URL = "https://sangmeeeee.github.io/wedding/";
 const WEDDING_URL = "https://sangmeeeee.github.io/wedding/invite/?share=wedding-day";
 
-/* A user-authorized audio file can be connected here. No protected track is downloaded. */
+/* Await the user-supplied, authorized MP3. */
 const MUSIC_SOURCE="";
 const musicButton=document.getElementById("music-toggle");
 const weddingMusic=document.getElementById("wedding-music");
+const musicCredit=document.getElementById("music-credit");
 const musicFeedback=document.getElementById("music-feedback");
+function setMusicCredit(open){
+ musicCredit.hidden=!open;
+ musicButton.setAttribute("aria-expanded",String(open));
+}
 function updateMusicState(){
- const playing=!weddingMusic.paused&&!weddingMusic.ended;
+ const playing=Boolean(MUSIC_SOURCE)&&!weddingMusic.paused&&!weddingMusic.ended;
  musicButton.setAttribute("aria-pressed",String(playing));
- const label=playing?"배경 음악 끄기":"배경 음악 켜기";
+ const label=!MUSIC_SOURCE?"배경 음악 정보":playing?"배경 음악 끄기":"배경 음악 켜기";
  musicButton.setAttribute("aria-label",label);
  musicButton.title=label;
 }
 if(MUSIC_SOURCE){
  weddingMusic.src=MUSIC_SOURCE;
- musicButton.disabled=false;
- updateMusicState();
  weddingMusic.addEventListener("play",updateMusicState);
  weddingMusic.addEventListener("pause",updateMusicState);
  weddingMusic.addEventListener("ended",updateMusicState);
- musicButton.addEventListener("click",async function(){
-  musicFeedback.textContent="";
-  if(!weddingMusic.paused){weddingMusic.pause();return}
-  try{await weddingMusic.play();}
-  catch(_){updateMusicState();musicFeedback.textContent="배경 음악을 재생할 수 없습니다.";setTimeout(function(){musicFeedback.textContent=""},3500)}
- });
 }
+updateMusicState();
+musicButton.addEventListener("click",async function(){
+ if(!MUSIC_SOURCE){
+  setMusicCredit(musicCredit.hidden);
+  musicFeedback.textContent="음원 준비 중";
+  return;
+ }
+ setMusicCredit(true);
+ musicFeedback.textContent="";
+ if(!weddingMusic.paused){weddingMusic.pause();return;}
+ try{await weddingMusic.play();}
+ catch(_){updateMusicState();musicFeedback.textContent="배경 음악을 재생할 수 없습니다.";}
+});
+document.addEventListener("click",function(e){
+ if(!musicCredit.hidden&&!musicCredit.contains(e.target)&&!musicButton.contains(e.target))setMusicCredit(false);
+});
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape"&&!musicCredit.hidden){setMusicCredit(false);musicButton.focus({preventScroll:true});}
+});
 
 const weekdays=["일","월","화","수","목","금","토"];
 const cal=document.getElementById("calendar");
