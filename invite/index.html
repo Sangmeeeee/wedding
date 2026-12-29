@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ed">
+<!-- Optional public JavaScript platform key; configure registered domains before activation. Never use a REST/admin/secret key here. -->
+<meta name="kakao-javascript-key" content="">
 <meta name="description" content="상민 ♡ 은윤 결혼합니다 · 2027.02.14 일요일 오후 1시 30분 · 빌라드지디 수서">
 <meta property="og:type" content="website">
 <meta property="og:title" content="상민 ♡ 은윤 결혼합니다">
@@ -29,6 +31,7 @@
 <link rel="stylesheet" href="./editorial-design.css?v=20261227-14">
 <script src="./scroll-reveal.js?v=20261227-8" defer></script>
 <script src="./no-zoom.js?v=20261227-14" defer></script>
+<script src="./kakao-share.js?v=20261229-1" defer></script>
 <style>
 /* Align the visible pencil heart, not only the transparent image box. */
 #calendar .wedding::before{width:min(46px,100%);height:43px;transform:translate(calc(-50% + 1.2px),calc(-50% + 3.1px))}
@@ -185,6 +188,9 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
 #share-dialog[open]{animation:rsvp-pop .32s cubic-bezier(.18,.8,.32,1.04) both}
 #share-dialog .share-modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}
 #share-dialog h2{font-size:18px;font-weight:400}
+/* Optional KakaoTalk share control; hidden until the official SDK is ready. */
+#kakao-share-btn{grid-column:1/-1}
+#kakao-share-btn[hidden]{display:none!important}
 #share-dialog .share-options{display:grid;gap:10px}
 #share-dialog .share-options a{display:block;width:100%;text-decoration:none;text-align:center;padding:11px 8px}
 @media(prefers-reduced-motion:reduce){#share-dialog[open]{animation:none}}
@@ -326,7 +332,7 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
  <img class="ribbon-mark" src="./pencil/ribbon.webp" width="256" height="249" alt="" aria-hidden="true" data-reveal>
  <h2 class="section-head" data-reveal>SHARE</h2>
  <p class="section-sub">소중한 분들께 청첩장을 전해주세요.</p>
- <div class="share-bar" data-reveal><button type="button" class="action secondary" id="share-btn" aria-haspopup="dialog">청첩장 공유하기</button><button type="button" class="action secondary" id="copy-link">링크 복사하기</button></div>
+ <div class="share-bar" data-reveal><button type="button" class="action secondary" id="share-btn" aria-haspopup="dialog">청첩장 공유하기</button><button type="button" class="action secondary" id="copy-link">링크 복사하기</button><button type="button" class="action secondary" id="kakao-share-btn" hidden>카카오톡 공유하기</button></div>
  <p class="notice-text" id="share-status" role="status"></p>
 </section>
 </main>
