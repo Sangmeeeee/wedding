@@ -551,7 +551,7 @@ function copyLink(){
 const shareDialog=document.getElementById("share-dialog");
 const shareButton=document.getElementById("share-btn");
 function showShareOptions(){
- const message="상민 ♡ 은윤 결혼합니다\n귀한 걸음으로 축복해 주시면 감사하겠습니다.\n2027.02.14 일요일 오후 1시 30분 · 빌라드지디 수서\n"+WEDDING_URL;
+ const message="상민 ♡ 은윤 결혼합니다\n2027.02.14 일요일 오후 1시 30분 · 빌라드지디 수서\n"+WEDDING_URL;
  const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  document.getElementById("share-sms").href=(ios?"sms:&body=":"sms:?body=")+encodeURIComponent(message);
  document.getElementById("share-email").href="mailto:?subject="+encodeURIComponent("상민 ♡ 은윤 결혼합니다")+"&body="+encodeURIComponent(message);
@@ -559,7 +559,7 @@ function showShareOptions(){
  document.documentElement.classList.add("share-modal-open");
 }
 async function share(){
- const data={title:"상민 ♡ 은윤 결혼합니다",text:"귀한 걸음으로 축복해 주시면 감사하겠습니다.",url:WEDDING_URL};
+ const data={title:"상민 ♡ 은윤 결혼합니다",url:WEDDING_URL};
  if(typeof navigator.share==="function"&&(!navigator.canShare||navigator.canShare(data))){
   try{await navigator.share(data);return;}catch(e){if(e.name==="AbortError")return;}
  }
