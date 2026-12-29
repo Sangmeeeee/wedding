@@ -75,16 +75,27 @@ html.photo-modal-open,html.photo-modal-open body{overflow:hidden}
 #gallery .gallery-nav::before{content:"";width:12px;height:12px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
 #gallery #gallery-prev::before{transform:rotate(-135deg)}
 #gallery .gallery-nav:disabled{opacity:.26;cursor:default}
+/* Compact, centered filmstrip. Use the same untouched photo sources. */
+.photo-filmstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.55fr) repeat(3,minmax(0,1fr));align-items:center;gap:4px;width:min(100%,296px);margin:0 auto;min-height:56px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.photo-filmstrip .film-thumb{display:grid;place-items:center;box-sizing:border-box;width:100%;height:43px;min-width:0;padding:0;border:1px solid transparent;border-radius:2px;background:#19181b;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;line-height:0}
+.photo-filmstrip .film-thumb[aria-current="true"]{height:54px;border-color:#e7d6c7;padding:1px}
+.photo-filmstrip .film-thumb img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center;pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.photo-filmstrip .film-thumb:focus-visible{outline:1px solid #f7eee6;outline-offset:1px}
+#gallery .photo-filmstrip{margin-top:2px}
+#photo-dialog .photo-filmstrip{flex:0 0 56px;margin:0 auto}
+.hero-image,.hero-image img,#gallery .photo-trigger,#gallery .photo-trigger img,#photo-dialog,#photo-dialog #photo-full,.photo-filmstrip,.photo-filmstrip *{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+@media(max-width:360px){.photo-filmstrip{gap:3px}.photo-filmstrip .film-thumb{height:39px}.photo-filmstrip .film-thumb[aria-current="true"]{height:49px}}
+
 #photo-dialog[open]{touch-action:pan-y}
-#photo-dialog .photo-top{justify-content:space-between}
-#photo-dialog .photo-count{font:300 13px/1.5 var(--font);letter-spacing:.09em;color:#efebeb;padding-left:8px}
+#photo-dialog .photo-top{justify-content:flex-end}
+#photo-dialog .photo-count{font:300 13px/1.5 var(--font);letter-spacing:.09em;color:#efebeb;padding:0;font-variant-numeric:tabular-nums}
 #photo-dialog .photo-navigation{display:flex;align-items:center;justify-content:space-between;width:min(100%,320px);flex:0 0 44px}
 #photo-dialog .photo-nav{display:grid;place-items:center;width:52px;height:44px;border:0;background:transparent;color:white;cursor:pointer}
 #photo-dialog .photo-nav::before{content:"";width:13px;height:13px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
 #photo-dialog #photo-prev::before{transform:rotate(-135deg)}
 #photo-dialog .photo-nav:disabled{opacity:.25;cursor:default}
 #photo-dialog .photo-nav:focus-visible{outline:1px solid #eee;outline-offset:2px}
-#photo-dialog #photo-full{max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px - env(safe-area-inset-top) - env(safe-area-inset-bottom));object-fit:contain;transform:none;transition:none}
+#photo-dialog #photo-full{max-height:calc(100vh - 204px);max-height:calc(100dvh - 204px - env(safe-area-inset-top) - env(safe-area-inset-bottom));object-fit:contain;transform:none;transition:none}
 
 
 /* Avoid transformed input ancestors in iOS WebKit and keep the caret aligned. */
@@ -253,10 +264,11 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
    <button class="photo-trigger" type="button" data-photo-number="22" aria-label="웨딩 사진 22번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/22.webp" alt="이상민과 최은윤의 웨딩 사진 22번" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></button>
   </div>
   <nav class="gallery-navigation" aria-label="갤러리 사진 이동">
-   <button class="gallery-nav" id="gallery-prev" type="button" aria-label="갤러리 이전 사진" disabled></button>
+   <button class="gallery-nav" id="gallery-prev" type="button" aria-label="갤러리 이전 사진"></button>
    <span class="gallery-count" id="gallery-count" aria-live="polite">1 / 22</span>
    <button class="gallery-nav" id="gallery-next" type="button" aria-label="갤러리 다음 사진"></button>
   </nav>
+  <div class="photo-filmstrip" id="gallery-filmstrip" role="group" aria-label="갤러리 사진 미리 보기"></div>
  </div>
 </section>
 <section id="directions" class="directions-embed" aria-label="오시는 길">
@@ -331,9 +343,10 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
  </div>
 </dialog>
 <dialog id="photo-dialog" aria-label="웨딩 사진 전체 보기">
- <div class="photo-top"><span class="photo-count" id="photo-count" aria-live="polite"></span><button id="photo-close" type="button" aria-label="사진 닫기" autofocus></button></div>
+ <div class="photo-top"><button id="photo-close" type="button" aria-label="사진 닫기" autofocus></button></div>
  <img id="photo-full" alt="" draggable="false">
- <div class="photo-navigation"><button class="photo-nav" id="photo-prev" type="button" aria-label="이전 사진"></button><button class="photo-nav" id="photo-next" type="button" aria-label="다음 사진"></button></div>
+ <div class="photo-navigation"><button class="photo-nav" id="photo-prev" type="button" aria-label="이전 사진"></button><span class="photo-count" id="photo-count" aria-live="polite"></span><button class="photo-nav" id="photo-next" type="button" aria-label="다음 사진"></button></div>
+ <div class="photo-filmstrip" id="photo-filmstrip" role="group" aria-label="사진 전체 보기 미리 보기"></div>
 </dialog>
 <dialog id="rsvp-dialog" aria-labelledby="rsvp-dialog-title">
  <header class="rsvp-modal-header">
@@ -620,52 +633,89 @@ const galleryTrack=document.getElementById("gallery-track");
 const galleryPrev=document.getElementById("gallery-prev");
 const galleryNext=document.getElementById("gallery-next");
 const galleryCount=document.getElementById("gallery-count");
+// Suppress browser photo saving/dragging on the cover, gallery and full viewer.
+function photoAreaEvent(e){return e.target instanceof Element&&!!e.target.closest(".hero-image,#gallery,#photo-dialog");}
+document.addEventListener("contextmenu",function(e){if(photoAreaEvent(e))e.preventDefault();},true);
+document.addEventListener("dragstart",function(e){if(photoAreaEvent(e))e.preventDefault();},true);
+function wrapPhoto(index){return ((index%photoButtons.length)+photoButtons.length)%photoButtons.length;}
+// Reuse seven thumbnail slots, with the current image in the exact middle.
+// Both ends wrap, so even the first/last photo has its neighbors visible.
+function createFilmstrip(root,onSelect){
+ const slots=Array.from({length:7},function(_,slot){
+  const button=document.createElement("button");
+  button.type="button";button.className="film-thumb";button.draggable=false;
+  const image=document.createElement("img");
+  image.alt="";image.draggable=false;image.loading="lazy";image.decoding="async";
+  button.appendChild(image);
+  button.addEventListener("click",function(){onSelect(Number(button.dataset.index));});
+  root.appendChild(button);
+  return {button,image,offset:slot-3};
+ });
+ let last=-1;
+ return function(index){
+  if(index===last)return;
+  last=index;
+  slots.forEach(function(slot){
+   const i=wrapPhoto(index+slot.offset),source=photoButtons[i].querySelector("img");
+   slot.button.dataset.index=i;
+   slot.button.setAttribute("aria-label",(i+1)+"번 사진 보기");
+   if(slot.offset===0)slot.button.setAttribute("aria-current","true");else slot.button.removeAttribute("aria-current");
+   const src=source.getAttribute("src");
+   if(slot.image.getAttribute("src")!==src)slot.image.src=src;
+  });
+ };
+}
 let galleryIndex=0,galleryTarget=null,gallerySettle=0;
+const updateGalleryFilmstrip=createFilmstrip(document.getElementById("gallery-filmstrip"),function(index){goGallery(index);});
+function renderGallery(index){
+ const label=(index+1)+" / "+photoButtons.length;
+ if(galleryCount.textContent!==label)galleryCount.textContent=label;
+ updateGalleryFilmstrip(index);
+}
 function updateGallery(){
  const width=galleryTrack.clientWidth;
  if(!width)return;
  galleryIndex=Math.max(0,Math.min(photoButtons.length-1,Math.round(galleryTrack.scrollLeft/width)));
- galleryCount.textContent=(galleryIndex+1)+" / "+photoButtons.length;
- const active=galleryTarget===null?galleryIndex:galleryTarget;
- galleryPrev.disabled=active===0;
- galleryNext.disabled=active===photoButtons.length-1;
+ renderGallery(galleryTarget===null?galleryIndex:galleryTarget);
+}
+function settleGallery(){
+ clearTimeout(gallerySettle);
+ gallerySettle=setTimeout(function(){galleryTarget=null;updateGallery();},160);
 }
 function goGallery(index,instant){
- index=Math.max(0,Math.min(photoButtons.length-1,index));
- galleryTarget=index;
- galleryTrack.scrollTo({left:index*galleryTrack.clientWidth,behavior:instant||window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
- updateGallery();
- clearTimeout(gallerySettle);
- gallerySettle=setTimeout(function(){galleryTarget=null;updateGallery()},180);
+ const next=wrapPhoto(index);
+ const current=galleryTrack.clientWidth?Math.round(galleryTrack.scrollLeft/galleryTrack.clientWidth):galleryIndex;
+ galleryTarget=next;
+ // A boundary wrap or a multi-image thumbnail jump must not race through the album.
+ const immediate=instant||Math.abs(next-current)>1||window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ galleryTrack.scrollTo({left:next*galleryTrack.clientWidth,behavior:immediate?"auto":"smooth"});
+ renderGallery(next);
+ settleGallery();
 }
-galleryTrack.addEventListener("scroll",function(){
- updateGallery();
- clearTimeout(gallerySettle);
- gallerySettle=setTimeout(function(){galleryTarget=null;updateGallery()},120);
-},{passive:true});
+galleryTrack.addEventListener("scroll",function(){updateGallery();settleGallery();},{passive:true});
 galleryTrack.addEventListener("touchstart",function(){galleryTarget=null;updateGallery()},{passive:true});
 galleryPrev.addEventListener("click",function(){goGallery((galleryTarget===null?galleryIndex:galleryTarget)-1)});
 galleryNext.addEventListener("click",function(){goGallery((galleryTarget===null?galleryIndex:galleryTarget)+1)});
 galleryTrack.addEventListener("keydown",function(e){
  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
-  e.preventDefault();goGallery(galleryIndex+(e.key==="ArrowLeft"?-1:1));
+  e.preventDefault();goGallery((galleryTarget===null?galleryIndex:galleryTarget)+(e.key==="ArrowLeft"?-1:1));
  }
 });
-window.addEventListener("resize",function(){goGallery(galleryIndex,true)},{passive:true});
+window.addEventListener("resize",function(){goGallery(galleryTarget===null?galleryIndex:galleryTarget,true)},{passive:true});
 updateGallery();
 const photoCount=document.getElementById("photo-count");
 const photoPrev=document.getElementById("photo-prev");
 const photoNext=document.getElementById("photo-next");
 let photoTrigger=null,photoIndex=0,photoSwipe=null;
+const updatePhotoFilmstrip=createFilmstrip(document.getElementById("photo-filmstrip"),showPhoto);
 function showPhoto(index){
- if(index<0||index>=photoButtons.length)return;
+ index=wrapPhoto(index);
  photoIndex=index;
  const image=photoButtons[index].querySelector("img");
  photoFull.src=image.getAttribute("src");
  photoFull.alt=image.alt;
  photoCount.textContent=(index+1)+" / "+photoButtons.length;
- photoPrev.disabled=index===0;
- photoNext.disabled=index===photoButtons.length-1;
+ updatePhotoFilmstrip(index);
 }
 photoButtons.forEach(function(button,index){
  button.addEventListener("click",function(){
