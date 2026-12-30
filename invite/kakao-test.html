@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>카카오톡 청첩장 공유 테스트</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#f4f0e8;color:#433833;font:400 15px/1.7 "Noto Sans KR",system-ui,sans-serif;padding:28px 20px}main{width:min(100%,360px);text-align:center}h1{font-size:20px;font-weight:500;color:#882a3d;margin:0 0 8px}p{margin:8px 0}figure{margin:24px auto;width:100%;max-width:310px;border:1px solid #c7b9ac;background:#faf7f0;padding:12px}img{width:100%;height:auto;max-height:340px;object-fit:contain;display:block;user-select:none;-webkit-touch-callout:none;pointer-events:none}figcaption{padding:12px 6px 4px}strong{font-weight:600}button{width:100%;padding:14px;border:1px solid #882a3d;background:#882a3d;color:#fff;font:inherit;cursor:pointer}button:disabled{opacity:.45;cursor:default}a{color:#882a3d}#status{min-height:3em;font-size:13px}
+</style></head>
+<body><main><h1>카카오톡 공유 테스트</h1><p>아래 버튼으로 ‘나에게’ 공유해 확인해 주세요.</p><figure><img src="https://sangmeeeee.github.io/wedding/invite/wedding-photo-20261227.webp" alt="웨딩 사진" draggable="false"><figcaption><strong>상민 ♡ 은윤 결혼합니다</strong><br>2027.02.14 일요일 오후 1시 30분 · 빌라드지디 수서</figcaption></figure><button id="share" disabled>청첩장 공유하기</button><p id="status" role="status" aria-live="polite">카카오톡 공유 준비 중입니다.</p><a href="https://sangmeeeee.github.io/wedding/invite/?share=wedding-day">기존 청첩장으로 돌아가기</a></main>
+<script>
+(function(){
+"use strict";
+const button=document.getElementById("share");
+const status=document.getElementById("status");
+const key="a09d9f4df99f4a583a4379e7b5e5b994";
+const url="https://sangmeeeee.github.io/wedding/invite/?share=wedding-day";
+const link={mobileWebUrl:url,webUrl:url};
+const template={
+ objectType:"feed",
+ content:{title:"상민 ♡ 은윤 결혼합니다",description:"2027.02.14 일요일 오후 1시 30분 · 빌라드지디 수서",imageUrl:"https://sangmeeeee.github.io/wedding/invite/wedding-photo-20261227.webp",imageWidth:1024,imageHeight:1536,link:link},
+ buttons:[{title:"청첩장 보기",link:link}]
+};
+function error(e){status.textContent="카카오톡 공유를 열지 못했습니다. 도메인 등록 및 카카오톡 설치 상태를 확인해 주세요.";console.error("Kakao share failed",e);}
+function init(){try{
+ const sdk=window.Kakao;if(!sdk||!sdk.Share||typeof sdk.Share.sendDefault!=="function")throw new Error("SDK not available");
+ if(!sdk.isInitialized())sdk.init(key);
+ if(!sdk.isInitialized())throw new Error("SDK not initialized");
+ button.disabled=false;status.textContent="공유 준비 완료";
+ button.addEventListener("click",function(){try{const result=sdk.Share.sendDefault(template);status.textContent="카카오톡 공유 화면에서 대상을 선택해 주세요.";if(result&&typeof result.catch==="function")result.catch(error);}catch(e){error(e);}});
+}catch(e){error(e)}}
+const script=document.createElement("script");
+script.src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js";script.integrity="sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj";script.crossOrigin="anonymous";script.addEventListener("load",init,{once:true});script.addEventListener("error",error,{once:true});document.head.appendChild(script);
+})();
+</script></body></html>
