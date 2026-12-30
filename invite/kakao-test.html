@@ -19,9 +19,9 @@ const template={
 };
 function error(e){status.textContent="카카오톡 공유를 열지 못했습니다. 도메인 등록 및 카카오톡 설치 상태를 확인해 주세요.";console.error("Kakao share failed",e);}
 function init(){try{
- const sdk=window.Kakao;if(!sdk||!sdk.Share||typeof sdk.Share.sendDefault!=="function")throw new Error("SDK not available");
+ const sdk=window.Kakao;if(!sdk||typeof sdk.init!=="function")throw new Error("SDK not available");
  if(!sdk.isInitialized())sdk.init(key);
- if(!sdk.isInitialized())throw new Error("SDK not initialized");
+ if(!sdk.isInitialized()||!sdk.Share||typeof sdk.Share.sendDefault!=="function")throw new Error("SDK not initialized");
  button.disabled=false;status.textContent="공유 준비 완료";
  button.addEventListener("click",function(){try{const result=sdk.Share.sendDefault(template);status.textContent="카카오톡 공유 화면에서 대상을 선택해 주세요.";if(result&&typeof result.catch==="function")result.catch(error);}catch(e){error(e);}});
 }catch(e){error(e)}}
