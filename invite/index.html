@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="./editorial-design.css?v=20261227-14">
 <script src="./scroll-reveal.js?v=20261227-8" defer></script>
 <script src="./no-zoom.js?v=20261227-14" defer></script>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" integrity="sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj" crossorigin="anonymous" async></script>
 <style>
 /* Align the visible pencil heart, not only the transparent image box. */
 #calendar .wedding::before{width:min(46px,100%);height:43px;transform:translate(calc(-50% + 1.2px),calc(-50% + 3.1px))}
@@ -558,7 +559,22 @@ function showShareOptions(){
  shareDialog.showModal();
  document.documentElement.classList.add("share-modal-open");
 }
+// Kakao JavaScript platform key is a public browser identifier, not a secret.
+function shareKakao(){
+ const sdk=window.Kakao;
+ if(!sdk||typeof sdk.init!=="function")return false;
+ if(!sdk.isInitialized())sdk.init("a09d9f4df99f4a583a4379e7b5e5b994");
+ if(!sdk.isInitialized()||!sdk.Share||typeof sdk.Share.sendDefault!=="function")return false;
+ const link={mobileWebUrl:WEDDING_URL,webUrl:WEDDING_URL};
+ sdk.Share.sendDefault({
+  objectType:"feed",
+  content:{title:"상민 ♡ 은윤 결혼합니다",description:"2027.02.14 일요일 오후 1시 30분 · 빌라드지디 수서",imageUrl:"https://sangmeeeee.github.io/wedding/invite/wedding-photo-20261227.webp",imageWidth:1024,imageHeight:1536,link:link},
+  buttons:[{title:"청첩장 보기",link:link}]
+ });
+ return true;
+}
 async function share(){
+ try{if(shareKakao())return;}catch(e){console.warn("KakaoTalk share unavailable; using standard share.",e);}
  const data={title:"상민 ♡ 은윤 결혼합니다",url:WEDDING_URL};
  if(typeof navigator.share==="function"&&(!navigator.canShare||navigator.canShare(data))){
   try{await navigator.share(data);return;}catch(e){if(e.name==="AbortError")return;}
