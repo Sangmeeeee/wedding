@@ -63,26 +63,18 @@ html.photo-modal-open,html.photo-modal-open body{overflow:hidden}
 #photo-close::before,#photo-close::after{content:"";position:absolute;top:21px;left:12px;width:18px;height:1px;background:currentColor;transform:rotate(45deg)}
 #photo-close::after{transform:rotate(-45deg)}
 #photo-full{display:block;flex:0 1 auto;min-height:0;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom));object-fit:contain;user-select:none;-webkit-touch-callout:none;pointer-events:none}
-/* Original-resolution, single-photo, horizontal swipe gallery. */
-#gallery .gallery-carousel{width:min(90%,480px);margin:0 auto}
-#gallery .gallery-track{display:flex;width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:auto;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;user-select:none;-webkit-user-select:none}
-#gallery .gallery-track::-webkit-scrollbar{display:none}
-#gallery .gallery-track .photo-trigger{flex:0 0 100%;width:100%;min-width:0;aspect-ratio:2/3;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;scroll-snap-align:center;scroll-snap-stop:always;overflow:hidden;touch-action:pan-x pan-y;background:#19181b;cursor:pointer}
-#gallery .gallery-track .photo-trigger img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center;transform:none;transition:none;user-select:none;-webkit-touch-callout:none}
-#gallery .gallery-track .photo-trigger:focus-visible,#gallery .gallery-nav:focus-visible{outline:1px solid #eee;outline-offset:-2px}
-#gallery .gallery-navigation{display:flex;justify-content:space-between;align-items:center;margin:7px 0 0;color:#dfd9d8}
-#gallery .gallery-count{font:300 13px/1.5 var(--font);letter-spacing:.11em;font-variant-numeric:tabular-nums}
-#gallery .gallery-nav{width:44px;height:44px;border:0;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
-#gallery .gallery-nav::before{content:"";width:12px;height:12px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
-#gallery #gallery-prev::before{transform:rotate(-135deg)}
-#gallery .gallery-nav:disabled{opacity:.26;cursor:default}
+/* Three-column album thumbnails. Only the thumbnail display is cropped; original sources are unchanged. */
+#gallery .gallery-carousel{width:min(92%,480px);margin:0 auto}
+#gallery .gallery-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#gallery .gallery-track .photo-trigger{width:100%;min-width:0;aspect-ratio:1/1;display:block;overflow:hidden;touch-action:pan-y;background:#29272a;cursor:pointer}
+#gallery .gallery-track .photo-trigger img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center;transform:none;transition:none;user-select:none;-webkit-touch-callout:none}
+#gallery .gallery-track .photo-trigger:focus-visible{outline:2px solid #f8f5f5;outline-offset:-2px}
 /* Compact, centered filmstrip. Use the same untouched photo sources. */
 .photo-filmstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.55fr) repeat(3,minmax(0,1fr));align-items:center;gap:4px;width:min(100%,296px);margin:0 auto;min-height:56px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .photo-filmstrip .film-thumb{display:grid;place-items:center;box-sizing:border-box;width:100%;height:43px;min-width:0;padding:0;border:1px solid transparent;border-radius:2px;background:#19181b;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;line-height:0}
 .photo-filmstrip .film-thumb[aria-current="true"]{height:54px;border-color:#e7d6c7;padding:1px}
 .photo-filmstrip .film-thumb img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center;pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .photo-filmstrip .film-thumb:focus-visible{outline:1px solid #f7eee6;outline-offset:1px}
-#gallery .photo-filmstrip{margin-top:2px}
 #photo-dialog .photo-filmstrip{flex:0 0 56px;margin:0 auto}
 .hero-image,.hero-image img,#gallery .photo-trigger,#gallery .photo-trigger img,#photo-dialog,#photo-dialog #photo-full,.photo-filmstrip,.photo-filmstrip *{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 @media(max-width:360px){.photo-filmstrip{gap:3px}.photo-filmstrip .film-thumb{height:39px}.photo-filmstrip .film-thumb[aria-current="true"]{height:49px}}
@@ -240,7 +232,7 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
 <section class="block gallery" id="gallery">
  <h2 class="section-head" data-reveal>GALLERY</h2>
  <div class="gallery-carousel" data-reveal>
-  <div class="gallery-track" id="gallery-track" aria-label="좌우로 넘기는 웨딩 사진 갤러리">
+  <div class="gallery-track" id="gallery-track" aria-label="웨딩 사진 앨범">
    <button class="photo-trigger" type="button" data-photo-number="01" aria-label="웨딩 사진 1번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/01.webp" alt="이상민과 최은윤의 웨딩 사진 1번" width="1024" height="1536" loading="eager" fetchpriority="high" decoding="async" draggable="false"></button>
    <button class="photo-trigger" type="button" data-photo-number="02" aria-label="웨딩 사진 2번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/02.webp" alt="이상민과 최은윤의 웨딩 사진 2번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
    <button class="photo-trigger" type="button" data-photo-number="03" aria-label="웨딩 사진 3번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/03.webp" alt="이상민과 최은윤의 웨딩 사진 3번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
@@ -264,13 +256,7 @@ html.share-modal-open,html.share-modal-open body{overflow:hidden}
    <button class="photo-trigger" type="button" data-photo-number="21" aria-label="웨딩 사진 21번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/21.webp" alt="이상민과 최은윤의 웨딩 사진 21번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
    <button class="photo-trigger" type="button" data-photo-number="22" aria-label="웨딩 사진 22번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/22.webp" alt="이상민과 최은윤의 웨딩 사진 22번" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></button>
   </div>
-  <nav class="gallery-navigation" aria-label="갤러리 사진 이동">
-   <button class="gallery-nav" id="gallery-prev" type="button" aria-label="갤러리 이전 사진"></button>
-   <span class="gallery-count" id="gallery-count" aria-live="polite">1 / 22</span>
-   <button class="gallery-nav" id="gallery-next" type="button" aria-label="갤러리 다음 사진"></button>
-  </nav>
-  <div class="photo-filmstrip" id="gallery-filmstrip" role="group" aria-label="갤러리 사진 미리 보기"></div>
- </div>
+   </div>
 </section>
 <section id="directions" class="directions-embed" aria-label="오시는 길">
  <iframe id="directions-frame" src="../?v=20261228-23" title="빌라드지디 수서 오시는 길 · 주차 및 셔틀버스 안내" loading="lazy" width="100%" height="1300"></iframe>
@@ -645,10 +631,6 @@ if(directionsFrame.contentDocument&&directionsFrame.contentDocument.readyState==
 const photoDialog=document.getElementById("photo-dialog");
 const photoFull=document.getElementById("photo-full");
 const photoButtons=Array.from(document.querySelectorAll("#gallery .photo-trigger"));
-const galleryTrack=document.getElementById("gallery-track");
-const galleryPrev=document.getElementById("gallery-prev");
-const galleryNext=document.getElementById("gallery-next");
-const galleryCount=document.getElementById("gallery-count");
 // Suppress browser photo saving/dragging on the cover, gallery and full viewer.
 function photoAreaEvent(e){return e.target instanceof Element&&!!e.target.closest(".hero-image,#gallery,#photo-dialog");}
 document.addEventListener("contextmenu",function(e){if(photoAreaEvent(e))e.preventDefault();},true);
@@ -681,44 +663,6 @@ function createFilmstrip(root,onSelect){
   });
  };
 }
-let galleryIndex=0,galleryTarget=null,gallerySettle=0;
-const updateGalleryFilmstrip=createFilmstrip(document.getElementById("gallery-filmstrip"),function(index){goGallery(index);});
-function renderGallery(index){
- const label=(index+1)+" / "+photoButtons.length;
- if(galleryCount.textContent!==label)galleryCount.textContent=label;
- updateGalleryFilmstrip(index);
-}
-function updateGallery(){
- const width=galleryTrack.clientWidth;
- if(!width)return;
- galleryIndex=Math.max(0,Math.min(photoButtons.length-1,Math.round(galleryTrack.scrollLeft/width)));
- renderGallery(galleryTarget===null?galleryIndex:galleryTarget);
-}
-function settleGallery(){
- clearTimeout(gallerySettle);
- gallerySettle=setTimeout(function(){galleryTarget=null;updateGallery();},160);
-}
-function goGallery(index,instant){
- const next=wrapPhoto(index);
- const current=galleryTrack.clientWidth?Math.round(galleryTrack.scrollLeft/galleryTrack.clientWidth):galleryIndex;
- galleryTarget=next;
- // A boundary wrap or a multi-image thumbnail jump must not race through the album.
- const immediate=instant||Math.abs(next-current)>1||window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- galleryTrack.scrollTo({left:next*galleryTrack.clientWidth,behavior:immediate?"auto":"smooth"});
- renderGallery(next);
- settleGallery();
-}
-galleryTrack.addEventListener("scroll",function(){updateGallery();settleGallery();},{passive:true});
-galleryTrack.addEventListener("touchstart",function(){galleryTarget=null;updateGallery()},{passive:true});
-galleryPrev.addEventListener("click",function(){goGallery((galleryTarget===null?galleryIndex:galleryTarget)-1)});
-galleryNext.addEventListener("click",function(){goGallery((galleryTarget===null?galleryIndex:galleryTarget)+1)});
-galleryTrack.addEventListener("keydown",function(e){
- if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
-  e.preventDefault();goGallery((galleryTarget===null?galleryIndex:galleryTarget)+(e.key==="ArrowLeft"?-1:1));
- }
-});
-window.addEventListener("resize",function(){goGallery(galleryTarget===null?galleryIndex:galleryTarget,true)},{passive:true});
-updateGallery();
 const photoCount=document.getElementById("photo-count");
 const photoPrev=document.getElementById("photo-prev");
 const photoNext=document.getElementById("photo-next");
@@ -762,8 +706,7 @@ document.getElementById("photo-close").addEventListener("click",function(){photo
 photoDialog.addEventListener("close",function(){
  document.documentElement.classList.remove("photo-modal-open");
  photoSwipe=null;
- goGallery(photoIndex,true);
- photoButtons[photoIndex].focus({preventScroll:true});
+ if(photoTrigger)photoTrigger.focus({preventScroll:true});
 });
 
 // Open the existing RSVP form in a compact, accessible modal.
