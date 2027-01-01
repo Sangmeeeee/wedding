@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="description" content="상민 ♡ 은윤 결혼합니다 · 2027.02.14 일요일 오후 1시 30분 · 빌라드지디 수서">
+<meta property="og:type" content="website">
+<meta property="og:title" content="상민 ♡ 은윤 결혼합니다">
+<meta property="og:description" content="2027.02.14 일요일 오후 1시 30분 · 빌라드지디 수서">
+<meta property="og:url" content="https://sangmeeeee.github.io/wedding/invite/?share=wedding-day">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="이상민 · 최은윤 모바일 청첩장">
+<meta property="og:image" content="https://sangmeeeee.github.io/wedding/invite/wedding-photo-20261227.webp">
+<meta property="og:image:secure_url" content="https://sangmeeeee.github.io/wedding/invite/wedding-photo-20261227.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1536">
+<meta property="og:image:alt" content="서로를 바라보는 이상민과 최은윤의 흑백 웨딩 사진">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="상민 ♡ 은윤 결혼합니다">
+<meta name="twitter:description" content="2027.02.14 일요일 오후 1시 30분 · 빌라드지디 수서">
+<meta name="twitter:image" content="https://sangmeeeee.github.io/wedding/invite/wedding-photo-20261227.webp">
+<title>이상민 &amp; 최은윤 | 갤러리 앨범 테스트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./wedding-theme.css?v=20261227-14">
+<link rel="stylesheet" href="./editorial-design.css?v=20261227-14">
+<script src="./scroll-reveal.js?v=20261227-8" defer></script>
+<script src="./no-zoom.js?v=20261227-14" defer></script>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" integrity="sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj" crossorigin="anonymous" async></script>
+<style>
+/* Align the visible pencil heart, not only the transparent image box. */
+#calendar .wedding::before{width:min(46px,100%);height:43px;transform:translate(calc(-50% + 1.2px),calc(-50% + 3.1px))}
+/* Compact stationery-style background music toggle. No system emoji. */
+.music-toggle{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(15px,calc((100vw - 570px)/2 + 15px));z-index:20;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--berry);cursor:pointer;transition:transform .2s cubic-bezier(.18,.8,.32,1.04)}
+.music-toggle::before{content:"";position:absolute;inset:5px;box-sizing:border-box;border:1px solid #89192d28;border-radius:50%;background-color:var(--paper);background-image:var(--paper-image);background-size:auto,290px auto;box-shadow:0 2px 8px #26262910;pointer-events:none;transition:background-color .18s ease,border-color .18s ease}
+.music-toggle:active:not(:disabled){transform:scale(.95)}
+.music-toggle:disabled{cursor:default;opacity:.74}
+.music-toggle[aria-pressed="true"]::before{background-color:#f0e2e1;border-color:#89192d7a}
+.music-note{position:relative;display:block;width:21px;height:21px;background:url("./pencil/music-note.webp") center/contain no-repeat;pointer-events:none}
+.music-note::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:1.5px;background:currentColor;border-radius:2px;box-shadow:0 0 0 1px var(--paper);transform:translate(-50%,-50%) rotate(45deg)}
+.music-toggle[aria-pressed="true"] .music-note::after{display:none}
+/* Playback error feedback, normally hidden. */
+.music-feedback{position:fixed;top:calc(max(14px,env(safe-area-inset-top)) + 53px);right:max(15px,calc((100vw - 570px)/2 + 15px));z-index:21;max-width:calc(100vw - 30px);padding:8px 10px;border:1px solid #89192d23;border-radius:4px;background:var(--paper);color:var(--berry);font:400 11px/1.6 var(--font);text-align:right;box-shadow:0 2px 12px #26262912}
+.music-feedback[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.music-toggle{transition:none}}
+
+/* Whole-image viewer: fit without cropping or interactive magnification. */
+.photo-trigger{display:block;width:100%;border:0;padding:0;background:transparent;line-height:0;touch-action:manipulation}
+.photo-trigger img{pointer-events:none}
+/* Cover is static and cannot open the gallery viewer or native image actions. */
+.hero-image{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;line-height:0}
+.hero-image img{display:block;pointer-events:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html.photo-modal-open,html.photo-modal-open body{overflow:hidden}
+#photo-dialog{position:fixed;inset:0;margin:auto;padding:0;border:0;max-width:100%;width:min(100%,720px);max-height:100%;height:100%;background:#171719;color:#fff;overscroll-behavior:contain;touch-action:pan-x pan-y}
+#photo-dialog:not([open]){display:none}
+#photo-dialog[open]{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
+#photo-dialog::backdrop{background:#171719ed}
+#photo-dialog .photo-top{display:flex;align-items:center;justify-content:flex-end;width:100%;min-height:44px;flex:0 0 44px}
+#photo-close{width:44px;height:44px;background:none;border:1px solid #ffffff55;border-radius:50%;color:white;position:relative}
+#photo-close::before,#photo-close::after{content:"";position:absolute;top:21px;left:12px;width:18px;height:1px;background:currentColor;transform:rotate(45deg)}
+#photo-close::after{transform:rotate(-45deg)}
+#photo-full{display:block;flex:0 1 auto;min-height:0;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom));object-fit:contain;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+/* Three-column album thumbnails. Only the thumbnail display is cropped; original sources are unchanged. */
+#gallery .gallery-carousel{width:min(92%,480px);margin:0 auto}
+#gallery .gallery-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#gallery .gallery-track .photo-trigger{width:100%;min-width:0;aspect-ratio:1/1;display:block;overflow:hidden;touch-action:pan-y;background:#29272a;cursor:pointer}
+#gallery .gallery-track .photo-trigger img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center;transform:none;transition:none;user-select:none;-webkit-touch-callout:none}
+#gallery .gallery-track .photo-trigger:focus-visible{outline:2px solid #f8f5f5;outline-offset:-2px}
+/* Compact, centered filmstrip. Use the same untouched photo sources. */
+.photo-filmstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.55fr) repeat(3,minmax(0,1fr));align-items:center;gap:4px;width:min(100%,296px);margin:0 auto;min-height:56px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.photo-filmstrip .film-thumb{display:grid;place-items:center;box-sizing:border-box;width:100%;height:43px;min-width:0;padding:0;border:1px solid transparent;border-radius:2px;background:#19181b;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;line-height:0}
+.photo-filmstrip .film-thumb[aria-current="true"]{height:54px;border-color:#e7d6c7;padding:1px}
+.photo-filmstrip .film-thumb img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center;pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.photo-filmstrip .film-thumb:focus-visible{outline:1px solid #f7eee6;outline-offset:1px}
+#photo-dialog .photo-filmstrip{flex:0 0 56px;margin:0 auto}
+.hero-image,.hero-image img,#gallery .photo-trigger,#gallery .photo-trigger img,#photo-dialog,#photo-dialog #photo-full,.photo-filmstrip,.photo-filmstrip *{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+@media(max-width:360px){.photo-filmstrip{gap:3px}.photo-filmstrip .film-thumb{height:39px}.photo-filmstrip .film-thumb[aria-current="true"]{height:49px}}
+
+#photo-dialog[open]{touch-action:pan-y}
+#photo-dialog .photo-top{justify-content:flex-end}
+#photo-dialog .photo-count{font:300 13px/1.5 var(--font);letter-spacing:.09em;color:#efebeb;padding:0;font-variant-numeric:tabular-nums}
+#photo-dialog .photo-navigation{display:flex;align-items:center;justify-content:space-between;width:min(100%,320px);flex:0 0 44px}
+#photo-dialog .photo-nav{display:grid;place-items:center;width:52px;height:44px;border:0;background:transparent;color:white;cursor:pointer}
+#photo-dialog .photo-nav::before{content:"";width:13px;height:13px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+#photo-dialog #photo-prev::before{transform:rotate(-135deg)}
+#photo-dialog .photo-nav:disabled{opacity:.25;cursor:default}
+#photo-dialog .photo-nav:focus-visible{outline:1px solid #eee;outline-offset:2px}
+#photo-dialog #photo-full{max-height:calc(100vh - 204px);max-height:calc(100dvh - 204px - env(safe-area-inset-top) - env(safe-area-inset-bottom));object-fit:contain;transform:none;transition:none}
+
+
+/* Avoid transformed input ancestors in iOS WebKit and keep the caret aligned. */
+#rsvp-dialog[open]{transform:none;animation:rsvp-fade .16s ease-out}
+@keyframes rsvp-fade{from{opacity:0}to{opacity:1}}
+#rsvp-dialog{max-height:min(78dvh,680px,calc(var(--rsvp-visible-height,100dvh) - 24px))}
+#rsvp-dialog #guest-name{box-sizing:border-box;height:49px;min-height:49px;padding:11px 12px;font:400 16px/24px var(--font);-webkit-appearance:none;appearance:none;transform:none}
+#rsvp-dialog #guest-name:focus{outline:none;border-color:var(--berry);box-shadow:0 0 0 1px var(--berry)}
+@media(prefers-reduced-motion:reduce){#rsvp-dialog[open]{animation:none}}
+/* A handwritten reply on a single sheet of softly deckled stationery. */
+#rsvp-dialog{width:min(416px,calc(100% - 28px));padding:8px 6px;max-width:none;max-height:min(90dvh,770px,calc(var(--rsvp-visible-height,100dvh) - 18px));border:0;border-radius:0;background:transparent;box-shadow:none;isolation:isolate}
+#rsvp-dialog::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-color:var(--paper);background-image:var(--paper-image);background-size:auto,640px auto;clip-path:polygon(0.9% 0.7%,7% 0.3%,14% 0.8%,21% 0.2%,28% 0.5%,35% 0.1%,43% 0.6%,51% 0.25%,59% 0.7%,67% 0.2%,75% 0.6%,83% 0.15%,91% 0.5%,99.2% 0.4%,99.7% 7%,99.3% 15%,99.8% 23%,99.35% 31%,99.8% 39%,99.4% 47%,99.85% 55%,99.4% 63%,99.85% 71%,99.3% 79%,99.65% 87%,99.25% 95%,99.4% 99.1%,91% 99.7%,83% 99.2%,75% 99.75%,67% 99.3%,59% 99.7%,51% 99.4%,43% 99.8%,35% 99.3%,27% 99.7%,19% 99.15%,11% 99.7%,1% 99.2%,0.25% 94%,0.8% 86%,0.3% 78%,0.65% 70%,0.2% 62%,0.7% 54%,0.25% 46%,0.65% 38%,0.2% 30%,0.8% 22%,0.25% 14%,0.7% 6%)}
+#rsvp-dialog::backdrop{background:#30272285}
+#rsvp-dialog .rsvp-modal-header{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:13px 35px 8px;min-height:90px;border:0;background:none;text-align:center}
+#rsvp-dialog .rsvp-letter-ribbon{display:block;width:53px;height:38px;object-fit:contain;transform:rotate(-7deg);pointer-events:none;margin:0 auto 3px}
+#rsvp-dialog .rsvp-modal-header h2{font:300 21px/1.45 var(--font);color:var(--berry);letter-spacing:-.055em;word-break:keep-all}
+#rsvp-dialog .rsvp-close{top:3px;right:5px;color:var(--ink);border:none;background:transparent}
+#rsvp-dialog .rsvp-close::before,#rsvp-dialog .rsvp-close::after{height:1px;width:17px;background:#6f5e58}
+#rsvp-dialog .rsvp-close:focus-visible{outline:1px dashed var(--berry);outline-offset:-3px;border-radius:50%}
+#rsvp-dialog .rsvp-card{padding:0 clamp(20px,6.5vw,32px) 19px;scrollbar-width:thin;scrollbar-color:#d1c0b9 transparent}
+#rsvp-dialog .rsvp-card .field{font-weight:400!important;font-size:13px!important;color:var(--berry);letter-spacing:.015em;line-height:1.45;margin:15px 0 4px!important}
+#rsvp-dialog .field-control,#rsvp-dialog #guest-name{display:block;min-height:41px;height:41px;padding:8px 2px 7px;border:0;border-bottom:1px solid #8e8075a0;border-radius:0;background:transparent;background-image:none;color:var(--ink);font:400 16px/24px var(--font);box-shadow:none;-webkit-appearance:none;appearance:none;transform:none}
+#rsvp-dialog .field-control::placeholder{color:#948984;opacity:1;font-weight:300}
+#rsvp-dialog .field-control:focus,#rsvp-dialog #guest-name:focus{border:0;border-bottom:1.5px solid var(--berry);box-shadow:none;outline:none}
+#rsvp-dialog .field-control[type="number"]{width:100%;padding-right:8px}
+#rsvp-dialog .segmented{gap:3px 7px;align-items:center;margin:0}
+#rsvp-dialog .segmented span{display:flex;align-items:center;justify-content:flex-start;gap:7px;min-height:42px;padding:9px 1px;border:0;border-radius:0;background:transparent;color:#554b47;font:300 14px/1.5 var(--font);white-space:nowrap;text-align:left;position:relative}
+#rsvp-dialog .segmented span::before{content:"";display:block;flex:none;width:17px;height:17px;background:url("./pencil/outline-heart.webp") center/contain no-repeat;opacity:.45}
+#rsvp-dialog .segmented input:checked+span{background:transparent;border:0;color:var(--berry);font-weight:500}
+#rsvp-dialog .segmented input:checked+span::before{background-image:url("./pencil/heart.webp");opacity:1}
+#rsvp-dialog .segmented input:checked+span::after{content:none}
+#rsvp-dialog .segmented input:focus-visible+span{outline:1px dashed var(--berry);outline-offset:2px;border-radius:6px}
+#rsvp-dialog .form-consent{display:flex;align-items:flex-start;gap:8px;margin:20px 0 0;color:#675b54;font:300 12px/1.8 var(--font)}
+#rsvp-dialog .form-consent input{appearance:none;-webkit-appearance:none;display:block;width:17px;height:17px;flex:none;margin:4px 0 0;border:0;border-radius:0;background:url("./pencil/outline-heart.webp") center/contain no-repeat;opacity:.7}
+#rsvp-dialog .form-consent input:checked{background-image:url("./pencil/heart.webp");opacity:1}
+#rsvp-dialog .form-consent input:focus-visible{outline:1px dashed var(--berry);outline-offset:3px}
+#rsvp-dialog .form-submit{display:flex;width:min(100%,252px);min-height:47px;gap:9px;align-items:center;justify-content:center;margin:21px auto 0;padding:8px 13px;border:0;border-radius:0;background:transparent;color:var(--berry);font:400 15px/1.5 var(--font);box-shadow:none;transition:background-color .16s ease}
+#rsvp-dialog .form-submit::before{content:"";width:16px;height:17px;background:url("./pencil/heart.webp") center/contain no-repeat;flex:none}
+#rsvp-dialog .form-submit:active{background:#89192d0e}
+#rsvp-dialog .form-submit:disabled{opacity:.55;cursor:default}
+#rsvp-dialog .form-submit:focus-visible{outline:2px dashed var(--berry);outline-offset:3px}
+#rsvp-dialog .notice-text{font-size:11px;text-align:center;margin:8px 0 1px}
+#rsvp-dialog .form-status{margin:8px 0;font-size:12px}
+#rsvp-dialog .form-status:empty{display:none}
+#rsvp-dialog #rsvp-confirmation{padding:23px 26px 20px}
+#rsvp-dialog .rsvp-letter-heart{display:block;width:50px;height:54px;object-fit:contain;margin:0 auto 15px;pointer-events:none}
+@media(max-width:360px){#rsvp-dialog .rsvp-card{padding-inline:16px}#rsvp-dialog .segmented span{font-size:13px;gap:5px}#rsvp-dialog .segmented span::before{width:15px;height:15px}#rsvp-dialog .rsvp-modal-header h2{font-size:19px}}
+@media(max-height:540px){#rsvp-dialog .rsvp-modal-header{min-height:64px;padding-top:7px;padding-bottom:4px}#rsvp-dialog .rsvp-letter-ribbon{width:39px;height:26px;margin-bottom:0}#rsvp-dialog .rsvp-modal-header h2{font-size:17px}}
+
+/* The Google response stays in a non-interactive, off-screen frame. */
+#rsvp-receipt-frame{position:absolute;left:-10000px;top:0;width:1px;height:1px;opacity:0;border:0;pointer-events:none}
+#rsvp-form[hidden],#rsvp-confirmation[hidden]{display:none!important}
+#rsvp-confirmation{text-align:center;padding:25px 4px 8px}
+#rsvp-confirmation h3{font-size:19px;font-weight:400;color:var(--berry);margin:0 0 13px}
+#rsvp-confirmation p{font-size:14px;line-height:1.8;margin:0 0 25px}
+#rsvp-confirmation .form-submit{width:100%}
+/* Account and notice follow the paper stationery palette. */
+#notice{padding-top:50px;padding-bottom:58px}
+#notice .section-head,#account .section-head{margin-bottom:18px}
+#notice .notice-heading,#account .account-heading{font-weight:400;font-size:19px;color:var(--ink);margin:0 auto 21px;text-align:center}
+#notice .notice-message{font:300 16px/2.0 var(--font);text-align:center;margin:0 auto;color:var(--ink)}
+#account{padding-top:50px;padding-bottom:55px}
+#account .section-sub{margin:0 auto 24px}
+.account-list{max-width:420px;margin:0 auto;text-align:left;border-top:1px solid var(--line)}
+.account-list details{border-bottom:1px solid var(--line)}
+.account-list summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:15px 4px;font-weight:400;cursor:pointer}
+.account-list summary::-webkit-details-marker{display:none}
+.account-list summary::after{content:"";width:9px;height:9px;border-right:1px solid var(--berry);border-bottom:1px solid var(--berry);transform:rotate(45deg);margin-right:8px}
+.account-list details[open] summary::after{transform:rotate(225deg)}
+.account-content{padding:4px 4px 18px;font-size:14px;color:var(--muted)}
+.account-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.account-row:last-of-type{padding-bottom:4px}
+.account-info{min-width:0}
+.account-holder{margin:0 0 5px;color:var(--ink);font-size:15px;font-weight:400;line-height:1.6}
+.account-holder span{display:inline-block;min-width:43px;color:var(--muted);font-size:13px;font-weight:300}
+.account-number{margin:0;font-size:13px;color:var(--ink);line-height:1.6;word-break:keep-all}
+.account-number span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.account-copy{flex:0 0 auto;min-width:44px;min-height:36px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--berry);font:400 12px/1.5 var(--font);padding:5px 9px;cursor:pointer}
+.account-copy:active{background:var(--soft)}
+.account-copy:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
+.account-copy-status{margin:10px 0 0;color:var(--berry);font-size:12px;line-height:1.5}
+.account-copy-status:empty{display:none}
+html.share-modal-open,html.share-modal-open body{overflow:hidden}
+#share-dialog{position:fixed;inset:0;margin:auto;width:min(390px,calc(100% - 36px));padding:23px;border:1px solid var(--line);border-radius:9px;background-color:var(--paper);background-image:var(--paper-image);background-size:auto,640px auto;color:var(--ink);box-shadow:0 16px 55px #27222630}
+#share-dialog::backdrop{background:#25222672}
+#share-dialog:not([open]){display:none}
+#share-dialog[open]{animation:rsvp-pop .32s cubic-bezier(.18,.8,.32,1.04) both}
+#share-dialog .share-modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}
+#share-dialog h2{font-size:18px;font-weight:400}
+#share-dialog .share-options{display:grid;gap:10px}
+#share-dialog .share-options a{display:block;width:100%;text-decoration:none;text-align:center;padding:11px 8px}
+@media(prefers-reduced-motion:reduce){#share-dialog[open]{animation:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<button id="music-toggle" type="button" class="music-toggle" aria-label="배경 음악 켜기" title="배경 음악 켜기" aria-pressed="false"><span class="music-note" aria-hidden="true"></span></button>
+<p id="music-feedback" class="music-feedback" role="status" hidden></p>
+<audio id="wedding-music" src="assets/close-to-you.mp3" preload="none" loop></audio>
+<header class="hero" id="top">
+ <div class="cover-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="hero-composition">
+  <h1 class="hero-title">Happy wedding day <span class="heart-icon" aria-hidden="true"></span></h1>
+  <div class="hero-image"><img src="./wedding-photo-20261227.webp" alt="서로를 바라보는 신랑 이상민과 신부 최은윤의 흑백 웨딩 사진" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high" draggable="false"></div>
+  <div class="cover-date" aria-label="2027년 2월 14일"><span>FEB</span><strong>14</strong><span>2027</span></div>
+ </div>
+ <div class="hero-footer">
+  <p class="names">Sangmin<br><span>&amp;</span> Eunyoon</p>
+  <p class="hero-place">2027년 2월 14일 일요일 오후 1시 30분<br>빌라드지디 수서</p>
+ </div>
+</header>
+<main>
+<section class="block" id="invitation">
+ <h2 class="section-head" data-reveal>INVITATION</h2>
+ <div class="ink-star" aria-hidden="true"></div>
+ <div class="family" data-reveal>
+  <div><span class="family-parents">이관우 · 여신혜<span class="family-particle">의</span></span> <span class="family-relation">아들</span> <strong>이상민</strong></div>
+  <div><span class="family-parents">최동호 · 이현희<span class="family-particle">의</span></span> <span class="family-relation">딸</span> <strong>최은윤</strong></div>
+ </div>
+ <div class="invitation-copy" data-reveal>
+  <p>사랑이 시작된 날처럼 설레는 마음으로<br>평생을 약속하는 날을 맞이합니다.</p>
+  <p>서로를 아끼고 사랑하며<br>앞으로의 모든 날들을 함께하겠습니다.</p>
+  <p>저희의 새로운 시작에<br>귀한 걸음 해주시면 감사하겠습니다.</p>
+ </div>
+</section>
+<section class="block" id="wedding-day">
+ <h2 class="section-head" data-reveal>WEDDING DAY</h2>
+ <div class="date-frame" data-reveal>
+  <p class="month">2027. 02. 14</p>
+  <p class="date-note">일요일 · 오후 1시 30분</p>
+  <div class="calendar" id="calendar" aria-label="2027년 2월 달력, 14일 결혼식"></div>
+ </div>
+ <div class="countdown countdown-clock" data-reveal role="group" aria-label="예식까지 남은 시간">
+  <div class="clock-unit"><span id="days">--</span><small>DAYS</small></div><i aria-hidden="true">:</i>
+  <div class="clock-unit"><span id="hours">--</span><small>HOURS</small></div><i aria-hidden="true">:</i>
+  <div class="clock-unit"><span id="minutes">--</span><small>MIN</small></div><i aria-hidden="true">:</i>
+  <div class="clock-unit"><span id="seconds">--</span><small>SEC</small></div>
+ </div>
+ <p class="countdown-note" id="countdown-note"></p>
+</section>
+<section class="block gallery" id="gallery">
+ <h2 class="section-head" data-reveal>GALLERY</h2>
+ <div class="gallery-carousel" data-reveal>
+  <div class="gallery-track" id="gallery-track" aria-label="웨딩 사진 앨범">
+   <button class="photo-trigger" type="button" data-photo-number="01" aria-label="웨딩 사진 1번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/01.webp" alt="이상민과 최은윤의 웨딩 사진 1번" width="1024" height="1536" loading="eager" fetchpriority="high" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="02" aria-label="웨딩 사진 2번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/02.webp" alt="이상민과 최은윤의 웨딩 사진 2번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="03" aria-label="웨딩 사진 3번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/03.webp" alt="이상민과 최은윤의 웨딩 사진 3번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="04" aria-label="웨딩 사진 4번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/04.webp" alt="이상민과 최은윤의 웨딩 사진 4번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="05" aria-label="웨딩 사진 5번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/05.webp" alt="이상민과 최은윤의 웨딩 사진 5번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="06" aria-label="웨딩 사진 6번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/06.webp" alt="이상민과 최은윤의 웨딩 사진 6번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="07" aria-label="웨딩 사진 7번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/07.webp" alt="이상민과 최은윤의 웨딩 사진 7번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="08" aria-label="웨딩 사진 8번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/08.webp" alt="이상민과 최은윤의 웨딩 사진 8번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="09" aria-label="웨딩 사진 9번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/09.webp" alt="이상민과 최은윤의 웨딩 사진 9번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="10" aria-label="웨딩 사진 10번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/10.webp" alt="이상민과 최은윤의 웨딩 사진 10번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="11" aria-label="웨딩 사진 11번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/11.webp" alt="이상민과 최은윤의 웨딩 사진 11번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="12" aria-label="웨딩 사진 12번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/12.webp" alt="이상민과 최은윤의 웨딩 사진 12번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="13" aria-label="웨딩 사진 13번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/13.webp" alt="이상민과 최은윤의 웨딩 사진 13번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="14" aria-label="웨딩 사진 14번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/14.webp" alt="이상민과 최은윤의 웨딩 사진 14번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="15" aria-label="웨딩 사진 15번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/15.webp" alt="이상민과 최은윤의 웨딩 사진 15번" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="16" aria-label="웨딩 사진 16번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/16.webp" alt="이상민과 최은윤의 웨딩 사진 16번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="17" aria-label="웨딩 사진 17번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/17.webp" alt="이상민과 최은윤의 웨딩 사진 17번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="18" aria-label="웨딩 사진 18번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/18.webp" alt="이상민과 최은윤의 웨딩 사진 18번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="19" aria-label="웨딩 사진 19번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/19.webp" alt="이상민과 최은윤의 웨딩 사진 19번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="20" aria-label="웨딩 사진 20번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/20.webp" alt="이상민과 최은윤의 웨딩 사진 20번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="21" aria-label="웨딩 사진 21번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/21.webp" alt="이상민과 최은윤의 웨딩 사진 21번" width="1024" height="1536" loading="lazy" decoding="async" draggable="false"></button>
+   <button class="photo-trigger" type="button" data-photo-number="22" aria-label="웨딩 사진 22번 전체 보기" aria-haspopup="dialog" aria-controls="photo-dialog"><img src="./gallery/22.webp" alt="이상민과 최은윤의 웨딩 사진 22번" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></button>
+  </div>
+   </div>
+</section>
+<section id="directions" class="directions-embed" aria-label="오시는 길">
+ <iframe id="directions-frame" src="../?v=20261228-23" title="빌라드지디 수서 오시는 길 · 주차 및 셔틀버스 안내" loading="lazy" width="100%" height="1300"></iframe>
+</section>
+<section class="block" id="rsvp">
+ <h2 class="section-head" data-reveal>RSVP</h2>
+ <img class="rsvp-dove" src="./pencil/dove.webp" width="282" height="300" alt="" aria-hidden="true" data-reveal>
+ <p class="section-sub">참석 여부를 알려주시면<br>예식을 준비하는 데 큰 도움이 됩니다.</p>
+ <button type="button" class="action secondary rsvp-trigger" id="rsvp-open" aria-haspopup="dialog" aria-controls="rsvp-dialog" data-reveal>참석 의사 전달하기</button>
+</section>
+<section class="block" id="notice">
+ <h2 class="section-head" data-reveal>NOTICE</h2>
+ <h3 class="notice-heading" data-reveal>축하 화환 안내</h3>
+ <p class="notice-message" data-reveal>식장 사정에 따라<br>화환은 정중히 사양합니다.<br>좋은 마음만 감사히 받겠습니다.</p>
+</section>
+<section class="block" id="account">
+ <h2 class="section-head" data-reveal>ACCOUNT</h2>
+ <h3 class="account-heading" data-reveal>마음 전하는 곳</h3>
+ <p class="section-sub" data-reveal>부득이하게 함께하지 못하시는 분들을 위해<br>마음 전하실 곳을 함께 안내드립니다.<br><br>멀리서 보내주시는 축하의 마음도<br>소중히 간직하겠습니다.<br>진심으로 감사드립니다.</p>
+ <div class="account-list" data-reveal>
+  <details><summary>신랑 측 계좌번호</summary><div class="account-content">
+   <div class="account-row">
+    <div class="account-info"><p class="account-holder"><span>신랑</span> 이상민</p><p class="account-number">국민은행 <span>816502-01-282169</span></p></div>
+    <button type="button" class="account-copy" data-account="81650201282169" aria-label="이상민 계좌번호 복사">복사</button>
+   </div>
+   <div class="account-row">
+    <div class="account-info"><p class="account-holder"><span>아버지</span> 이관우</p><p class="account-number">iM뱅크 <span>164-13-068741</span></p></div>
+    <button type="button" class="account-copy" data-account="16413068741" aria-label="이관우 계좌번호 복사">복사</button>
+   </div>
+   <div class="account-row">
+    <div class="account-info"><p class="account-holder"><span>어머니</span> 여신혜</p><p class="account-number">국민은행 <span>808401-01-220628</span></p></div>
+    <button type="button" class="account-copy" data-account="80840101220628" aria-label="여신혜 계좌번호 복사">복사</button>
+   </div>
+   <p class="account-copy-status" role="status" aria-live="polite"></p>
+  </div></details>
+  <details><summary>신부 측 계좌번호</summary><div class="account-content">
+   <div class="account-row">
+    <div class="account-info"><p class="account-holder"><span>신부</span> 최은윤</p><p class="account-number">신한은행 <span>110-322-079315</span></p></div>
+    <button type="button" class="account-copy" data-account="110322079315" aria-label="최은윤 계좌번호 복사">복사</button>
+   </div>
+   <div class="account-row">
+    <div class="account-info"><p class="account-holder"><span>아버지</span> 최동호</p><p class="account-number">농협 <span>027-01-442587</span></p></div>
+    <button type="button" class="account-copy" data-account="02701442587" aria-label="최동호 계좌번호 복사">복사</button>
+   </div>
+   <div class="account-row">
+    <div class="account-info"><p class="account-holder"><span>어머니</span> 이현희</p><p class="account-number">신한은행 <span>110-297-763717</span></p></div>
+    <button type="button" class="account-copy" data-account="110297763717" aria-label="이현희 계좌번호 복사">복사</button>
+   </div>
+   <p class="account-copy-status" role="status" aria-live="polite"></p>
+  </div></details>
+ </div>
+</section>
+<section class="block" id="share">
+ <img class="ribbon-mark" src="./pencil/ribbon.webp" width="256" height="249" alt="" aria-hidden="true" data-reveal>
+ <h2 class="section-head" data-reveal>SHARE</h2>
+ <p class="section-sub">소중한 분들께 청첩장을 전해주세요.</p>
+ <div class="share-bar" data-reveal><button type="button" class="action secondary" id="share-btn" aria-haspopup="dialog">청첩장 공유하기</button><button type="button" class="action secondary" id="copy-link">링크 복사하기</button></div>
+ <p class="notice-text" id="share-status" role="status"></p>
+</section>
+</main>
+<footer>이상민 &amp; 최은윤<br><span>14 FEBRUARY 2027</span></footer>
+</div>
+<dialog id="share-dialog" aria-labelledby="share-dialog-title">
+ <div class="share-modal-header">
+  <h2 id="share-dialog-title">청첩장 공유하기</h2>
+  <button type="button" class="rsvp-close" id="share-close" aria-label="공유 창 닫기" autofocus></button>
+ </div>
+ <div class="share-options">
+  <a class="action secondary" id="share-sms" href="#">문자로 보내기</a>
+  <a class="action secondary" id="share-email" href="#">이메일로 보내기</a>
+ </div>
+</dialog>
+<dialog id="photo-dialog" aria-label="웨딩 사진 전체 보기">
+ <div class="photo-top"><button id="photo-close" type="button" aria-label="사진 닫기" autofocus></button></div>
+ <img id="photo-full" alt="" draggable="false">
+ <div class="photo-navigation"><button class="photo-nav" id="photo-prev" type="button" aria-label="이전 사진"></button><span class="photo-count" id="photo-count" aria-live="polite"></span><button class="photo-nav" id="photo-next" type="button" aria-label="다음 사진"></button></div>
+ <div class="photo-filmstrip" id="photo-filmstrip" role="group" aria-label="사진 전체 보기 미리 보기"></div>
+</dialog>
+<dialog id="rsvp-dialog" aria-labelledby="rsvp-dialog-title">
+ <header class="rsvp-modal-header">
+  <img class="rsvp-letter-ribbon" src="./pencil/ribbon.webp" width="256" height="249" alt="" aria-hidden="true" draggable="false">
+  <h2 id="rsvp-dialog-title">참석 의사 전달하기</h2>
+  <button type="button" class="rsvp-close" id="rsvp-close" aria-label="참석 입력창 닫기" autofocus></button>
+ </header>
+ <form id="rsvp-form" class="rsvp-card" method="POST" target="rsvp-receipt-frame" autocomplete="on">
+<label class="field" for="guest-name">성함</label>
+<input class="field-control" type="text" name="guest_name" id="guest-name" maxlength="30" placeholder="성함을 입력해 주세요" autocomplete="name" required>
+<div class="field" style="margin:17px 0 7px;font-size:13px;font-weight:700">하객 구분</div>
+<div class="segmented">
+<label><input type="radio" name="side" value="신랑 측" required checked><span>신랑 측</span></label>
+<label><input type="radio" name="side" value="신부 측"><span>신부 측</span></label>
+</div>
+<div class="field" style="margin:17px 0 7px;font-size:13px;font-weight:700">참석 여부</div>
+<div class="segmented triple">
+<label><input type="radio" name="attendance" value="참석" checked><span>참석</span></label>
+<label><input type="radio" name="attendance" value="불참"><span>불참</span></label>
+<label><input type="radio" name="attendance" value="미정"><span>미정</span></label>
+</div>
+<div id="attending-fields">
+<label class="field" for="guest-count">참석 인원 (본인 포함)</label>
+<input class="field-control" type="number" id="guest-count" name="guest_count" min="1" max="30" step="1" value="1" required>
+<div class="field" style="margin:17px 0 7px;font-size:13px;font-weight:700">식사 여부</div>
+<div class="segmented triple">
+<label><input type="radio" name="meal" value="예정" checked><span>식사 예정</span></label>
+<label><input type="radio" name="meal" value="안 함"><span>안 함</span></label>
+<label><input type="radio" name="meal" value="미정"><span>미정</span></label>
+</div>
+</div>
+<label class="form-consent"><input type="checkbox" id="privacy" name="consent" value="yes" required><span>성함·참석 관련 응답을 예식 준비 목적으로 수집하는 데 동의합니다. 수집된 응답은 비공개로 관리하고 예식 종료 후 정리합니다.</span></label>
+<div class="honeypot" aria-hidden="true"><label>이 칸은 비워 두세요<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="response_id" id="response-id">
+<input type="hidden" name="receipt_nonce" id="receipt-nonce">
+<button type="submit" class="action form-submit" id="rsvp-submit" disabled>참석 응답 연결 준비 중</button>
+<p class="form-status" id="rsvp-status" role="status">아직 구글 시트가 연결되지 않아 응답을 제출할 수 없습니다.</p>
+<p class="notice-text">응답을 변경하려면 다시 제출해 주세요.</p>
+</form>
+<div id="rsvp-confirmation" hidden role="status" aria-live="polite">
+ <img class="rsvp-letter-heart" src="./pencil/heart.webp" width="166" height="180" alt="" aria-hidden="true" draggable="false">
+ <h3>참석 응답이 접수되었습니다.</h3>
+ <p>소중한 마음을 전해 주셔서 감사합니다.</p>
+ <button type="button" class="action form-submit" id="rsvp-done">닫기</button>
+</div>
+</dialog>
+<iframe id="rsvp-receipt-frame" name="rsvp-receipt-frame" title="참석 응답 저장" aria-hidden="true" tabindex="-1"></iframe>
+<script>
+
+/* Google Apps Script /exec URL 입력 전에는 RSVP 제출이 비활성화됩니다. */
+const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbzmUZ4rJnL2AkOPJzysLfpHkCYMlP0dI5xoj_qO6I4bThX1hHnnb3etbvoPtafsV_yaLA/exec";
+const DIRECTIONS_URL = "https://sangmeeeee.github.io/wedding/";
+const WEDDING_URL = "https://sangmeeeee.github.io/wedding/invite/?share=wedding-day";
+
+/* Await the user-supplied, authorized MP3. */
+const musicButton=document.getElementById("music-toggle");
+const weddingMusic=document.getElementById("wedding-music");
+const musicFeedback=document.getElementById("music-feedback");
+weddingMusic.loop=true;
+let musicPending=false,musicAction=0;
+function updateMusicState(){
+ const playing=!weddingMusic.paused&&!weddingMusic.ended;
+ musicButton.setAttribute("aria-pressed",String(playing));
+ const label=(musicPending||playing)?"배경 음악 끄기":"배경 음악 켜기";
+ musicButton.setAttribute("aria-label",label);
+ musicButton.title=label;
+}
+["play","playing","pause","ended"].forEach(event=>weddingMusic.addEventListener(event,updateMusicState));
+updateMusicState();
+musicButton.addEventListener("click",async function(){
+ musicFeedback.hidden=true;
+ musicFeedback.textContent="";
+ const action=++musicAction;
+ if(musicPending||!weddingMusic.paused){
+  musicPending=false;
+  weddingMusic.pause();
+  updateMusicState();
+  return;
+ }
+ musicPending=true;
+ updateMusicState();
+ try{await weddingMusic.play();}
+ catch(_){if(action===musicAction){musicFeedback.hidden=false;musicFeedback.textContent="배경 음악을 재생할 수 없습니다.";}}
+ finally{if(action===musicAction){musicPending=false;updateMusicState();}}
+});
+document.addEventListener("click",function(e){if(!musicFeedback.hidden&&!musicButton.contains(e.target)){musicFeedback.hidden=true;}});
+
+const weekdays=["일","월","화","수","목","금","토"];
+const cal=document.getElementById("calendar");
+weekdays.forEach(function(day,index){const el=document.createElement("span");el.className="wd"+(index===0?" sun":"");el.textContent=day;cal.appendChild(el)});
+const start=new Date(Date.UTC(2027,1,1)).getUTCDay();
+for(let n=0;n<start;n++){let el=document.createElement("span");el.setAttribute("aria-hidden","true");cal.appendChild(el)}
+for(let d=1;d<=28;d++){const el=document.createElement("span");el.textContent=d;if(d===14){el.className="wedding";el.setAttribute("aria-label","2월 14일 예식일")}cal.appendChild(el)}
+function displayDday(){
+ const target=Date.parse("2027-02-14T13:30:00+09:00");
+ let remaining=Math.max(0,target-Date.now());
+ const d=Math.floor(remaining/86400000);remaining%=86400000;
+ const h=Math.floor(remaining/3600000);remaining%=3600000;
+ const m=Math.floor(remaining/60000);remaining%=60000;
+ const s=Math.floor(remaining/1000);
+ document.getElementById("days").textContent=String(d);
+ document.getElementById("hours").textContent=String(h).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(m).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+ const kst=9*3600000;
+ const dayCount=Math.max(0,Math.floor((target+kst)/86400000)-Math.floor((Date.now()+kst)/86400000));
+ document.getElementById("countdown-note").textContent=dayCount>0?"결혼식이 "+dayCount+"일 남았습니다":(Date.now()<target?"오늘, 결혼합니다":"함께해 주셔서 감사합니다");
+}
+displayDday();
+setInterval(displayDday,1000);
+
+
+const yesFields=document.getElementById("attending-fields");
+function updateAttendance(){
+ const value=document.querySelector('input[name="attendance"]:checked').value;
+ yesFields.hidden=value!=="참석";
+ document.getElementById("guest-count").disabled=value!=="참석";
+ yesFields.querySelectorAll('input[name="meal"]').forEach(function(input){input.disabled=value!=="참석"});
+}
+document.querySelectorAll('input[name="attendance"]').forEach(function(el){el.addEventListener("change",updateAttendance)});
+updateAttendance();
+
+const form=document.getElementById("rsvp-form");
+const submit=document.getElementById("rsvp-submit");
+const status=document.getElementById("rsvp-status");
+const receiptFrame=document.getElementById("rsvp-receipt-frame");
+const confirmation=document.getElementById("rsvp-confirmation");
+const receiptNonce=document.getElementById("receipt-nonce");
+const validEndpoint=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(RSVP_ENDPOINT);
+const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+let activeReceipt="", receiptTimer=0;
+if(validEndpoint){
+ form.action=RSVP_ENDPOINT;
+ submit.disabled=false;submit.textContent="참석 여부 제출하기";
+ status.textContent="";
+}
+function makeUuid(){
+ if(typeof crypto==="undefined")return "";
+ if(typeof crypto.randomUUID==="function")return crypto.randomUUID();
+ if(typeof crypto.getRandomValues!=="function")return "";
+ const bytes=crypto.getRandomValues(new Uint8Array(16));
+ bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;
+ const h=Array.from(bytes,x=>x.toString(16).padStart(2,"0")).join("");
+ return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20);
+}
+function finishReceipt(ok,message){
+ clearTimeout(receiptTimer);activeReceipt="";
+ form.removeAttribute("aria-busy");
+ submit.disabled=!validEndpoint;submit.textContent="참석 여부 제출하기";
+ if(ok){
+  status.textContent="";
+  form.hidden=true;confirmation.hidden=false;
+  if(document.getElementById("rsvp-dialog").open)document.getElementById("rsvp-done").focus({preventScroll:true});
+ }else status.textContent=message;
+}
+// The nonce is unique to this POST; accept only the actual Google response frame.
+window.addEventListener("message",function(event){
+ if(!activeReceipt||!/^https:\/\/(?:(?:[a-z0-9-]+-)?script\.googleusercontent\.com|script\.google\.com)$/i.test(event.origin))return;
+ let fromFrame=false;
+ try{
+  let source=event.source;
+  for(let n=0;source&&n<6;n++){
+   if(source===receiptFrame.contentWindow){fromFrame=true;break}
+   const parent=source.parent;if(parent===source)break;source=parent;
+  }
+ }catch(_){}
+ const data=event.data;
+ if(!fromFrame||!data||data.type!=="wedding-rsvp-receipt"||data.nonce!==activeReceipt||typeof data.ok!=="boolean")return;
+ finishReceipt(data.ok,"응답을 저장하지 못했습니다. 입력 내용을 확인하고 다시 제출해 주세요.");
+});
+form.addEventListener("submit",function(event){
+ if(!validEndpoint||activeReceipt){event.preventDefault();return}
+ const guestName=document.getElementById("guest-name").value.trim();
+ if(guestName.length<1||guestName.length>30){event.preventDefault();status.textContent="성함을 1~30자로 입력해 주세요.";return}
+ let token="";
+ try {token=localStorage.getItem("wedding-rsvp-id")||""}catch(_){}
+ if(!uuidPattern.test(token)){
+  token=makeUuid();
+  try{if(token)localStorage.setItem("wedding-rsvp-id",token)}catch(_){}
+ }
+ const nonce=makeUuid();
+ if(!token||!nonce){event.preventDefault();status.textContent="이 브라우저에서는 안전한 응답 식별자를 만들 수 없습니다.";return}
+ document.getElementById("response-id").value=token;
+ receiptNonce.value=nonce;
+ activeReceipt=nonce;
+ submit.disabled=true;submit.textContent="응답 저장 중…";
+ form.setAttribute("aria-busy","true");
+ status.textContent="잠시만 기다려 주세요.";
+ receiptTimer=setTimeout(function(){
+  finishReceipt(false,"아직 저장 여부를 확인하지 못했습니다. 잠시 후 다시 제출해 주세요.");
+ },40000);
+});
+
+function copyLink(){
+ const link=WEDDING_URL;
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+   return navigator.clipboard.writeText(link).then(function(){document.getElementById("share-status").textContent="링크가 복사되었습니다."})
+   .catch(function(){window.prompt("아래 링크를 복사해 주세요.",link)});
+ }
+ window.prompt("아래 링크를 복사해 주세요.",link);return Promise.resolve();
+}
+const shareDialog=document.getElementById("share-dialog");
+const shareButton=document.getElementById("share-btn");
+function showShareOptions(){
+ const message="상민 ♡ 은윤 결혼합니다\n2027.02.14 일요일 오후 1시 30분 · 빌라드지디 수서\n"+WEDDING_URL;
+ const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ document.getElementById("share-sms").href=(ios?"sms:&body=":"sms:?body=")+encodeURIComponent(message);
+ document.getElementById("share-email").href="mailto:?subject="+encodeURIComponent("상민 ♡ 은윤 결혼합니다")+"&body="+encodeURIComponent(message);
+ shareDialog.showModal();
+ document.documentElement.classList.add("share-modal-open");
+}
+// Kakao JavaScript platform key is a public browser identifier, not a secret.
+function shareKakao(){
+ const sdk=window.Kakao;
+ if(!sdk||typeof sdk.init!=="function")return false;
+ if(!sdk.isInitialized())sdk.init("a09d9f4df99f4a583a4379e7b5e5b994");
+ if(!sdk.isInitialized()||!sdk.Share||typeof sdk.Share.sendDefault!=="function")return false;
+ const link={mobileWebUrl:WEDDING_URL,webUrl:WEDDING_URL};
+ sdk.Share.sendDefault({
+  objectType:"feed",
+  content:{title:"상민 ♡ 은윤 결혼합니다",description:"2027.02.14 일요일 오후 1시 30분 · 빌라드지디 수서",imageUrl:"https://sangmeeeee.github.io/wedding/invite/wedding-photo-20261227.webp",imageWidth:1024,imageHeight:1536,link:link},
+  buttons:[{title:"청첩장 보기",link:link}]
+ });
+ return true;
+}
+async function share(){
+ try{if(shareKakao())return;}catch(e){console.warn("KakaoTalk share unavailable; using standard share.",e);}
+ const data={title:"상민 ♡ 은윤 결혼합니다",url:WEDDING_URL};
+ if(typeof navigator.share==="function"&&(!navigator.canShare||navigator.canShare(data))){
+  try{await navigator.share(data);return;}catch(e){if(e.name==="AbortError")return;}
+ }
+ showShareOptions();
+}
+shareButton.addEventListener("click",share);
+document.getElementById("share-close").addEventListener("click",function(){shareDialog.close()});
+shareDialog.addEventListener("close",function(){document.documentElement.classList.remove("share-modal-open");shareButton.focus({preventScroll:true})});
+shareDialog.addEventListener("click",function(e){
+ if(e.target!==shareDialog)return;
+ const b=shareDialog.getBoundingClientRect();
+ if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)shareDialog.close();
+});
+
+document.getElementById("copy-link").addEventListener("click",copyLink);
+document.querySelectorAll(".account-copy").forEach(function(button){
+ button.addEventListener("click",async function(){
+  const number=button.dataset.account;
+  const feedback=button.closest(".account-content").querySelector(".account-copy-status");
+  try{
+   if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error("Clipboard unavailable");
+   await navigator.clipboard.writeText(number);
+   feedback.textContent="계좌번호가 복사되었습니다.";
+  }catch(_){
+   window.prompt("아래 계좌번호를 복사해 주세요.",number);
+  }
+ });
+});
+
+
+
+/* The original directions page remains independent. Resize the same-origin frame to its
+   actual page content so visitors can scroll continuously without a nested scroll area. */
+const directionsFrame=document.getElementById("directions-frame");
+let resizeFramePending=0,frameObserver=null;
+function resizeDirections(){
+ if(resizeFramePending)cancelAnimationFrame(resizeFramePending);
+ resizeFramePending=requestAnimationFrame(function(){
+  try{
+   const doc=directionsFrame.contentDocument;
+   if(!doc||!doc.body||doc.URL==="about:blank")return;
+   const main=doc.querySelector("main");
+   const height=main?main.getBoundingClientRect().height:doc.body.scrollHeight;
+   if(height>0)directionsFrame.style.height=Math.ceil(height+2)+"px";
+  }catch(_){directionsFrame.style.height="1500px"}
+ });
+}
+function setupDirections(){
+ resizeDirections();
+ try{
+  const doc=directionsFrame.contentDocument;
+  if(!doc||!doc.body)return;
+  if(doc.fonts)doc.fonts.ready.then(resizeDirections);
+  if(frameObserver)frameObserver.disconnect();
+  if("ResizeObserver" in window){
+   frameObserver=new ResizeObserver(resizeDirections);
+   frameObserver.observe(doc.querySelector("main")||doc.body);
+  }
+ }catch(_){}
+}
+directionsFrame.addEventListener("load",setupDirections);
+window.addEventListener("resize",resizeDirections,{passive:true});
+window.addEventListener("orientationchange",resizeDirections,{passive:true});
+if(directionsFrame.contentDocument&&directionsFrame.contentDocument.readyState==="complete"&&directionsFrame.contentDocument.URL!=="about:blank")setupDirections();
+
+// Tapping a photo opens its unchanged source fitted to the viewport, never a zoomable viewer.
+const photoDialog=document.getElementById("photo-dialog");
+const photoFull=document.getElementById("photo-full");
+const photoButtons=Array.from(document.querySelectorAll("#gallery .photo-trigger"));
+// Suppress browser photo saving/dragging on the cover, gallery and full viewer.
+function photoAreaEvent(e){return e.target instanceof Element&&!!e.target.closest(".hero-image,#gallery,#photo-dialog");}
+document.addEventListener("contextmenu",function(e){if(photoAreaEvent(e))e.preventDefault();},true);
+document.addEventListener("dragstart",function(e){if(photoAreaEvent(e))e.preventDefault();},true);
+function wrapPhoto(index){return ((index%photoButtons.length)+photoButtons.length)%photoButtons.length;}
+// Reuse seven thumbnail slots, with the current image in the exact middle.
+// Both ends wrap, so even the first/last photo has its neighbors visible.
+function createFilmstrip(root,onSelect){
+ const slots=Array.from({length:7},function(_,slot){
+  const button=document.createElement("button");
+  button.type="button";button.className="film-thumb";button.draggable=false;
+  const image=document.createElement("img");
+  image.alt="";image.draggable=false;image.loading="lazy";image.decoding="async";
+  button.appendChild(image);
+  button.addEventListener("click",function(){onSelect(Number(button.dataset.index));});
+  root.appendChild(button);
+  return {button,image,offset:slot-3};
+ });
+ let last=-1;
+ return function(index){
+  if(index===last)return;
+  last=index;
+  slots.forEach(function(slot){
+   const i=wrapPhoto(index+slot.offset),source=photoButtons[i].querySelector("img");
+   slot.button.dataset.index=i;
+   slot.button.setAttribute("aria-label",(i+1)+"번 사진 보기");
+   if(slot.offset===0)slot.button.setAttribute("aria-current","true");else slot.button.removeAttribute("aria-current");
+   const src=source.getAttribute("src");
+   if(slot.image.getAttribute("src")!==src)slot.image.src=src;
+  });
+ };
+}
+const photoCount=document.getElementById("photo-count");
+const photoPrev=document.getElementById("photo-prev");
+const photoNext=document.getElementById("photo-next");
+let photoTrigger=null,photoIndex=0,photoSwipe=null;
+const updatePhotoFilmstrip=createFilmstrip(document.getElementById("photo-filmstrip"),showPhoto);
+function showPhoto(index){
+ index=wrapPhoto(index);
+ photoIndex=index;
+ const image=photoButtons[index].querySelector("img");
+ photoFull.src=image.getAttribute("src");
+ photoFull.alt=image.alt;
+ photoCount.textContent=(index+1)+" / "+photoButtons.length;
+ updatePhotoFilmstrip(index);
+}
+photoButtons.forEach(function(button,index){
+ button.addEventListener("click",function(){
+  photoTrigger=button;
+  showPhoto(index);
+  photoDialog.showModal();
+  document.documentElement.classList.add("photo-modal-open");
+ });
+});
+photoPrev.addEventListener("click",function(){showPhoto(photoIndex-1)});
+photoNext.addEventListener("click",function(){showPhoto(photoIndex+1)});
+photoDialog.addEventListener("keydown",function(e){
+ if(e.key==="ArrowLeft"){e.preventDefault();showPhoto(photoIndex-1);}
+ else if(e.key==="ArrowRight"){e.preventDefault();showPhoto(photoIndex+1);}
+});
+photoDialog.addEventListener("touchstart",function(e){
+ if(e.touches.length!==1||e.target.closest("button")){photoSwipe=null;return;}
+ photoSwipe={x:e.touches[0].clientX,y:e.touches[0].clientY};
+},{passive:true});
+photoDialog.addEventListener("touchcancel",function(){photoSwipe=null},{passive:true});
+photoDialog.addEventListener("touchend",function(e){
+ if(!photoSwipe||e.touches.length||!e.changedTouches.length){photoSwipe=null;return;}
+ const dx=e.changedTouches[0].clientX-photoSwipe.x,dy=e.changedTouches[0].clientY-photoSwipe.y;
+ photoSwipe=null;
+ if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5)showPhoto(photoIndex+(dx<0?1:-1));
+},{passive:true});
+document.getElementById("photo-close").addEventListener("click",function(){photoDialog.close()});
+photoDialog.addEventListener("close",function(){
+ document.documentElement.classList.remove("photo-modal-open");
+ photoSwipe=null;
+ if(photoTrigger)photoTrigger.focus({preventScroll:true});
+});
+
+// Open the existing RSVP form in a compact, accessible modal.
+const rsvpDialog=document.getElementById("rsvp-dialog");
+const rsvpOpen=document.getElementById("rsvp-open");
+function syncRsvpViewport(){if(rsvpDialog.open&&window.visualViewport)rsvpDialog.style.setProperty("--rsvp-visible-height",Math.floor(window.visualViewport.height)+"px");}
+if(window.visualViewport)window.visualViewport.addEventListener("resize",syncRsvpViewport);
+rsvpOpen.addEventListener("click",function(){
+ if(!confirmation.hidden){confirmation.hidden=true;form.hidden=false;status.textContent="";}
+ rsvpDialog.showModal();
+ document.documentElement.classList.add("rsvp-modal-open");
+ syncRsvpViewport();
+});
+document.getElementById("rsvp-close").addEventListener("click",function(){rsvpDialog.close()});
+document.getElementById("rsvp-done").addEventListener("click",function(){rsvpDialog.close()});
+rsvpDialog.addEventListener("close",function(){
+ document.documentElement.classList.remove("rsvp-modal-open");
+ rsvpDialog.style.removeProperty("--rsvp-visible-height");
+ rsvpOpen.focus({preventScroll:true});
+});
+rsvpDialog.addEventListener("click",function(e){
+ if(e.target!==rsvpDialog)return;
+ const b=rsvpDialog.getBoundingClientRect();
+ if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)rsvpDialog.close();
+});
+
+</script>
+</body>
+</html>
